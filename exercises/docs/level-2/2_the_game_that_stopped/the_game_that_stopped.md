@@ -111,7 +111,7 @@ static Fraction yourShare(Game game) {
 | 2–0 | 7/8 | 56 |
 | 2–1 | 3/4 | 48 |
 
-A method that calls itself is called *recursive*.
+`HALF` is `new Fraction(1, 2)`. A method that calls itself is called *recursive*.
 
 </details>
 
