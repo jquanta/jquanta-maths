@@ -180,7 +180,7 @@ Only 0.2%: 2 out of 893 people. So this test is bad at telling you that you are 
 
 ## How sure is this?
 
-The numbers here are invented. Real tests are often much better, and doctors look at more than one test. So if you ever get a result that worries you, talk to a doctor. You know a good question now: *how often is this test wrong?*
+The numbers here are invented. Every real test has its own numbers, and doctors look at more than one test. So if you ever get a result that worries you, talk to a doctor. You know a good question now: *how often is this test wrong?*
 
 ## Where this comes from
 

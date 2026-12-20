@@ -22,7 +22,7 @@ Now suppose that you play until 100 points, and you stop at 1–0. What does eac
 <details>
 <summary>The answer</summary>
 
-At 2–1, you would get almost 43 of the 64 coins. But at 1–0, you would get *everything*, and your friend nothing, after a single toss! Niccolò Tartaglia noticed this in the 16th century. He thought that there was no fair answer at all.
+At 2–1, you would get almost 43 of the 64 coins. But at 1–0, you would get *everything*, and your friend nothing, after a single toss! Niccolò Tartaglia noticed this in the 16th century. He wasn't sure if there is a fair answer at all.
 
 </details>
 
@@ -54,6 +54,27 @@ Work in `exercises/src/main/java/huygens/exercises/level2/TheGameThatStopped.jav
 <summary>The answer</summary>
 
 Neither of you can need less than 0 points, and you can't both need 0.
+
+```java
+record Game(int youNeed, int theyNeed) {
+
+    Game {
+        if (youNeed < 0 || theyNeed < 0 || youNeed + theyNeed == 0) {
+            throw new IllegalArgumentException("This can't happen");
+        }
+    }
+
+    boolean youWon() {
+        return youNeed == 0;
+    }
+
+    Game yourPoint() {
+        return new Game(youNeed - 1, theyNeed);
+    }
+}
+```
+
+`theyWon` and `theirPoint` work in the same way.
 
 You win about **75%** of the games. So it's fair if you get 75% of the coins.
 
@@ -117,6 +138,13 @@ static Fraction yourShare(Game game) {
 
 Do you see why we took 64 coins?
 
+<details>
+<summary>The answer</summary>
+
+You can divide 64 by 2 again and again: 32, 16, 8, 4, 2, 1. So every share is a whole number of coins. With 10 coins, you would have to cut some of them.
+
+</details>
+
 ## Step 5: a longer game
 
 How much is 0–0 worth if you play until 5 points? Until 10? Until 14? You know the answer already: 1/2. But look at the *time* that your program needs. Measure it, with `System.nanoTime()` before and after.
@@ -126,7 +154,7 @@ Then guess: how long would 20 points take? And 30? Don't try that last one!
 <details>
 <summary>The answer</summary>
 
-On our computer, 14 points took 0.6 seconds. Each extra point takes almost 4 times as long. So 20 points would take more than half an hour, and 30 points more than **50 years**!
+On our computer, 14 points took 0.6 seconds. Each extra point takes almost 4 times as long. So 20 points would take about half an hour, and 30 points **tens of years**!
 
 </details>
 
