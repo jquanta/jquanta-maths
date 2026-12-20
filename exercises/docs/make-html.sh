@@ -1,5 +1,5 @@
 #!/bin/sh
-# Creates the .html version of every exercise in docs from its .md version. Run this after changing one.
+# Creates the .html version of every exercise, guide and page in docs from its .md version. Run this after changing one.
 # Needs pandoc (https://pandoc.org). Images and styling end up inside the .html, so each page is a single file.
 set -e
 cd "$(dirname "$0")"
@@ -8,7 +8,6 @@ cd "$(dirname "$0")"
 button=$(mktemp)
 theme=$(mktemp)
 trap 'rm -f "$button" "$theme"' EXIT
-echo '<nav><a class="home" href="https://markhm.github.io/">← Learn and play with science</a></nav>' > "$button"
 
 # Every page gets the colors that you chose on the homepage
 cat > "$theme" <<'END'
@@ -18,7 +17,13 @@ cat > "$theme" <<'END'
 </script>
 END
 
-for md in level-*/*/*.md; do
+for md in *.md level-*/*/*.md ../../docs/*.md; do
+    case "$md" in
+        ../../docs/*) home=../index.html ;;
+        level-*) home=../../../../index.html ;;
+        *) home=../../index.html ;;
+    esac
+    echo "<nav><a class=\"home\" href=\"$home\">← Huygens Maths</a></nav>" > "$button"
     # Links between the pages should lead to the .html version
     sed 's/\(([^):#]*\)\.md\([)#]\)/\1.html\2/g' "$md" |
         pandoc --from gfm --to html5 --standalone --embed-resources --resource-path "$(dirname "$md")" --css exercise.css --variable lang=en \
