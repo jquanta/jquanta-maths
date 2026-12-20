@@ -109,9 +109,11 @@ public class APublicSecret {
 
     static String toText(BigInteger number) {
         byte[] bytes = number.toByteArray();
-        // Java sometimes puts an extra 0 in front, to show that the number isn't negative
+        // Java sometimes puts an extra 0 in front,
+        // to show that the number isn't negative
         int start = bytes[0] == 0 ? 1 : 0;
-        return new String(bytes, start, bytes.length - start, StandardCharsets.UTF_8);
+        int length = bytes.length - start;
+        return new String(bytes, start, length, StandardCharsets.UTF_8);
     }
 
     /** Finds the two prime numbers by trying them all. That works only if they are small. */

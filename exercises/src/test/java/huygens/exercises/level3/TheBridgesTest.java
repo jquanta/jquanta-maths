@@ -26,6 +26,17 @@ public class TheBridgesTest {
     }
 
     @Test
+    public void testBridgesNeedAName() {
+        record Nameless(Land one, Land two) {
+        }
+        List<Nameless> nameless = KONIGSBERG.stream().map(bridge -> new Nameless(bridge.one(), bridge.two())).toList();
+        assertEquals(7, nameless.size());
+        assertEquals(5, new HashSet<>(nameless).size());
+        assertThrows(IllegalArgumentException.class, () -> Set.of(nameless.toArray()));
+        assertNotEquals(new Nameless(ISLAND, NORTH), new Nameless(NORTH, ISLAND));
+    }
+
+    @Test
     public void testToday() {
         assertEquals(12, completeWalks(TODAY));
         assertEquals(6, completeWalks(ISLAND, TODAY));
