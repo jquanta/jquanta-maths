@@ -128,7 +128,7 @@ This is called a *continued fraction*. Write a method that gives a list of these
 <details>
 <summary>Hint: you can stay with whole numbers</summary>
 
-With `top` and `bottom`, the whole part is `top / bottom`, and the rest is `top % bottom`. Turning it upside down means that the bottom becomes the new top, and the rest becomes the new bottom. Stop when the rest is 0.
+Call the numerator `n` and the denominator `d`. The whole part is `n / d`, and the rest is `n % d`. Turning it upside down means that `d` becomes the new `n`, and the rest becomes the new `d`. Stop when the rest is 0.
 
 </details>
 
@@ -136,11 +136,13 @@ With `top` and `bottom`, the whole part is `top / bottom`, and the rest is `top 
 <summary>The answer</summary>
 
 ```java
-while (bottom != 0) {
-    parts.add(top / bottom);
-    long rest = top % bottom;
-    top = bottom;
-    bottom = rest;
+long n = number.numerator();
+long d = number.denominator();
+while (d != 0) {
+    parts.add(n / d);
+    long rest = n % d;
+    n = d;
+    d = rest;
 }
 ```
 
@@ -161,7 +163,7 @@ Write a method that makes one fraction of a list. Try it with the first number, 
 
 For 29, 2, 2: begin with the last 2. Turn it upside down, and add it to the number before: 2 + 1/2 = 5/2. Again: 29 + 2/5 = 147/5.
 
-`Fraction` has a method `plus`. Turning it upside down is a new `Fraction` with the bottom and the top swapped.
+`Fraction` has a method `plus`. Turning it upside down is a new `Fraction` with the numerator and the denominator swapped.
 
 </details>
 
@@ -180,7 +182,7 @@ There it is: a driver with 7 teeth and a ring with **206**! These are the wheels
 
 </details>
 
-Is that luck? Let your program check it: is there any fraction with a smaller bottom than 206/7, that is closer to the real number? And for 147/5 and 1177/40?
+Is that luck? Let your program check it: is there any fraction with a smaller denominator than 206/7, that is closer to the real number? And for 147/5 and 1177/40?
 
 <details>
 <summary>The answer</summary>

@@ -10,45 +10,14 @@
   <meta property="og:title" content="Huygens Maths: maths that you can play with">
   <meta property="og:description" content="Discover maths and programming together, in Java. Free for everybody.">
   <link rel="stylesheet" href="exercises/docs/exercise.css">
+  <link rel="stylesheet" href="https://markhm.github.io/shared/homepage.css">
+  <script src="https://markhm.github.io/shared/homepage.js" defer></script>
   <style>
-    body { max-width: 62rem; padding-top: 4rem; position: relative; }
-    .theme { position: absolute; top: 1rem; right: 1.25rem; font: inherit; font-size: .88rem; font-weight: 600; color: var(--accent); background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .3rem .8rem; cursor: pointer; }
-    .theme:hover { border-color: var(--accent); }
-    .theme:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
-    .theme[hidden] { display: none; }
-    .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
-    .hero > *, .two > * { min-width: 0; }
-    .hero h1 { font-size: 2.9rem; letter-spacing: -.02em; margin-bottom: .75rem; }
-    .hero svg { display: block; width: 100%; max-width: 20rem; margin: 0 auto; }
-    .lead { font-size: 1.25rem; line-height: 1.45; margin: 0 0 1.5rem; }
-    .go { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
-    .go .main { background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; padding: .6rem 1.1rem; border-radius: 8px; }
-    .cards { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.5rem; }
-    .cards li { margin: 0; }
-    .cards a { text-decoration: none; display: block; }
-    .cards a:hover h3 { text-decoration: underline; }
-    .cards img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #f4f7fb; border: 1px solid var(--line); margin: 0 0 .75rem; }
-    .cards h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
-    .cards p { margin: 0 0 .25rem; line-height: 1.45; }
-    .about { color: var(--soft); font-size: .88rem; }
-    .tabs { display: flex; gap: .25rem; margin: 1.25rem 0 1.75rem; border-bottom: 1px solid var(--line); }
-    .level { scroll-margin-top: 9rem; }
-    .tabs[hidden], .level[hidden] { display: none; }
-    .tabs button { font: inherit; font-weight: 600; color: var(--soft); background: none; border: 1px solid transparent; border-top-width: 3px; border-radius: 8px 8px 0 0; padding: .5rem 1.25rem .6rem; margin-bottom: -1px; cursor: pointer; }
-    .tabs span { font-weight: 400; font-size: .85rem; margin-left: .3rem; }
-    .tabs button:hover { color: var(--accent); }
-    .tabs button[aria-selected="true"] { color: var(--accent); background: var(--bg); border-color: var(--accent) var(--line) var(--bg); }
-    .tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-    @media (max-width: 40rem) { .tabs button { flex: 1; padding: .4rem .25rem .5rem; } .tabs span { display: block; margin: 0; } }
-    h2 { font-size: 1.7rem; margin-top: 3.5rem; }
-    .text { max-width: 42rem; }
-    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; }
-    footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+    /* The colors of the picture. All other styling is shared with our other sites */
     .side { fill: var(--box); stroke: var(--text); stroke-width: 5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
     .top { fill: var(--accent); }
     .pip { fill: var(--text); }
     .top ~ .pip { fill: var(--bg); }
-    @media (max-width: 48rem) { .hero h1 { font-size: 2.3rem; } .hero, .two { grid-template-columns: 1fr; } .hero svg { max-width: 14rem; } }
   </style>
   <script>
     // Light or dark, if you have chosen one here or on one of the other websites
@@ -56,15 +25,49 @@
   </script>
 </head>
 <body>
+<a class="up" href="https://markhm.github.io/">← All sciences</a>
 <button class="theme" type="button" hidden></button>
 <main>
   <div class="hero">
     <div>
-      <h1>Huygens Maths</h1>
+      <div class="name">
+        <h1>Huygens Maths</h1>
+        <a class="stamp" href="#types"><strong>Strongly typed</strong> with your own types</a>
+      </div>
       <p class="lead"><strong>Maths that you can play with, in Java.</strong> You start with a question about doors, dice or secrets, and find the answer with a small program. Often, it’s not what you expect.</p>
       <p class="go"><a class="main" href="exercises/docs/level-1/1_three_doors/three_doors.html">Start with exercise 1</a> <a href="https://github.com/markhm/huygens-maths">See the code on GitHub</a></p>
     </div>
-    <svg viewBox="26 10 234 266" aria-hidden="true"><g transform="matrix(104 60 -104 60 143 23)"><path class="side top" d="M0 0H1V1H0Z"/><circle class="pip" cx="0.25" cy="0.25" r=".1"/><circle class="pip" cx="0.75" cy="0.25" r=".1"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/><circle class="pip" cx="0.25" cy="0.75" r=".1"/><circle class="pip" cx="0.75" cy="0.75" r=".1"/></g><g transform="matrix(104 60 0 120 39 83)"><path class="side " d="M0 0H1V1H0Z"/><circle class="pip" cx="0.25" cy="0.75" r=".1"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/><circle class="pip" cx="0.75" cy="0.25" r=".1"/></g><g transform="matrix(104 -60 0 120 143 143)"><path class="side " d="M0 0H1V1H0Z"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/></g></svg>
+    <figure>
+      <svg viewBox="0 -15 286 292" aria-hidden="true"><g transform="matrix(104 60 -104 60 143 23)"><path class="side top" d="M0 0H1V1H0Z"/><circle class="pip" cx="0.25" cy="0.25" r=".1"/><circle class="pip" cx="0.75" cy="0.25" r=".1"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/><circle class="pip" cx="0.25" cy="0.75" r=".1"/><circle class="pip" cx="0.75" cy="0.75" r=".1"/></g><g transform="matrix(104 60 0 120 39 83)"><path class="side " d="M0 0H1V1H0Z"/><circle class="pip" cx="0.25" cy="0.75" r=".1"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/><circle class="pip" cx="0.75" cy="0.25" r=".1"/></g><g transform="matrix(104 -60 0 120 143 143)"><path class="side " d="M0 0H1V1H0Z"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/></g></svg>
+      <figcaption><strong>A die does what it wants. Or does it?</strong> You never know the next throw, but you can calculate what happens in a thousand of them. Christiaan Huygens wrote a book about games of chance, more than 350 years ago. <a href="#huygens">Who was he?</a></figcaption>
+    </figure>
+  </div>
+
+  <h2 id="goal">Our goal</h2>
+  <div class="text">
+    <p><strong>We want young people to discover maths and programming together, because each makes the other easier to understand.</strong></p>
+    <p>If you can explain a puzzle to a computer, you understand it yourself. And a program is more fun to write if it answers a real question: should you switch doors, and which stars can you draw without lifting your pen?</p>
+    <p>That is why we want:</p>
+    <ul>
+      <li><strong>Questions first.</strong> Every exercise starts with something that you want to know, not with a formula.</li>
+      <li><strong>Mistakes that help you.</strong> A chance of 400% can’t exist, and your program tells you right away.</li>
+      <li><strong>Code that you can read.</strong> Your program looks like the puzzle that it solves, so you can see how it works.</li>
+      <li><strong>Free for everybody.</strong> Use it at home or at school, change it, and share it.</li>
+    </ul>
+    <p>It is made for learning, from about 13 years old, and for the parents and teachers who help. <a href="docs/for_teachers.html">For teachers</a> shows which exercise fits your lesson.</p>
+  </div>
+
+  <h2 id="types">Types that can’t be wrong</h2>
+  <div class="two">
+    <div>
+      <p>To Java, a chance is just a number. So 4 wins in 1 game is fine, and nobody warns you. Here, <strong>you make your own types</strong>, and you decide what can’t exist: a chance of 400%, a door number 7, or a deck with 51 cards.</p>
+      <p>You make a type yourself once. After that, you get it from the library.</p>
+    </div>
+    <pre><code>Probability win = Probability.of(1, 4);
+Probability oops = Probability.of(4, 1);
+
+IllegalArgumentException: A probability
+is between 0 and 1, not 4.0</code></pre>
   </div>
 
   <h2 id="exercises">The exercises</h2>
@@ -105,22 +108,45 @@
   </ol>
   </section>
 
+  <h2 id="chart">Draw your own chart</h2>
+  <div class="two">
+    <div>
+      <p>You get 20 coins every week. Or you get 1 coin now, then 2, then 4, and so on. Which one is better? You need three steps:</p>
+      <pre><code>// 1. Create the chart
+SimpleChart chart =
+        new SimpleChart("Which pocket money?");
+
+// 2. Add points, as many as you like
+chart.addPoint("Twice as many", week, coins);
+
+// 3. Show the chart
+chart.show();</code></pre>
+      <p><a href="exercises/docs/charts_and_drawings.html">Read how to make charts and drawings</a>, with complete examples. With <code>SimpleDrawing</code>, you draw shapes, such as a star.</p>
+    </div>
+    <a href="exercises/docs/charts_and_drawings.html"><img class="chart" src="exercises/docs/chart_example.png" alt="A chart with a flat line at 20 coins, and a line that goes up faster and faster, to 64 coins in week 7"></a>
+  </div>
+
+  <h2 id="start">Getting started</h2>
   <div class="text">
-    <p>Is Java new for you? Begin with <a href="https://markhm.github.io/docs/getting_started.html">Getting started</a>. Are you a teacher, or do you help somebody? Then read <a href="docs/for_teachers.html">For teachers</a>. And if you want to make a picture of your numbers, look at <a href="exercises/docs/charts_and_drawings.html">Charts and drawings</a>.</p>
+    <p>All you need is a computer, and everything is free. <a href="https://markhm.github.io/docs/getting_started.html">Getting started</a> shows you step by step how to install Java and run your first program.</p>
+    <p>Do you have Java 25 already? <a href="https://github.com/markhm/huygens-maths/archive/refs/heads/master.zip">Download everything</a> and begin with <a href="exercises/docs/level-1/1_three_doors/three_doors.html">Three doors</a>.</p>
     <p>This project has just started. Did you try an exercise? <a href="https://github.com/markhm/huygens-maths/issues">Tell us</a> what you liked, and where you got stuck.</p>
   </div>
 
-  <h2 id="types">Types that can’t be wrong</h2>
+  <h2 id="library">The library</h2>
   <div class="two">
     <div>
-      <p>To Java, a chance is just a number. So 4 wins in 1 game is fine, and nobody warns you. Here, <strong>you make your own types</strong>, and you decide what can’t exist: a chance of 400%, a door number 7, or a deck with 51 cards.</p>
-      <p>You make a type yourself once. After that, you get it from the library.</p>
-    </div>
-    <pre><code>Probability win = Probability.of(1, 4);
-Probability oops = Probability.of(4, 1);
+      <p>You throw a die four times. How big is the chance of at least one 6?</p>
+      <pre><code>Probability six = Probability.of(1, 6);
+Probability once = six.atLeastOnce(4);
 
-IllegalArgumentException: A probability
-is between 0 and 1, not 4.0</code></pre>
+System.out.println(once);</code></pre>
+      <p>The answer is 51.8%, so a bit more than a half. The library is small: you get a type from it after you made it yourself in an exercise.</p>
+    </div>
+    <dl>
+      <dt>Chance</dt><dd><code>Probability</code>: never less than 0%, and never more than 100%</dd>
+      <dt>Numbers</dt><dd><code>Fraction</code>: 1/10 + 2/10 is exactly 3/10, and not 0.30000000000000004</dd>
+    </dl>
   </div>
 
   <h2 id="huygens">Who was Huygens?</h2>
@@ -130,69 +156,5 @@ is between 0 and 1, not 4.0</code></pre>
   </div>
 </main>
 <footer>Part of <a href="https://markhm.github.io/">Learn and play with science, in Java</a>, together with <a href="https://markhm.github.io/stevin-physics/">Stevin Physics</a>, <a href="https://markhm.github.io/vant-hoff-chemistry/">Van ’t Hoff Chemistry</a> and <a href="https://markhm.github.io/van-leeuwenhoek-biology/">Van Leeuwenhoek Biology</a>.<br> Made by <a href="https://github.com/markhm">Mark Hissink Muller</a> and <a href="https://claude.com/claude-code">Claude Code</a>, with <a href="https://www.jfree.org/jfreechart/">JFreeChart</a> by David Gilbert and contributors, and <a href="https://djunits.org/manual/">DJUnits</a> by Alexander Verbraeck and colleagues.<br> Free to use, change and share under the <a href="https://github.com/markhm/huygens-maths/blob/master/LICENSE">BSD 3-Clause license</a>.</footer>
-<script>
-  // Shows one level at a time. Without JavaScript, all levels are simply below each other
-  const tabs = [...document.querySelectorAll('[role=tab]')];
-
-  function show(tab) {
-    for (const other of tabs) {
-      const chosen = other === tab;
-      other.setAttribute('aria-selected', chosen);
-      other.tabIndex = chosen ? 0 : -1;
-      document.getElementById(other.getAttribute('aria-controls')).hidden = !chosen;
-    }
-  }
-
-  // A link to #level-2 opens that tab
-  function showFromAddress() {
-    const tab = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
-    if (tab) {
-      show(tab);
-      document.querySelector(location.hash).scrollIntoView();
-    }
-  }
-
-  tabs.forEach((tab, i) => {
-    tab.addEventListener('click', () => show(tab));
-    tab.addEventListener('keydown', event => {
-      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
-      if (step) {
-        const next = tabs[(i + step + tabs.length) % tabs.length];
-        show(next);
-        next.focus();
-      }
-    });
-  });
-
-  document.querySelector('.tabs').hidden = false;
-  show(tabs[0]);
-  showFromAddress();
-  addEventListener('hashchange', showFromAddress);
-
-  // The button for light or dark. If you choose what your computer uses already, the page follows the computer again
-  const themeButton = document.querySelector('.theme');
-  const computerIsDark = matchMedia('(prefers-color-scheme: dark)');
-
-  function isDark() {
-    const chosen = document.documentElement.dataset.theme;
-    return chosen ? chosen === 'dark' : computerIsDark.matches;
-  }
-
-  function showThemeButton() {
-    themeButton.textContent = isDark() ? '☀ Light' : '☾ Dark';
-    themeButton.setAttribute('aria-label', 'Switch to ' + (isDark() ? 'light' : 'dark') + ' colors');
-  }
-
-  themeButton.addEventListener('click', () => {
-    const dark = !isDark();
-    const theme = dark === computerIsDark.matches ? '' : dark ? 'dark' : 'light';
-    document.documentElement.dataset.theme = theme;
-    try { localStorage.setItem('theme', theme); } catch { /* then only this page changes */ }
-    showThemeButton();
-  });
-  computerIsDark.addEventListener('change', showThemeButton);
-  themeButton.hidden = false;
-  showThemeButton();
-</script>
 </body>
 </html>

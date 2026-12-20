@@ -354,21 +354,24 @@ With a <code>double</code>, the small mistakes grow in every step.</p>
 <details>
 <summary>Hint: you can stay with whole numbers</summary>
 
-<p>With <code>top</code> and <code>bottom</code>, the whole part is
-<code>top / bottom</code>, and the rest is <code>top % bottom</code>.
-Turning it upside down means that the bottom becomes the new top, and
-the rest becomes the new bottom. Stop when the rest is 0.</p>
+<p>Call the numerator <code>n</code> and the denominator <code>d</code>.
+The whole part is <code>n / d</code>, and the rest is
+<code>n % d</code>. Turning it upside down means that <code>d</code>
+becomes the new <code>n</code>, and the rest becomes the new
+<code>d</code>. Stop when the rest is 0.</p>
 </details>
 
 <details>
 <summary>The answer</summary>
 
-<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span>bottom <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    parts<span class="op">.</span><span class="fu">add</span><span class="op">(</span>top <span class="op">/</span> bottom<span class="op">);</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> rest <span class="op">=</span> top <span class="op">%</span> bottom<span class="op">;</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    top <span class="op">=</span> bottom<span class="op">;</span></span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    bottom <span class="op">=</span> rest<span class="op">;</span></span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> n <span class="op">=</span> number<span class="op">.</span><span class="fu">numerator</span><span class="op">();</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="dt">long</span> d <span class="op">=</span> number<span class="op">.</span><span class="fu">denominator</span><span class="op">();</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span>d <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    parts<span class="op">.</span><span class="fu">add</span><span class="op">(</span>n <span class="op">/</span> d<span class="op">);</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> rest <span class="op">=</span> n <span class="op">%</span> d<span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    n <span class="op">=</span> d<span class="op">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    d <span class="op">=</span> rest<span class="op">;</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>You get 29, 2, 2, 1, 5, 1, 4, 1, 1, 2, 1, 6, 1, 10, 2, 2, 3.</p>
 <p>Have you seen this loop before? It&#39;s the same one that makes a
 fraction simple, in <a href="../../level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.html">A
@@ -388,8 +391,8 @@ degrees are they wrong?</p>
 <p>For 29, 2, 2: begin with the last 2. Turn it upside down, and add it
 to the number before: 2 + 1/2 = 5/2. Again: 29 + 2/5 = 147/5.</p>
 <p><code>Fraction</code> has a method <code>plus</code>. Turning it
-upside down is a new <code>Fraction</code> with the bottom and the top
-swapped.</p>
+upside down is a new <code>Fraction</code> with the numerator and the
+denominator swapped.</p>
 </details>
 
 <details>
@@ -437,8 +440,8 @@ them with a few divisions, and your computer needed 45,796 tries.</p>
 </details>
 
 <p>Is that luck? Let your program check it: is there any fraction with a
-smaller bottom than 206/7, that is closer to the real number? And for
-147/5 and 1177/40?</p>
+smaller denominator than 206/7, that is closer to the real number? And
+for 147/5 and 1177/40?</p>
 <details>
 <summary>The answer</summary>
 
