@@ -265,4 +265,4 @@ A huge number of keys is not enough. There must be no pattern left either. Moder
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [Dice that beat each other](../../level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.md), the first exercise of level 2.
+**Next:** [Draw a star](../5_draw_a_star/draw_a_star.md)

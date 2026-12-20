@@ -8,6 +8,7 @@
 | [The same birthday](exercises/docs/level-1/2_the_same_birthday/the_same_birthday.md) | 1 | How many people do you need, until two of them probably have the same one? |
 | [A computer that can't add](exercises/docs/level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.md) | 1 | 0.1 + 0.2 is not 0.3. Can you do better? |
 | [Secret messages](exercises/docs/level-1/4_secret_messages/secret_messages.md) | 1 | Can you read a secret without the key? |
+| [Draw a star](exercises/docs/level-1/5_draw_a_star/draw_a_star.md) | 1 | Which stars can you draw without lifting your pen? |
 | [Dice that beat each other](exercises/docs/level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.md) | 2 | Which of these three dice is the best? |
 | [The game that stopped](exercises/docs/level-2/2_the_game_that_stopped/the_game_that_stopped.md) | 2 | It's 2–1, and you have to stop. How do you share the money? |
 | [Is the test right?](exercises/docs/level-2/3_is_the_test_right/is_the_test_right.md) | 2 | A test says that you are ill. Are you? |
