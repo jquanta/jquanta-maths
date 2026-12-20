@@ -182,7 +182,8 @@ Swap each card only with itself, or with a card that comes *after* it. Then ther
 
 ## Where this comes from
 
-- **The seven times, and the rules for a person:** [Shuffling](https://en.wikipedia.org/wiki/Shuffling) on Wikipedia.
+- **The seven times:** [Shuffling](https://en.wikipedia.org/wiki/Shuffling) on Wikipedia.
+- **The rules for a person:** [Gilbert–Shannon–Reeds model](https://en.wikipedia.org/wiki/Gilbert%E2%80%93Shannon%E2%80%93Reeds_model) on Wikipedia.
 - **The perfect shuffle:** [Faro shuffle](https://en.wikipedia.org/wiki/Faro_shuffle) on Wikipedia.
 - **The fair one:** [Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle) on Wikipedia.
 

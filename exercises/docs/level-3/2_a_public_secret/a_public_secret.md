@@ -150,7 +150,7 @@ So write a method `crack`. Then use it on larger keys. `BigInteger.probablePrime
 
 If you try all possible divisors, every 2 digits more take about 10 times as long. On our computer, 18 digits took less than a second.
 
-A real product often has 617 digits. With this method, the whole age of the universe is far too short. There are much smarter methods, but for a number like that, nobody has found one that is fast enough.
+In real keys, the product often has about 617 digits. With this method, the whole age of the universe is far too short. There are much smarter methods, but for a number like that, nobody has found one that is fast enough.
 
 </details>
 
@@ -158,7 +158,7 @@ And that's the trick: multiplying two prime numbers is easy, but going back is h
 
 ## Step 6: send a text
 
-Make a key of 2048 bits, so two prime numbers of 1024 bits. That's the size with 617 digits. How do you lock a *text* with it? And does it come back?
+Make a key of 2048 bits, so two prime numbers of 1024 bits. That's the size with about 617 digits. How do you lock a *text* with it? And does it come back?
 
 <details>
 <summary>Hint: a text is a number</summary>
@@ -166,6 +166,26 @@ Make a key of 2048 bits, so two prime numbers of 1024 bits. That's the size with
 A text is a row of bytes, and `new BigInteger(1, bytes)` turns those into one large number. The 1 means that it's not negative.
 
 Don't lock each letter separately. Then every E becomes the same number, and you can find it by counting, like in *Secret messages*.
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+`text.getBytes(StandardCharsets.UTF_8)` gives you the bytes. And this is the way back:
+
+```java
+static String toText(BigInteger number) {
+    byte[] bytes = number.toByteArray();
+    // Java sometimes puts an extra 0 in front,
+    // to show that the number isn't negative
+    int start = bytes[0] == 0 ? 1 : 0;
+    int length = bytes.length - start;
+    return new String(bytes, start, length, StandardCharsets.UTF_8);
+}
+```
+
+Without that extra step, *Meet me* comes back correctly, but *één* doesn't. So always test with strange texts as well!
 
 </details>
 
