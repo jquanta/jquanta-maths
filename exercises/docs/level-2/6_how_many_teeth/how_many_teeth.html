@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>How many teeth?</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<h1 id="how-many-teeth">How many teeth?</h1>
+<p><strong>Christiaan Huygens wants to build a machine that shows the
+planets. Saturn must turn 29.425 times as slowly as the Earth. But a
+wheel can&#39;t have 0.425 teeth!</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBIHNtYWxsIHdoZWVsIHdpdGggNyB0ZWV0aCB0dXJucyBhIHZlcnkgbGFyZ2Ugd2hlZWwgd2l0aCBTYXR1cm4gb24gaXQuIEhvdyBtYW55IHRlZXRoIGRvZXMgdGhlIGxhcmdlIG9uZSBoYXZlPyI+CjxkZWZzPjxjbGlwUGF0aCBpZD0iYyI+PHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0MjAiIHJ4PSIxMiIvPjwvY2xpcFBhdGg+PC9kZWZzPgo8ZyBjbGlwLXBhdGg9InVybCgjYykiPjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDIwIiBmaWxsPSIjZjRmN2ZiIi8+CjxwYXRoIGQ9Ik0yNTkuNCAyMjkuMkwyNDIuMSAyMjQuOUwyNDIuMiAyMTUuNEwyNTkuNyAyMTEuNkwyNjAuMCAxOTkuOUwyNDIuOCAxOTUuMUwyNDMuMyAxODUuNkwyNjAuOCAxODIuNEwyNjEuNiAxNzAuN0wyNDQuNSAxNjUuNEwyNDUuMiAxNTUuOUwyNjIuOSAxNTMuMkwyNjQuMCAxNDEuNkwyNDcuMSAxMzUuN0wyNDguMSAxMjYuM0wyNjUuOCAxMjQuMUwyNjcuMyAxMTIuNUwyNTAuNiAxMDYuMkwyNTEuOSA5Ni43TDI2OS43IDk1LjFMMjcxLjQgODMuNkwyNTQuOSA3Ni43TDI1Ni41IDY3LjNMMjc0LjQgNjYuM0wyNzYuNSA1NC44TDI2MC4yIDQ3LjRMMjYyLjEgMzguMUwyNzkuOSAzNy42TDI4Mi40IDI2LjFMMjY2LjQgMTguM0wyNjguNSA5LjBMMjg2LjQgOS4wTDI4OS4yIC0yLjNMMjczLjQgLTEwLjdMMjc1LjkgLTE5LjlMMjkzLjcgLTE5LjNMMjk2LjkgLTMwLjVMMjgxLjQgLTM5LjNMMjg0LjEgLTQ4LjVMMzAxLjkgLTQ3LjNMMzA1LjQgLTU4LjVMMjkwLjIgLTY3LjhMMjkzLjIgLTc2LjhMMzExLjAgLTc1LjJMMzE0LjggLTg2LjJMMjk5LjggLTk2LjBMMzAzLjEgLTEwNC45TDMyMC44IC0xMDIuN0wzMjUuMCAtMTEzLjZMMzEwLjMgLTEyMy44TDMxMy45IC0xMzIuNkwzMzEuNSAtMTI5LjlMMzM2LjEgLTE0MC43TDMyMS43IC0xNTEuM0wzMjUuNSAtMTYwLjFMMzQzLjEgLTE1Ni44TDM0Ny45IC0xNjcuNEwzMzMuOSAtMTc4LjVMMzM4LjAgLTE4Ny4xTDM1NS40IC0xODMuM0wzNjAuNiAtMTkzLjhMMzQ2LjkgLTIwNS4zTDM1MS4zIC0yMTMuN0wzNjguNiAtMjA5LjRMMzc0LjEgLTIxOS43TDM2MC44IC0yMzEuNkwzNjUuNCAtMjQwLjBMMzgyLjUgLTIzNS4xTDM4OC4zIC0yNDUuMkwzNzUuNCAtMjU3LjZMMzgwLjIgLTI2NS44TDM5Ny4zIC0yNjAuM0w0MDMuNCAtMjcwLjNMMzkwLjggLTI4My4wTDM5NS45IC0yOTEuMUw0MTIuOCAtMjg1LjJMNDE5LjIgLTI5NC45TDQwNy4wIC0zMDguMEw0MTIuMyAtMzE1LjlMNDI5LjAgLTMwOS41TDQzNS43IC0zMTkuMUw0MjMuOSAtMzMyLjVMNDI5LjUgLTM0MC4yTDQ0Ni4wIC0zMzMuM0w0NTMuMCAtMzQyLjdMNDQxLjYgLTM1Ni41TDQ0Ny40IC0zNjQuMEw0NjMuNyAtMzU2LjZMNDcwLjkgLTM2NS43TDQ2MC4wIC0zNzkuOUw0NjYuMCAtMzg3LjJMNDgyLjAgLTM3OS4zTDQ4OS42IC0zODguMkw0NzkuMSAtNDAyLjdMNDg1LjQgLTQwOS45TDUwMS4xIC00MDEuNUw1MDguOSAtNDEwLjJMNDk4LjkgLTQyNS4wTDUwNS40IC00MzEuOUw1MjAuOSAtNDIzLjBMNTI4LjkgLTQzMS41TDUxOS40IC00NDYuNkw1MjYuMCAtNDUzLjRMNTQxLjMgLTQ0NC4wTDU0OS42IC00NTIuMkw1NDAuNSAtNDY3LjZMNTQ3LjQgLTQ3NC4yTDU2Mi4zIC00NjQuM0w1NzAuOSAtNDcyLjNMNTYyLjIgLTQ4Ny45TDU2OS4zIC00OTQuM0w1ODMuOSAtNDg0LjBMNTkyLjcgLTQ5MS43TDU4NC42IC01MDcuNkw1OTEuOCAtNTEzLjdMNjA2LjEgLTUwMy4wTDYxNS4yIC01MTAuNEw2MDcuNSAtNTI2LjZMNjE1LjAgLTUzMi41TDYyOC45IC01MjEuM0w2MzguMiAtNTI4LjVMNjMxLjAgLTU0NC44TDYzOC42IC01NTAuNUw2NTIuMyAtNTM5LjBMNjYxLjggLTU0NS44TDY1NS4xIC01NjIuNEw2NjIuOSAtNTY3LjhMNjc2LjEgLTU1NS45TDY4NS44IC01NjIuNEw2NzkuNiAtNTc5LjJMNjg3LjYgLTU4NC40TDcwMC41IC01NzIuMEw3MTAuNCAtNTc4LjNMNzA0LjcgLTU5NS4yTDcxMi44IC02MDAuMkw3MjUuNCAtNTg3LjRMNzM1LjQgLTU5My40TDczMC4zIC02MTAuNUw3MzguNiAtNjE1LjJMNzUwLjcgLTYwMi4xTDc2MC45IC02MDcuN0w3NTYuMyAtNjI1LjBMNzY0LjcgLTYyOS41TDc3Ni40IC02MTYuMEw3ODYuOCAtNjIxLjNMNzgyLjcgLTYzOC43TDc5MS4zIC02NDIuOUw4MDIuNiAtNjI5LjBMODEzLjEgLTYzNC4wTDgwOS42IC02NTEuNkw4MTguMiAtNjU1LjVMODI5LjEgLTY0MS4zTDgzOS44IC02NDYuMEw4MzYuOCAtNjYzLjZMODQ1LjYgLTY2Ny4zTDg1Ni4wIC02NTIuOEw4NjYuOSAtNjU3LjFMODY0LjQgLTY3NC44TDg3My4zIC02NzguMkw4ODMuMyAtNjYzLjRMODk0LjIgLTY2Ny40TDg5Mi4zIC02ODUuMkw5MDEuMyAtNjg4LjNMOTEwLjggLTY3My4yTDkyMS45IC02NzYuOUw5MjAuNSAtNjk0LjdMOTI5LjYgLTY5Ny42TDkzOC43IC02ODIuMUw5NDkuOSAtNjg1LjVMOTQ5LjAgLTcwMy4zTDk1OC4yIC03MDUuOUw5NjYuOCAtNjkwLjJMOTc4LjEgLTY5My4yTDk3Ny43IC03MTEuMUw5ODcuMCAtNzEzLjRMOTk1LjEgLTY5Ny41TDEwMDYuNSAtNzAwLjFMMTAwNi43IC03MTguMEwxMDE2LjAgLTcyMC4wTDEwMjMuNiAtNzAzLjhMMTAzNS4xIC03MDYuMkwxMDM1LjkgLTcyNC4wTDEwNDUuMiAtNzI1LjdMMTA1Mi4zIC03MDkuM0wxMDYzLjkgLTcxMS4zTDEwNjUuMiAtNzI5LjFMMTA3NC42IC03MzAuNkwxMDgxLjIgLTcxNC4wTDEwOTIuOCAtNzE1LjZMMTA5NC43IC03MzMuM0wxMTA0LjEgLTczNC41TDExMTAuMiAtNzE3LjdMMTEyMS45IC03MTguOUwxMTI0LjMgLTczNi43TDExMzMuNyAtNzM3LjVMMTEzOS4zIC03MjAuNkwxMTUxLjAgLTcyMS40TDExNTMuOSAtNzM5LjFMMTE2My40IC03MzkuN0wxMTY4LjUgLTcyMi41TDExODAuMiAtNzIzLjBMMTE4My43IC03NDAuNkwxMTkzLjIgLTc0MC45TDExOTcuNyAtNzIzLjZMMTIwOS40IC03MjMuOEwxMjEzLjQgLTc0MS4yTDEyMjMuMCAtNzQxLjJMMTIyNy4wIC03MjMuOEwxMjM4LjcgLTcyMy42TDEyNDMuMiAtNzQwLjlMMTI1Mi43IC03NDAuNkwxMjU2LjIgLTcyMy4wTDEyNjcuOSAtNzIyLjVMMTI3My4wIC03MzkuN0wxMjgyLjUgLTczOS4xTDEyODUuNCAtNzIxLjRMMTI5Ny4xIC03MjAuNkwxMzAyLjcgLTczNy41TDEzMTIuMSAtNzM2LjdMMTMxNC41IC03MTguOUwxMzI2LjIgLTcxNy43TDEzMzIuMyAtNzM0LjVMMTM0MS43IC03MzMuM0wxMzQzLjYgLTcxNS42TDEzNTUuMiAtNzE0LjBMMTM2MS44IC03MzAuNkwxMzcxLjIgLTcyOS4xTDEzNzIuNSAtNzExLjNMMTM4NC4xIC03MDkuM0wxMzkxLjIgLTcyNS43TDE0MDAuNSAtNzI0LjBMMTQwMS4zIC03MDYuMkwxNDEyLjggLTcwMy44TDE0MjAuNCAtNzIwLjBMMTQyOS43IC03MTguMEwxNDI5LjkgLTcwMC4xTDE0NDEuMyAtNjk3LjVMMTQ0OS40IC03MTMuNEwxNDU4LjcgLTcxMS4xTDE0NTguMyAtNjkzLjJMMTQ2OS42IC02OTAuMkwxNDc4LjIgLTcwNS45TDE0ODcuNCAtNzAzLjNMMTQ4Ni41IC02ODUuNUwxNDk3LjcgLTY4Mi4xTDE1MDYuOCAtNjk3LjZMMTUxNS45IC02OTQuN0wxNTE0LjUgLTY3Ni45TDE1MjUuNiAtNjczLjJMMTUzNS4xIC02ODguM0wxNTQ0LjEgLTY4NS4yTDE1NDIuMiAtNjY3LjRMMTU1My4xIC02NjMuNEwxNTYzLjEgLTY3OC4yTDE1NzIuMCAtNjc0LjhMMTU2OS41IC02NTcuMUwxNTgwLjQgLTY1Mi44TDE1OTAuOCAtNjY3LjNMMTU5OS42IC02NjMuNkwxNTk2LjYgLTY0Ni4wTDE2MDcuMyAtNjQxLjNMMTYxOC4yIC02NTUuNUwxNjI2LjggLTY1MS42TDE2MjMuMyAtNjM0LjBMMTYzMy44IC02MjkuMEwxNjQ1LjEgLTY0Mi45TDE2NTMuNyAtNjM4LjdMMTY0OS42IC02MjEuM0wxNjYwLjAgLTYxNi4wTDE2NzEuNyAtNjI5LjVMMTY4MC4xIC02MjUuMEwxNjc1LjUgLTYwNy43TDE2ODUuNyAtNjAyLjFMMTY5Ny44IC02MTUuMkwxNzA2LjEgLTYxMC41TDE3MDEuMCAtNTkzLjRMMTcxMS4wIC01ODcuNEwxNzIzLjYgLTYwMC4yTDE3MzEuNyAtNTk1LjJMMTcyNi4wIC01NzguM0wxNzM1LjkgLTU3Mi4wTDE3NDguOCAtNTg0LjRMMTc1Ni44IC01NzkuMkwxNzUwLjYgLTU2Mi40TDE3NjAuMyAtNTU1LjlMMTc3My41IC01NjcuOEwxNzgxLjMgLTU2Mi40TDE3NzQuNiAtNTQ1LjhMMTc4NC4xIC01MzkuMEwxNzk3LjggLTU1MC41TDE4MDUuNCAtNTQ0LjhMMTc5OC4yIC01MjguNUwxODA3LjUgLTUyMS4zTDE4MjEuNCAtNTMyLjVMMTgyOC45IC01MjYuNkwxODIxLjIgLTUxMC40TDE4MzAuMyAtNTAzLjBMMTg0NC42IC01MTMuN0wxODUxLjggLTUwNy42TDE4NDMuNyAtNDkxLjdMMTg1Mi41IC00ODQuMEwxODY3LjEgLTQ5NC4zTDE4NzQuMiAtNDg3LjlMMTg2NS41IC00NzIuM0wxODc0LjEgLTQ2NC4zTDE4ODkuMCAtNDc0LjJMMTg5NS45IC00NjcuNkwxODg2LjggLTQ1Mi4yTDE4OTUuMSAtNDQ0LjBMMTkxMC40IC00NTMuNEwxOTE3LjAgLTQ0Ni42TDE5MDcuNSAtNDMxLjVMMTkxNS41IC00MjMuMEwxOTMxLjAgLTQzMS45TDE5MzcuNSAtNDI1LjBMMTkyNy41IC00MTAuMkwxOTM1LjMgLTQwMS41TDE5NTEuMCAtNDA5LjlMMTk1Ny4zIC00MDIuN0wxOTQ2LjggLTM4OC4yTDE5NTQuNCAtMzc5LjNMMTk3MC40IC0zODcuMkwxOTc2LjQgLTM3OS45TDE5NjUuNSAtMzY1LjdMMTk3Mi43IC0zNTYuNkwxOTg5LjAgLTM2NC4wTDE5OTQuOCAtMzU2LjVMMTk4My40IC0zNDIuN0wxOTkwLjQgLTMzMy4zTDIwMDYuOSAtMzQwLjJMMjAxMi41IC0zMzIuNUwyMDAwLjcgLTMxOS4xTDIwMDcuNCAtMzA5LjVMMjAyNC4xIC0zMTUuOUwyMDI5LjQgLTMwOC4wTDIwMTcuMiAtMjk0LjlMMjAyMy42IC0yODUuMkwyMDQwLjUgLTI5MS4xTDIwNDUuNiAtMjgzLjBMMjAzMy4wIC0yNzAuM0wyMDM5LjEgLTI2MC4zTDIwNTYuMiAtMjY1LjhMMjA2MS4wIC0yNTcuNkwyMDQ4LjEgLTI0NS4yTDIwNTMuOSAtMjM1LjFMMjA3MS4wIC0yNDAuMEwyMDc1LjYgLTIzMS42TDIwNjIuMyAtMjE5LjdMMjA2Ny44IC0yMDkuNEwyMDg1LjEgLTIxMy43TDIwODkuNSAtMjA1LjNMMjA3NS44IC0xOTMuOEwyMDgxLjAgLTE4My4zTDIwOTguNCAtMTg3LjFMMjEwMi41IC0xNzguNUwyMDg4LjUgLTE2Ny40TDIwOTMuMyAtMTU2LjhMMjExMC45IC0xNjAuMUwyMTE0LjcgLTE1MS4zTDIxMDAuMyAtMTQwLjdMMjEwNC45IC0xMjkuOUwyMTIyLjUgLTEzMi42TDIxMjYuMSAtMTIzLjhMMjExMS40IC0xMTMuNkwyMTE1LjYgLTEwMi43TDIxMzMuMyAtMTA0LjlMMjEzNi42IC05Ni4wTDIxMjEuNiAtODYuMkwyMTI1LjQgLTc1LjJMMjE0My4yIC03Ni44TDIxNDYuMiAtNjcuOEwyMTMxLjAgLTU4LjVMMjEzNC41IC00Ny4zTDIxNTIuMyAtNDguNUwyMTU1LjAgLTM5LjNMMjEzOS41IC0zMC41TDIxNDIuNyAtMTkuM0wyMTYwLjUgLTE5LjlMMjE2My4wIC0xMC43TDIxNDcuMiAtMi4zTDIxNTAuMCA5LjBMMjE2Ny45IDkuMEwyMTcwLjAgMTguM0wyMTU0LjAgMjYuMUwyMTU2LjUgMzcuNkwyMTc0LjMgMzguMUwyMTc2LjIgNDcuNEwyMTU5LjkgNTQuOEwyMTYyLjAgNjYuM0wyMTc5LjkgNjcuM0wyMTgxLjUgNzYuN0wyMTY1LjAgODMuNkwyMTY2LjcgOTUuMUwyMTg0LjUgOTYuN0wyMTg1LjggMTA2LjJMMjE2OS4xIDExMi41TDIxNzAuNiAxMjQuMUwyMTg4LjMgMTI2LjNMMjE4OS4zIDEzNS43TDIxNzIuNCAxNDEuNkwyMTczLjUgMTUzLjJMMjE5MS4yIDE1NS45TDIxOTEuOSAxNjUuNEwyMTc0LjggMTcwLjdMMjE3NS42IDE4Mi40TDIxOTMuMSAxODUuNkwyMTkzLjYgMTk1LjFMMjE3Ni40IDE5OS45TDIxNzYuNyAyMTEuNkwyMTk0LjIgMjE1LjRMMjE5NC4zIDIyNC45TDIxNzcuMCAyMjkuMkwyMTc3LjAgMjQwLjhMMjE5NC4zIDI0NS4xTDIxOTQuMiAyNTQuNkwyMTc2LjcgMjU4LjRMMjE3Ni40IDI3MC4xTDIxOTMuNiAyNzQuOUwyMTkzLjEgMjg0LjRMMjE3NS42IDI4Ny42TDIxNzQuOCAyOTkuM0wyMTkxLjkgMzA0LjZMMjE5MS4yIDMxNC4xTDIxNzMuNSAzMTYuOEwyMTcyLjQgMzI4LjRMMjE4OS4zIDMzNC4zTDIxODguMyAzNDMuN0wyMTcwLjYgMzQ1LjlMMjE2OS4xIDM1Ny41TDIxODUuOCAzNjMuOEwyMTg0LjUgMzczLjNMMjE2Ni43IDM3NC45TDIxNjUuMCAzODYuNEwyMTgxLjUgMzkzLjNMMjE3OS45IDQwMi43TDIxNjIuMCA0MDMuN0wyMTU5LjkgNDE1LjJMMjE3Ni4yIDQyMi42TDIxNzQuMyA0MzEuOUwyMTU2LjUgNDMyLjRMMjE1NC4wIDQ0My45TDIxNzAuMCA0NTEuN0wyMTY3LjkgNDYxLjBMMjE1MC4wIDQ2MS4wTDIxNDcuMiA0NzIuM0wyMTYzLjAgNDgwLjdMMjE2MC41IDQ4OS45TDIxNDIuNyA0ODkuM0wyMTM5LjUgNTAwLjVMMjE1NS4wIDUwOS4zTDIxNTIuMyA1MTguNUwyMTM0LjUgNTE3LjNMMjEzMS4wIDUyOC41TDIxNDYuMiA1MzcuOEwyMTQzLjIgNTQ2LjhMMjEyNS40IDU0NS4yTDIxMjEuNiA1NTYuMkwyMTM2LjYgNTY2LjBMMjEzMy4zIDU3NC45TDIxMTUuNiA1NzIuN0wyMTExLjQgNTgzLjZMMjEyNi4xIDU5My44TDIxMjIuNSA2MDIuNkwyMTA0LjkgNTk5LjlMMjEwMC4zIDYxMC43TDIxMTQuNyA2MjEuM0wyMTEwLjkgNjMwLjFMMjA5My4zIDYyNi44TDIwODguNSA2MzcuNEwyMTAyLjUgNjQ4LjVMMjA5OC40IDY1Ny4xTDIwODEuMCA2NTMuM0wyMDc1LjggNjYzLjhMMjA4OS41IDY3NS4zTDIwODUuMSA2ODMuN0wyMDY3LjggNjc5LjRMMjA2Mi4zIDY4OS43TDIwNzUuNiA3MDEuNkwyMDcxLjAgNzEwLjBMMjA1My45IDcwNS4xTDIwNDguMSA3MTUuMkwyMDYxLjAgNzI3LjZMMjA1Ni4yIDczNS44TDIwMzkuMSA3MzAuM0wyMDMzLjAgNzQwLjNMMjA0NS42IDc1My4wTDIwNDAuNSA3NjEuMUwyMDIzLjYgNzU1LjJMMjAxNy4yIDc2NC45TDIwMjkuNCA3NzguMEwyMDI0LjEgNzg1LjlMMjAwNy40IDc3OS41TDIwMDAuNyA3ODkuMUwyMDEyLjUgODAyLjVMMjAwNi45IDgxMC4yTDE5OTAuNCA4MDMuM0wxOTgzLjQgODEyLjdMMTk5NC44IDgyNi41TDE5ODkuMCA4MzQuMEwxOTcyLjcgODI2LjZMMTk2NS41IDgzNS43TDE5NzYuNCA4NDkuOUwxOTcwLjQgODU3LjJMMTk1NC40IDg0OS4zTDE5NDYuOCA4NTguMkwxOTU3LjMgODcyLjdMMTk1MS4wIDg3OS45TDE5MzUuMyA4NzEuNUwxOTI3LjUgODgwLjJMMTkzNy41IDg5NS4wTDE5MzEuMCA5MDEuOUwxOTE1LjUgODkzLjBMMTkwNy41IDkwMS41TDE5MTcuMCA5MTYuNkwxOTEwLjQgOTIzLjRMMTg5NS4xIDkxNC4wTDE4ODYuOCA5MjIuMkwxODk1LjkgOTM3LjZMMTg4OS4wIDk0NC4yTDE4NzQuMSA5MzQuM0wxODY1LjUgOTQyLjNMMTg3NC4yIDk1Ny45TDE4NjcuMSA5NjQuM0wxODUyLjUgOTU0LjBMMTg0My43IDk2MS43TDE4NTEuOCA5NzcuNkwxODQ0LjYgOTgzLjdMMTgzMC4zIDk3My4wTDE4MjEuMiA5ODAuNEwxODI4LjkgOTk2LjZMMTgyMS40IDEwMDIuNUwxODA3LjUgOTkxLjNMMTc5OC4yIDk5OC41TDE4MDUuNCAxMDE0LjhMMTc5Ny44IDEwMjAuNUwxNzg0LjEgMTAwOS4wTDE3NzQuNiAxMDE1LjhMMTc4MS4zIDEwMzIuNEwxNzczLjUgMTAzNy44TDE3NjAuMyAxMDI1LjlMMTc1MC42IDEwMzIuNEwxNzU2LjggMTA0OS4yTDE3NDguOCAxMDU0LjRMMTczNS45IDEwNDIuMEwxNzI2LjAgMTA0OC4zTDE3MzEuNyAxMDY1LjJMMTcyMy42IDEwNzAuMkwxNzExLjAgMTA1Ny40TDE3MDEuMCAxMDYzLjRMMTcwNi4xIDEwODAuNUwxNjk3LjggMTA4NS4yTDE2ODUuNyAxMDcyLjFMMTY3NS41IDEwNzcuN0wxNjgwLjEgMTA5NS4wTDE2NzEuNyAxMDk5LjVMMTY2MC4wIDEwODYuMEwxNjQ5LjYgMTA5MS4zTDE2NTMuNyAxMTA4LjdMMTY0NS4xIDExMTIuOUwxNjMzLjggMTA5OS4wTDE2MjMuMyAxMTA0LjBMMTYyNi44IDExMjEuNkwxNjE4LjIgMTEyNS41TDE2MDcuMyAxMTExLjNMMTU5Ni42IDExMTYuMEwxNTk5LjYgMTEzMy42TDE1OTAuOCAxMTM3LjNMMTU4MC40IDExMjIuOEwxNTY5LjUgMTEyNy4xTDE1NzIuMCAxMTQ0LjhMMTU2My4xIDExNDguMkwxNTUzLjEgMTEzMy40TDE1NDIuMiAxMTM3LjRMMTU0NC4xIDExNTUuMkwxNTM1LjEgMTE1OC4zTDE1MjUuNiAxMTQzLjJMMTUxNC41IDExNDYuOUwxNTE1LjkgMTE2NC43TDE1MDYuOCAxMTY3LjZMMTQ5Ny43IDExNTIuMUwxNDg2LjUgMTE1NS41TDE0ODcuNCAxMTczLjNMMTQ3OC4yIDExNzUuOUwxNDY5LjYgMTE2MC4yTDE0NTguMyAxMTYzLjJMMTQ1OC43IDExODEuMUwxNDQ5LjQgMTE4My40TDE0NDEuMyAxMTY3LjVMMTQyOS45IDExNzAuMUwxNDI5LjcgMTE4OC4wTDE0MjAuNCAxMTkwLjBMMTQxMi44IDExNzMuOEwxNDAxLjMgMTE3Ni4yTDE0MDAuNSAxMTk0LjBMMTM5MS4yIDExOTUuN0wxMzg0LjEgMTE3OS4zTDEzNzIuNSAxMTgxLjNMMTM3MS4yIDExOTkuMUwxMzYxLjggMTIwMC42TDEzNTUuMiAxMTg0LjBMMTM0My42IDExODUuNkwxMzQxLjcgMTIwMy4zTDEzMzIuMyAxMjA0LjVMMTMyNi4yIDExODcuN0wxMzE0LjUgMTE4OC45TDEzMTIuMSAxMjA2LjdMMTMwMi43IDEyMDcuNUwxMjk3LjEgMTE5MC42TDEyODUuNCAxMTkxLjRMMTI4Mi41IDEyMDkuMUwxMjczLjAgMTIwOS43TDEyNjcuOSAxMTkyLjVMMTI1Ni4yIDExOTMuMEwxMjUyLjcgMTIxMC42TDEyNDMuMiAxMjEwLjlMMTIzOC43IDExOTMuNkwxMjI3LjAgMTE5My44TDEyMjMuMCAxMjExLjJMMTIxMy40IDEyMTEuMkwxMjA5LjQgMTE5My44TDExOTcuNyAxMTkzLjZMMTE5My4yIDEyMTAuOUwxMTgzLjcgMTIxMC42TDExODAuMiAxMTkzLjBMMTE2OC41IDExOTIuNUwxMTYzLjQgMTIwOS43TDExNTMuOSAxMjA5LjFMMTE1MS4wIDExOTEuNEwxMTM5LjMgMTE5MC42TDExMzMuNyAxMjA3LjVMMTEyNC4zIDEyMDYuN0wxMTIxLjkgMTE4OC45TDExMTAuMiAxMTg3LjdMMTEwNC4xIDEyMDQuNUwxMDk0LjcgMTIwMy4zTDEwOTIuOCAxMTg1LjZMMTA4MS4yIDExODQuMEwxMDc0LjYgMTIwMC42TDEwNjUuMiAxMTk5LjFMMTA2My45IDExODEuM0wxMDUyLjMgMTE3OS4zTDEwNDUuMiAxMTk1LjdMMTAzNS45IDExOTQuMEwxMDM1LjEgMTE3Ni4yTDEwMjMuNiAxMTczLjhMMTAxNi4wIDExOTAuMEwxMDA2LjcgMTE4OC4wTDEwMDYuNSAxMTcwLjFMOTk1LjEgMTE2Ny41TDk4Ny4wIDExODMuNEw5NzcuNyAxMTgxLjFMOTc4LjEgMTE2My4yTDk2Ni44IDExNjAuMkw5NTguMiAxMTc1LjlMOTQ5LjAgMTE3My4zTDk0OS45IDExNTUuNUw5MzguNyAxMTUyLjFMOTI5LjYgMTE2Ny42TDkyMC41IDExNjQuN0w5MjEuOSAxMTQ2LjlMOTEwLjggMTE0My4yTDkwMS4zIDExNTguM0w4OTIuMyAxMTU1LjJMODk0LjIgMTEzNy40TDg4My4zIDExMzMuNEw4NzMuMyAxMTQ4LjJMODY0LjQgMTE0NC44TDg2Ni45IDExMjcuMUw4NTYuMCAxMTIyLjhMODQ1LjYgMTEzNy4zTDgzNi44IDExMzMuNkw4MzkuOCAxMTE2LjBMODI5LjEgMTExMS4zTDgxOC4yIDExMjUuNUw4MDkuNiAxMTIxLjZMODEzLjEgMTEwNC4wTDgwMi42IDEwOTkuMEw3OTEuMyAxMTEyLjlMNzgyLjcgMTEwOC43TDc4Ni44IDEwOTEuM0w3NzYuNCAxMDg2LjBMNzY0LjcgMTA5OS41TDc1Ni4zIDEwOTUuMEw3NjAuOSAxMDc3LjdMNzUwLjcgMTA3Mi4xTDczOC42IDEwODUuMkw3MzAuMyAxMDgwLjVMNzM1LjQgMTA2My40TDcyNS40IDEwNTcuNEw3MTIuOCAxMDcwLjJMNzA0LjcgMTA2NS4yTDcxMC40IDEwNDguM0w3MDAuNSAxMDQyLjBMNjg3LjYgMTA1NC40TDY3OS42IDEwNDkuMkw2ODUuOCAxMDMyLjRMNjc2LjEgMTAyNS45TDY2Mi45IDEwMzcuOEw2NTUuMSAxMDMyLjRMNjYxLjggMTAxNS44TDY1Mi4zIDEwMDkuMEw2MzguNiAxMDIwLjVMNjMxLjAgMTAxNC44TDYzOC4yIDk5OC41TDYyOC45IDk5MS4zTDYxNS4wIDEwMDIuNUw2MDcuNSA5OTYuNkw2MTUuMiA5ODAuNEw2MDYuMSA5NzMuMEw1OTEuOCA5ODMuN0w1ODQuNiA5NzcuNkw1OTIuNyA5NjEuN0w1ODMuOSA5NTQuMEw1NjkuMyA5NjQuM0w1NjIuMiA5NTcuOUw1NzAuOSA5NDIuM0w1NjIuMyA5MzQuM0w1NDcuNCA5NDQuMkw1NDAuNSA5MzcuNkw1NDkuNiA5MjIuMkw1NDEuMyA5MTQuMEw1MjYuMCA5MjMuNEw1MTkuNCA5MTYuNkw1MjguOSA5MDEuNUw1MjAuOSA4OTMuMEw1MDUuNCA5MDEuOUw0OTguOSA4OTUuMEw1MDguOSA4ODAuMkw1MDEuMSA4NzEuNUw0ODUuNCA4NzkuOUw0NzkuMSA4NzIuN0w0ODkuNiA4NTguMkw0ODIuMCA4NDkuM0w0NjYuMCA4NTcuMkw0NjAuMCA4NDkuOUw0NzAuOSA4MzUuN0w0NjMuNyA4MjYuNkw0NDcuNCA4MzQuMEw0NDEuNiA4MjYuNUw0NTMuMCA4MTIuN0w0NDYuMCA4MDMuM0w0MjkuNSA4MTAuMkw0MjMuOSA4MDIuNUw0MzUuNyA3ODkuMUw0MjkuMCA3NzkuNUw0MTIuMyA3ODUuOUw0MDcuMCA3NzguMEw0MTkuMiA3NjQuOUw0MTIuOCA3NTUuMkwzOTUuOSA3NjEuMUwzOTAuOCA3NTMuMEw0MDMuNCA3NDAuM0wzOTcuMyA3MzAuM0wzODAuMiA3MzUuOEwzNzUuNCA3MjcuNkwzODguMyA3MTUuMkwzODIuNSA3MDUuMUwzNjUuNCA3MTAuMEwzNjAuOCA3MDEuNkwzNzQuMSA2ODkuN0wzNjguNiA2NzkuNEwzNTEuMyA2ODMuN0wzNDYuOSA2NzUuM0wzNjAuNiA2NjMuOEwzNTUuNCA2NTMuM0wzMzguMCA2NTcuMUwzMzMuOSA2NDguNUwzNDcuOSA2MzcuNEwzNDMuMSA2MjYuOEwzMjUuNSA2MzAuMUwzMjEuNyA2MjEuM0wzMzYuMSA2MTAuN0wzMzEuNSA1OTkuOUwzMTMuOSA2MDIuNkwzMTAuMyA1OTMuOEwzMjUuMCA1ODMuNkwzMjAuOCA1NzIuN0wzMDMuMSA1NzQuOUwyOTkuOCA1NjYuMEwzMTQuOCA1NTYuMkwzMTEuMCA1NDUuMkwyOTMuMiA1NDYuOEwyOTAuMiA1MzcuOEwzMDUuNCA1MjguNUwzMDEuOSA1MTcuM0wyODQuMSA1MTguNUwyODEuNCA1MDkuM0wyOTYuOSA1MDAuNUwyOTMuNyA0ODkuM0wyNzUuOSA0ODkuOUwyNzMuNCA0ODAuN0wyODkuMiA0NzIuM0wyODYuNCA0NjEuMEwyNjguNSA0NjEuMEwyNjYuNCA0NTEuN0wyODIuNCA0NDMuOUwyNzkuOSA0MzIuNEwyNjIuMSA0MzEuOUwyNjAuMiA0MjIuNkwyNzYuNSA0MTUuMkwyNzQuNCA0MDMuN0wyNTYuNSA0MDIuN0wyNTQuOSAzOTMuM0wyNzEuNCAzODYuNEwyNjkuNyAzNzQuOUwyNTEuOSAzNzMuM0wyNTAuNiAzNjMuOEwyNjcuMyAzNTcuNUwyNjUuOCAzNDUuOUwyNDguMSAzNDMuN0wyNDcuMSAzMzQuM0wyNjQuMCAzMjguNEwyNjIuOSAzMTYuOEwyNDUuMiAzMTQuMUwyNDQuNSAzMDQuNkwyNjEuNiAyOTkuM0wyNjAuOCAyODcuNkwyNDMuMyAyODQuNEwyNDIuOCAyNzQuOUwyNjAuMCAyNzAuMUwyNTkuNyAyNTguNEwyNDIuMiAyNTQuNkwyNDIuMSAyNDUuMUwyNTkuNCAyNDAuOFoiIGZpbGw9IiNlM2IwNGIiIHN0cm9rZT0iIzhhNjQxNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxjaXJjbGUgY3g9IjEyMTguMiIgY3k9IjIzNSIgcj0iOTM0LjIiIGZpbGw9IiNmMWNmODYiIHN0cm9rZT0iIzhhNjQxNCIgc3Ryb2tlLXdpZHRoPSIyIi8+CjxwYXRoIGQ9Ik0yMzkuOCAyMjguN0wyNTcuNiAyMjkuMUwyNTcuNiAyNDAuOUwyMzkuOCAyNDEuM0wyMzYuMSAyNDguOEwyNDYuOSAyNjMuMEwyMzcuOCAyNzAuM0wyMjYuMyAyNTYuNkwyMTguMiAyNTguNUwyMTMuOCAyNzUuOEwyMDIuNCAyNzMuMkwyMDYuMCAyNTUuN0wxOTkuNCAyNTAuNUwxODMuMiAyNTcuOEwxNzguMSAyNDcuM0wxOTQuMCAyMzkuMkwxOTQuMCAyMzAuOEwxNzguMSAyMjIuN0wxODMuMiAyMTIuMkwxOTkuNCAyMTkuNUwyMDYuMCAyMTQuM0wyMDIuNCAxOTYuOEwyMTMuOCAxOTQuMkwyMTguMiAyMTEuNUwyMjYuMyAyMTMuNEwyMzcuOCAxOTkuN0wyNDYuOSAyMDcuMEwyMzYuMSAyMjEuMloiIGZpbGw9IiNjODQ1MmYiIHN0cm9rZT0iIzZmMjExMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PGNpcmNsZSBjeD0iMjE3LjEiIGN5PSIyMzUiIHI9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzZmMjExMyIgc3Ryb2tlLXdpZHRoPSIyIi8+PC9nPgo8ZyB0cmFuc2Zvcm09InJvdGF0ZSgtMTggNDcwIDIzNSkiPjxjaXJjbGUgY3g9IjQ3MCIgY3k9IjIzNSIgcj0iNDYiIGZpbGw9IiNkOWE0NDEiIHN0cm9rZT0iIzhhNjQxNCIgc3Ryb2tlLXdpZHRoPSIzIi8+PHBhdGggZD0iTTQyNiAyMjNRNDcwIDIzNSA1MTQgMjIzIiBmaWxsPSJub25lIiBzdHJva2U9IiNiMjdmMjIiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik00MjUgMjQ3UTM2MCAyNjIgMzkyIDI0Nk01MTUgMjQ3UTU4MCAyNjIgNTQ4IDI0NiIgZmlsbD0ibm9uZSIvPjxwYXRoIGQ9Ik00MjQgMjM2QzM0MCAyNjIgNDAwIDI3NiA0NzAgMjY4UzYwMCAyNjIgNTE2IDIzNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGE2NDE0IiBzdHJva2Utd2lkdGg9IjkiLz48L2c+CjxyZWN0IHg9IjEyMCIgeT0iMTQiIHdpZHRoPSI1NjAiIGhlaWdodD0iNDQiIHJ4PSIxMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjkyIi8+PHRleHQgeD0iNDAwIiB5PSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkhvdyBtYW55IHRlZXRoIGRvZXMgU2F0dXJuIG5lZWQ/PC90ZXh0Pgo8ZyBmb250LXdlaWdodD0iYm9sZCI+PHRleHQgeD0iMjE3IiB5PSIzMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNjODQ1MmYiPjcgdGVldGg8L3RleHQ+PHRleHQgeD0iMjE3IiB5PSIzMzYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJub3JtYWwiPm9uY2UgYSB5ZWFyPC90ZXh0Pjx0ZXh0IHg9IjY0MCIgeT0iMjI1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI2Ij4/IHRlZXRoPC90ZXh0Pjx0ZXh0IHg9IjY0MCIgeT0iMjU2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXdlaWdodD0ibm9ybWFsIj5vbmNlIGluIDI5LjQyNSB5ZWFyczwvdGV4dD48L2c+Cjwvc3ZnPgo=" alt="A small wheel with 7 teeth turns a very large wheel with Saturn on it. How many teeth does the large one have?" /></p>
+<p>In 1680, Huygens designed a <em>planetarium</em>: a box with wheels,
+in which all planets that were known then go around the Sun. His
+clockmaker built it a year later. This is a real problem that he had to
+solve, and he found a beautiful trick for it.</p>
+<ul>
+<li><strong>Level:</strong> 2, from about 15 years old</li>
+<li><strong>Maths:</strong> fractions that are almost right, and
+continued fractions</li>
+<li><strong>Java:</strong> types that know what is possible, loops and
+lists</li>
+<li><strong>You get:</strong> an empty file</li>
+</ul>
+<h2 id="step-1-two-wheels">Step 1: two wheels</h2>
+<p>A long axle turns once a year. On it is a small wheel, the
+<em>driver</em>. It turns a large ring, and Saturn is on that ring.</p>
+<p>If the driver has 7 teeth and the ring has 70, then the ring turns 10
+times as slowly. So what you need is a fraction: <strong>teeth of the
+ring ÷ teeth of the driver</strong>.</p>
+<p>Huygens had calculated how many years a planet needs for one round.
+He wrote it as a fraction of two whole numbers:</p>
+<table>
+<thead>
+<tr>
+<th>Planet</th>
+<th>Years for one round</th>
+<th>About</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mercury</td>
+<td>25,335 / 105,190</td>
+<td>0.24085</td>
+</tr>
+<tr>
+<td>Venus</td>
+<td>64,725 / 105,190</td>
+<td>0.61532</td>
+</tr>
+<tr>
+<td>Mars</td>
+<td>197,836 / 105,190</td>
+<td>1.88075</td>
+</tr>
+<tr>
+<td>Jupiter</td>
+<td>1,247,057 / 105,190</td>
+<td>11.85528</td>
+</tr>
+<tr>
+<td>Saturn</td>
+<td>77,708,431 / 2,640,858</td>
+<td>29.42545</td>
+</tr>
+</tbody>
+</table>
+<p>Why can&#39;t he just make a ring with 77,708,431 teeth?</p>
+<p>So we need a rule. Let&#39;s say that a wheel has at least
+<strong>7</strong> and at most <strong>220</strong> teeth. Make a type
+<code>Gears</code> for two wheels, that refuses everything else. For the
+fractions, use the <code>Fraction</code> from the library:
+<code>huygens.maths.numbers.Fraction</code>.</p>
+<p>Work in
+<code>exercises/src/main/java/huygens/exercises/level2/HowManyTeeth.java</code>.</p>
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Gears</span><span class="op">(</span><span class="dt">int</span> driver<span class="op">,</span> <span class="dt">int</span> ring<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    Gears <span class="op">{</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="fu">check</span><span class="op">(</span>driver<span class="op">);</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>        <span class="fu">check</span><span class="op">(</span>ring<span class="op">);</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    Fraction <span class="fu">yearsPerRound</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Fraction</span><span class="op">(</span>ring<span class="op">,</span> driver<span class="op">);</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><code>check</code> throws an <code>IllegalArgumentException</code> if
+there are fewer than 7 or more than 220 teeth.</p>
+</details>
+
+<p>Why do you need two types? Aren&#39;t <code>Gears</code> just a
+<code>Fraction</code>?</p>
+<details>
+<summary>The answer</summary>
+
+<p>No. 14 and 166 teeth turn exactly like 7 and 83 teeth, so they give
+the same fraction. But they are different wheels! A clockmaker needs to
+know which ones. And 1/3 is a fine fraction, but nobody can make a wheel
+with 1 tooth.</p>
+</details>
+
+<h2 id="step-2-how-wrong-is-it">Step 2: how wrong is it?</h2>
+<p>The easiest is to round: 29 times as slowly. That&#39;s a driver with 7
+teeth, and a ring with 203.</p>
+<p>How many degrees is Saturn in the wrong place after 100 years? Write
+a method for it. You need it in every step.</p>
+<details>
+<summary>Hint</summary>
+
+<p>After 100 years, the real Saturn has made 100 ÷ 29.42545 rounds.
+Yours has made 100 ÷ 29 rounds. Take the difference. One round is 360
+degrees.</p>
+<p><code>fraction.value()</code> gives you a decimal number.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p><strong>17.95 degrees.</strong> That&#39;s too much. Saturn is then in a
+completely different part of the sky.</p>
+</details>
+
+<p>Now let your program try <em>all</em> wheels from 7 to 220 teeth.
+Which ones are the best for Saturn? And for the other planets?</p>
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Planet</th>
+<th>Driver</th>
+<th>Ring</th>
+<th>Wrong after 100 years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mercury</td>
+<td>191</td>
+<td>46</td>
+<td>7.57°</td>
+</tr>
+<tr>
+<td>Venus</td>
+<td>13</td>
+<td>8</td>
+<td>6.61°</td>
+</tr>
+<tr>
+<td>Mars</td>
+<td>109</td>
+<td>205</td>
+<td>0.15°</td>
+</tr>
+<tr>
+<td>Jupiter</td>
+<td>7</td>
+<td>83</td>
+<td>0.48°</td>
+</tr>
+<tr>
+<td>Saturn</td>
+<td>7</td>
+<td>206</td>
+<td>0.13°</td>
+</tr>
+</tbody>
+</table>
+<p>There are 45,796 pairs, and your computer needs less than a
+second.</p>
+</details>
+
+<h2 id="step-3-without-a-computer">Step 3: without a computer</h2>
+<p>Huygens couldn&#39;t try 45,796 pairs. This is what he did. Follow it
+with a calculator:</p>
+<ol type="1">
+<li>Start with 29.42545. The whole part is <strong>29</strong>. Keep the
+rest: 0.42545.</li>
+<li>The rest is smaller than 1. So turn it upside down: 1 ÷ 0.42545 =
+2.35. The whole part is <strong>2</strong>, and the rest is 0.35.</li>
+<li>Again: 1 ÷ 0.35 = 2.85. The whole part is <strong>2</strong>.</li>
+<li>Go on like this.</li>
+</ol>
+<p>So the number is built like this:</p>
+<pre class="text"><code>                 1
+29.42545 = 29 + -------------
+                     1
+                2 + ---------
+                         1
+                    2 + -----
+                        1 + ...</code></pre>
+<p>This is called a <em>continued fraction</em>. Write a method that
+gives a list of these whole numbers. Use the exact fraction of Huygens.
+With a <code>double</code>, the small mistakes grow in every step.</p>
+<details>
+<summary>Hint: you can stay with whole numbers</summary>
+
+<p>With <code>top</code> and <code>bottom</code>, the whole part is
+<code>top / bottom</code>, and the rest is <code>top % bottom</code>.
+Turning it upside down means that the bottom becomes the new top, and
+the rest becomes the new bottom. Stop when the rest is 0.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">while</span> <span class="op">(</span>bottom <span class="op">!=</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    parts<span class="op">.</span><span class="fu">add</span><span class="op">(</span>top <span class="op">/</span> bottom<span class="op">);</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> rest <span class="op">=</span> top <span class="op">%</span> bottom<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    top <span class="op">=</span> bottom<span class="op">;</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    bottom <span class="op">=</span> rest<span class="op">;</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>You get 29, 2, 2, 1, 5, 1, 4, 1, 1, 2, 1, 6, 1, 10, 2, 2, 3.</p>
+<p>Have you seen this loop before? It&#39;s the same one that makes a
+fraction simple, in <a href="../../level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.html">A
+computer that can&#39;t add</a>. Euclid already knew it. He was only
+interested in the end, and Huygens in what you find on the way.</p>
+</details>
+
+<h2 id="step-4-stop-early">Step 4: stop early</h2>
+<p>If you use the whole list, you get back the fraction that you started
+with. But what happens if you stop early, and forget the rest?</p>
+<p>Write a method that makes one fraction of a list. Try it with the
+first number, the first two, the first three, and so on. How many
+degrees are they wrong?</p>
+<details>
+<summary>Hint: begin at the end</summary>
+
+<p>For 29, 2, 2: begin with the last 2. Turn it upside down, and add it
+to the number before: 2 + 1/2 = 5/2. Again: 29 + 2/5 = 147/5.</p>
+<p><code>Fraction</code> has a method <code>plus</code>. Turning it
+upside down is a new <code>Fraction</code> with the bottom and the top
+swapped.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>List</th>
+<th>Fraction</th>
+<th>Wrong after 100 years</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>29</td>
+<td>29</td>
+<td>17.95°</td>
+</tr>
+<tr>
+<td>29, 2</td>
+<td>59/2</td>
+<td>3.09°</td>
+</tr>
+<tr>
+<td>29, 2, 2</td>
+<td>147/5</td>
+<td>1.06°</td>
+</tr>
+<tr>
+<td>29, 2, 2, 1</td>
+<td><strong>206/7</strong></td>
+<td>0.13°</td>
+</tr>
+<tr>
+<td>29, 2, 2, 1, 5</td>
+<td>1177/40</td>
+<td>0.02°</td>
+</tr>
+</tbody>
+</table>
+<p>There it is: a driver with 7 teeth and a ring with
+<strong>206</strong>! These are the wheels that Huygens chose. He found
+them with a few divisions, and your computer needed 45,796 tries.</p>
+</details>
+
+<p>Is that luck? Let your program check it: is there any fraction with a
+smaller bottom than 206/7, that is closer to the real number? And for
+147/5 and 1177/40?</p>
+<details>
+<summary>The answer</summary>
+
+<p>No, never. If you stop early, you always get the best fraction for
+its size. You have seen it for these three, and mathematicians have
+proved it for every number.</p>
+</details>
+
+<p>And when is it a good moment to stop?</p>
+<details>
+<summary>Hint: look at the next number</summary>
+
+<p>Do the same for Venus. The list is 0, 1, 1, 1, 1, 2,
+<strong>84</strong>, 1, 3, 1, 3. What is special if you stop just before
+the 84?</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Then you get 8/13, and that&#39;s a very good one: the part that you
+forget is only 1/84. So <strong>stop just before a large
+number</strong>.</p>
+</details>
+
+<h2 id="step-5-the-problem-with-mercury">Step 5: the problem with
+Mercury</h2>
+<p>Mercury is fast. It goes around the Sun more than 4 times a year, so
+a small mistake grows quickly. With two wheels, you can&#39;t do better than
+7.57 degrees in 100 years.</p>
+<p>The list of Mercury gives a much better one, 204/847. But nobody can
+make a wheel with 847 teeth. What would you do?</p>
+<details>
+<summary>Hint</summary>
+
+<p>204 = 12 × 17, and 847 = 7 × 121.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Use <strong>two pairs</strong> of wheels, one after the other. The
+first driver has 121 teeth, and turns a wheel with 12. On the same axle
+as that 12 is a wheel with 7 teeth, and that turns the ring with 17.</p>
+<p>What the pairs do is multiplied: 12/121 × 17/7 = 204/847. After 100
+years, Mercury is only <strong>0.10 degrees</strong> wrong. This is what
+Huygens really did.</p>
+</details>
+
+<p>Can you beat Huygens? Find two pairs of wheels that are even better,
+with at most 121 teeth, like his.</p>
+<details>
+<summary>Hint: that&#39;s a lot of wheels</summary>
+
+<p>With four wheels, there are 115 × 115 × 115 × 115 = 175 million
+cases. You can try them all, but there is a smarter way. Only the
+<em>products</em> matter: first driver × second driver, and first ring ×
+second ring.</p>
+<p>So first make a list of all products that are possible. Then you know
+for each product of the drivers which product of the rings you would
+like to have. Is it in your list?</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Drivers with 69 and 118 teeth, and rings with 37 and 53. Then Mercury
+is 0.014 degrees wrong after 100 years. That&#39;s seven times as good!</p>
+<p>But Huygens was right to be happy with his own wheels. He didn&#39;t know
+the year of Mercury that precisely. If your measurement is not perfect,
+perfect wheels don&#39;t help.</p>
+</details>
+
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>Pi:</strong> the list of pi begins with 3, 7, 15, 1, 292.
+Where do you stop, and which famous fractions do you get?</li>
+<li><strong>Leap years:</strong> a year has about 365.2422 days. So how
+often do you need an extra day? The calendar now has 97 leap years in
+every 400 years. Can you find a better one with smaller numbers?</li>
+<li><strong>The most difficult number:</strong> for which number does
+this trick work the worst? (What must the list look like?)</li>
+</ul>
+<details>
+<summary>Some answers</summary>
+
+<ul>
+<li><strong>Pi:</strong> 22/7 and 333/106. Stop before the 292, and you
+get 355/113. That&#39;s right up to 6 decimals.</li>
+<li><strong>Leap years:</strong> the list is 365, 4, 7, 1, 3 and so on.
+You get 1 leap day in 4 years, then 7 in 29, and 8 in 33. The last one
+is a bit better than 97 in 400, but not easy to remember.</li>
+<li><strong>The most difficult number:</strong> 1, 1, 1, 1, and so on,
+forever. There is never a good moment to stop. This is the golden ratio,
+about 1.618.</li>
+</ul>
+</details>
+
+<p><strong>Do you want to see the planets move?</strong> Build them
+without wheels in <a href="https://markhm.github.io/stevin-physics/exercises/docs/level-2/11_build_the_solar_system/build_the_solar_system.html">Build
+the solar system</a> of Stevin Physics.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>The numbers and the wheels of Huygens:</strong> <a href="https://web.archive.org/web/20210413204446/https://repository.tudelft.nl/islandora/object/uuid:34d16f38-51f4-4f55-854a-5f317a5e79af/datastream/OBJ/download">The
+application of continued fractions in Christiaan Huygens&#39;
+planetarium</a> by Dominique van den Bosch, Delft University of
+Technology (2018). We calculated the mistakes ourselves.</li>
+<li><strong>The planetarium:</strong> <a href="https://en.wikipedia.org/wiki/Christiaan_Huygens">Christiaan
+Huygens</a> on Wikipedia.</li>
+<li><strong>The trick:</strong> <a href="https://en.wikipedia.org/wiki/Simple_continued_fraction">Simple
+continued fraction</a> on Wikipedia, also for pi and the golden
+ratio.</li>
+<li><strong>Our choice:</strong> at least 7 and at most 220 teeth. The
+smallest wheel of Huygens has 7 teeth, and the largest has 206.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p><strong>Next:</strong> <a href="../../level-3/1_the_bridges/the_bridges.html">The bridges of
+Königsberg</a>, the first exercise of level 3.</p>
+<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+</body>
+</html>
