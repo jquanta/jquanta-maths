@@ -16,7 +16,7 @@ Several exercises first try something many thousands of times, and then ask for 
 
 ## Choose an exercise
 
-Short on time? After the step in the last column, students have the answer to the main question.
+Short on time? After the step in the last column, students have the answer to the main question. Some of the Java in the table comes later, such as the recursion in The game that stopped and the interface in Find pi.
 
 ### Level 1: from about 13 years old
 
@@ -26,7 +26,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [2. The same birthday](../exercises/docs/level-1/2_the_same_birthday/the_same_birthday.md) | Chance, counting pairs | A `Set`, a chart, types that exist already | Step 4 |
 | [3. A computer that can't add](../exercises/docs/level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.md) | Fractions | A type that can calculate | Step 4 |
 | [4. Secret messages](../exercises/docs/level-1/4_secret_messages/secret_messages.md) | Counting in a circle, how often letters occur | `char`, loops, two types that you can't mix up | Step 4 |
-| [5. Draw a star](../exercises/docs/level-1/5_draw_a_star/draw_a_star.md) | Angles, simplifying fractions. Sine and cosine are given | A loop, a type with methods that give back a new one | Step 5 |
+| [5. Draw a star](../exercises/docs/level-1/5_draw_a_star/draw_a_star.md) | Angles, simplifying fractions. Sine and cosine are given | A loop, a type with methods that give back a new one | Step 4 |
 
 ### Level 2: from about 15 years old
 
@@ -45,7 +45,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [1. The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md) | Graphs, a proof that something is impossible | Sets, recursion, testing one method with another | Step 3 |
 | [2. A secret that everybody may see](../exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | Prime numbers, powers, modular arithmetic | Very large numbers, two types that you can't mix up | Step 4 |
 
-**They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://markhm.github.io/stevin-physics/exercises/docs/level-1/1_the_race/the_race.html) in Stevin Physics. After that, The same birthday is a good start, because its methods are there already, and only empty.
+**They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://markhm.github.io/stevin-physics/exercises/docs/level-1/1_the_race/the_race.html) in Stevin Physics. After that, do Three doors: it starts with an empty file, but the page helps with every step. In The same birthday, the methods are there already, and students only fill them in.
 
 **Do these first:** it helps to do
 
