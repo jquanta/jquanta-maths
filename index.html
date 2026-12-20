@@ -18,17 +18,22 @@
     .theme:hover, .up:hover { border-color: var(--accent); }
     .theme:focus-visible, .up:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .theme[hidden] { display: none; }
+    .name { position: relative; width: fit-content; }
+    .stamp { position: absolute; bottom: calc(100% - .5rem); right: -5.5rem; transform: rotate(12deg); white-space: nowrap; padding: .3rem .8rem; border: 2px solid var(--accent); border-radius: 8px; outline: 1px solid var(--accent); outline-offset: 2px; color: var(--accent); text-align: center; text-decoration: none; font-size: .68rem; line-height: 1.35; }
+    .stamp strong { display: block; font-size: .82rem; letter-spacing: .08em; text-transform: uppercase; }
+    .stamp:hover { background: var(--box); }
+    .stamp:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
     .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; min-height: 29rem; }
     .hero > *, .two > * { min-width: 0; }
     /* The title starts at the same height on all our sites */
     .hero > div { align-self: start; margin-top: 6rem; }
-    @media (min-width: 70rem) { .hero { min-height: 32.1rem; } .hero > div { margin-top: 8.3rem; } }
-    .hero h1 { font-size: 2.9rem; letter-spacing: -.02em; margin-bottom: .75rem; }
+    @media (min-width: 62rem) { .hero { min-height: 32.1rem; } .hero > div { margin-top: 8.3rem; } }
+    .hero h1 { font-size: 3.4rem; letter-spacing: -.02em; margin-bottom: .75rem; }
     .hero svg { display: block; width: 100%; max-width: 20rem; margin: 0 auto; }
     .lead { font-size: 1.25rem; line-height: 1.45; margin: 0 0 1.5rem; }
     .go { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
     .go .main { background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; padding: .6rem 1.1rem; border-radius: 8px; }
-    .cards { list-style: none; padding: 0; margin: 1.5rem 0 2.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.5rem; }
+    .cards { list-style: none; padding: 0; margin: 1.5rem 0 2.5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 13rem), 1fr)); gap: 2rem 1.5rem; }
     .cards li { margin: 0; }
     .cards a { text-decoration: none; display: block; }
     .cards a:hover h3 { text-decoration: underline; }
@@ -53,7 +58,14 @@
     .top { fill: var(--accent); }
     .pip { fill: var(--text); }
     .top ~ .pip { fill: var(--bg); }
-    @media (max-width: 48rem) { body { padding-top: 9rem; } .hero { min-height: 0; } .hero > div { margin-top: 0; } .hero h1 { font-size: 2.3rem; } .hero, .two { grid-template-columns: 1fr; } .hero svg { max-width: 14rem; } }
+    .chart { width: 100%; margin: 1rem 0; border: 1px solid var(--line); }
+    dl { margin: 0; }
+    dt { font-weight: 600; }
+    dd { margin: 0 0 .9rem; color: var(--soft); }
+    @media (max-width: 56rem) { .hero h1 { font-size: 2.6rem; } }
+    @media (max-width: 30rem) { .stamp { right: 0; bottom: calc(100% + .3rem); } }
+    @media (max-width: 22rem) { .hero h1 { font-size: 2.3rem; } .stamp { right: 0; bottom: calc(100% + .5rem); } }
+    @media (max-width: 48rem) { body { padding-top: 9rem; } .hero { min-height: 0; } .hero > div { margin-top: 0; } .hero, .two { grid-template-columns: 1fr; } .hero svg { max-width: 14rem; } }
   </style>
   <script>
     // Light or dark, if you have chosen one here or on one of the other websites
@@ -66,11 +78,41 @@
 <main>
   <div class="hero">
     <div>
-      <h1>Huygens Maths</h1>
+      <div class="name">
+        <h1>Huygens Maths</h1>
+        <a class="stamp" href="#types"><strong>Strongly typed</strong> with your own types</a>
+      </div>
       <p class="lead"><strong>Maths that you can play with, in Java.</strong> You start with a question about doors, dice or secrets, and find the answer with a small program. Often, it’s not what you expect.</p>
       <p class="go"><a class="main" href="exercises/docs/level-1/1_three_doors/three_doors.html">Start with exercise 1</a> <a href="https://github.com/markhm/huygens-maths">See the code on GitHub</a></p>
     </div>
     <svg viewBox="26 10 234 266" aria-hidden="true"><g transform="matrix(104 60 -104 60 143 23)"><path class="side top" d="M0 0H1V1H0Z"/><circle class="pip" cx="0.25" cy="0.25" r=".1"/><circle class="pip" cx="0.75" cy="0.25" r=".1"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/><circle class="pip" cx="0.25" cy="0.75" r=".1"/><circle class="pip" cx="0.75" cy="0.75" r=".1"/></g><g transform="matrix(104 60 0 120 39 83)"><path class="side " d="M0 0H1V1H0Z"/><circle class="pip" cx="0.25" cy="0.75" r=".1"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/><circle class="pip" cx="0.75" cy="0.25" r=".1"/></g><g transform="matrix(104 -60 0 120 143 143)"><path class="side " d="M0 0H1V1H0Z"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/></g></svg>
+  </div>
+
+  <h2 id="goal">Our goal</h2>
+  <div class="text">
+    <p><strong>We want young people to discover maths and programming together, because each makes the other easier to understand.</strong></p>
+    <p>If you can explain a puzzle to a computer, you understand it yourself. And a program is more fun to write if it answers a real question: should you switch doors, and which stars can you draw without lifting your pen?</p>
+    <p>That is why we want:</p>
+    <ul>
+      <li><strong>Questions first.</strong> Every exercise starts with something that you want to know, not with a formula.</li>
+      <li><strong>Mistakes that help you.</strong> A chance of 400% can’t exist, and your program tells you right away.</li>
+      <li><strong>Code that you can read.</strong> Your program looks like the puzzle that it solves, so you can see how it works.</li>
+      <li><strong>Free for everybody.</strong> Use it at home or at school, change it, and share it.</li>
+    </ul>
+    <p>It is made for learning, from about 13 years old, and for the parents and teachers who help. <a href="docs/for_teachers.html">For teachers</a> shows which exercise fits your lesson.</p>
+  </div>
+
+  <h2 id="types">Types that can’t be wrong</h2>
+  <div class="two">
+    <div>
+      <p>To Java, a chance is just a number. So 4 wins in 1 game is fine, and nobody warns you. Here, <strong>you make your own types</strong>, and you decide what can’t exist: a chance of 400%, a door number 7, or a deck with 51 cards.</p>
+      <p>You make a type yourself once. After that, you get it from the library.</p>
+    </div>
+    <pre><code>Probability win = Probability.of(1, 4);
+Probability oops = Probability.of(4, 1);
+
+IllegalArgumentException: A probability
+is between 0 and 1, not 4.0</code></pre>
   </div>
 
   <h2 id="exercises">The exercises</h2>
@@ -111,22 +153,45 @@
   </ol>
   </section>
 
+  <h2 id="chart">Draw your own chart</h2>
+  <div class="two">
+    <div>
+      <p>You get 20 coins every week. Or you get 1 coin now, then 2, then 4, and so on. Which one is better? You need three steps:</p>
+      <pre><code>// 1. Create the chart
+SimpleChart chart =
+        new SimpleChart("Which pocket money?");
+
+// 2. Add points, as many as you like
+chart.addPoint("Twice as many", week, coins);
+
+// 3. Show the chart
+chart.show();</code></pre>
+      <p><a href="exercises/docs/charts_and_drawings.html">Read how to make charts and drawings</a>, with complete examples. With <code>SimpleDrawing</code>, you draw shapes, such as a star.</p>
+    </div>
+    <a href="exercises/docs/charts_and_drawings.html"><img class="chart" src="exercises/docs/chart_example.png" alt="A chart with a flat line at 20 coins, and a line that goes up faster and faster, to 64 coins in week 7"></a>
+  </div>
+
+  <h2 id="start">Getting started</h2>
   <div class="text">
-    <p>Is Java new for you? Begin with <a href="https://markhm.github.io/docs/getting_started.html">Getting started</a>. Are you a teacher, or do you help somebody? Then read <a href="docs/for_teachers.html">For teachers</a>. And if you want to make a picture of your numbers, look at <a href="exercises/docs/charts_and_drawings.html">Charts and drawings</a>.</p>
+    <p>All you need is a computer, and everything is free. <a href="https://markhm.github.io/docs/getting_started.html">Getting started</a> shows you step by step how to install Java and run your first program.</p>
+    <p>Do you have Java 25 already? <a href="https://github.com/markhm/huygens-maths/archive/refs/heads/master.zip">Download everything</a> and begin with <a href="exercises/docs/level-1/1_three_doors/three_doors.html">Three doors</a>.</p>
     <p>This project has just started. Did you try an exercise? <a href="https://github.com/markhm/huygens-maths/issues">Tell us</a> what you liked, and where you got stuck.</p>
   </div>
 
-  <h2 id="types">Types that can’t be wrong</h2>
+  <h2 id="library">The library</h2>
   <div class="two">
     <div>
-      <p>To Java, a chance is just a number. So 4 wins in 1 game is fine, and nobody warns you. Here, <strong>you make your own types</strong>, and you decide what can’t exist: a chance of 400%, a door number 7, or a deck with 51 cards.</p>
-      <p>You make a type yourself once. After that, you get it from the library.</p>
-    </div>
-    <pre><code>Probability win = Probability.of(1, 4);
-Probability oops = Probability.of(4, 1);
+      <p>You throw a die four times. How big is the chance of at least one 6?</p>
+      <pre><code>Probability six = Probability.of(1, 6);
+Probability once = six.atLeastOnce(4);
 
-IllegalArgumentException: A probability
-is between 0 and 1, not 4.0</code></pre>
+System.out.println(once);</code></pre>
+      <p>The answer is 51.8%, so a bit more than a half. The library is small: you get a type from it after you made it yourself in an exercise.</p>
+    </div>
+    <dl>
+      <dt>Chance</dt><dd><code>Probability</code>: never less than 0%, and never more than 100%</dd>
+      <dt>Numbers</dt><dd><code>Fraction</code>: 1/10 + 2/10 is exactly 3/10, and not 0.30000000000000004</dd>
+    </dl>
   </div>
 
   <h2 id="huygens">Who was Huygens?</h2>
