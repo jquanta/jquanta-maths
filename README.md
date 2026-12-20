@@ -1,12 +1,16 @@
 # Huygens Maths
 
-**Maths that you can play with, in Java.** This is a trial with one exercise. Part of [Learn and play with science, in Java](https://markhm.github.io/).
+**Maths that you can play with, in Java.** In the exercises, you make your own types that can't be wrong. This project has just started. Part of [Learn and play with science, in Java](https://markhm.github.io/).
 
 | Exercise | Level | The question |
 |---|---|---|
 | [Three doors](exercises/docs/level-1/1_three_doors/three_doors.md) | 1 | You may change your mind. Should you? |
+| [The same birthday](exercises/docs/level-1/2_the_same_birthday/the_same_birthday.md) | 1 | How many people do you need, until two of them probably have the same one? |
+| [A computer that can't add](exercises/docs/level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.md) | 1 | 0.1 + 0.2 is not 0.3. Can you do better? |
+| [Secret messages](exercises/docs/level-1/4_secret_messages/secret_messages.md) | 1 | Can you read a secret without the key? |
 
-- **Start:** open `exercises/src/main/java/huygens/exercises/level1/ThreeDoors.java`. You need Java 25 or newer, and no libraries.
+- **Start:** open `exercises/src/main/java/huygens/exercises/level1/ThreeDoors.java`. You need Java 25 or newer.
+- **Library:** `lib` has the types that more than one exercise needs. The rule is: you make a type yourself once, and after that you get it from the library. It needs no other libraries.
 - **Solution:** on the branch `solutions`, with its tests.
 - **After changing the text:** `sh exercises/docs/make-html.sh` makes the page again.
 
