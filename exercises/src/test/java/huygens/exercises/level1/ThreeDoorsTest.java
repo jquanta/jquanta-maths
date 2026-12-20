@@ -1,10 +1,10 @@
-package huygens.exercises;
+package huygens.exercises.level1;
 
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;
 
-import static huygens.exercises.ThreeDoors.*;
+import static huygens.exercises.level1.ThreeDoors.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 /**
