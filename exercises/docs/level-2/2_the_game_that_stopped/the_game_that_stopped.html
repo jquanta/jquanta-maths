@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The game that stopped</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="https://markhm.github.io/">← Learn and play with science</a></nav>
+<h1 id="the-game-that-stopped">The game that stopped</h1>
+<p><strong>You toss a coin with a friend. Heads is a point for you,
+tails for your friend. The first with 3 points gets 64 coins. It&#39;s 2–1
+for you, and then dinner is ready. How do you share the
+coins?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBIHNjb3JlIG9mIDIgdG8gMSwgYW5kIDY0IGNvaW5zIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0MjAiIHJ4PSIxMiIgZmlsbD0iI2Y0ZjdmYiIvPgo8dGV4dCB4PSI0MDAiIHk9IjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCI+VGhlIGZpcnN0IHdpdGggMyBwb2ludHMgZ2V0cyBhbGwgY29pbnM8L3RleHQ+PHJlY3QgeD0iNTAiIHk9IjkyIiB3aWR0aD0iMzMwIiBoZWlnaHQ9IjIyMCIgcng9IjE2IiBmaWxsPSIjM2EzZjRhIi8+PGcgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiI+PHRleHQgeD0iMTM1IiB5PSIxMzYiIGZvbnQtc2l6ZT0iMjQiPllvdTwvdGV4dD48dGV4dCB4PSIyOTUiIHk9IjEzNiIgZm9udC1zaXplPSIyNCI+RnJpZW5kPC90ZXh0Pjx0ZXh0IHg9IjEzNSIgeT0iMjY0IiBmb250LXNpemU9IjEyMCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiNmZmQyM2YiPjI8L3RleHQ+PHRleHQgeD0iMjk1IiB5PSIyNjQiIGZvbnQtc2l6ZT0iMTIwIiBmb250LXdlaWdodD0iYm9sZCIgZmlsbD0iI2ZmZDIzZiI+MTwvdGV4dD48dGV4dCB4PSIyMTUiIHk9IjI0NiIgZm9udC1zaXplPSI3MCI+4oCTPC90ZXh0PjwvZz48dGV4dCB4PSIyMTUiIHk9IjM2NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkFuZCB0aGVuIHlvdSBtdXN0IHN0b3A8L3RleHQ+PGVsbGlwc2UgY3g9IjQ3MCIgY3k9IjMwMCIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik00NTMuNSAzMDBWMzA5QTE2LjUgOSAwIDAgMCA0ODYuNSAzMDlWMzAwQTE2LjUgOSAwIDAgMSA0NTMuNSAzMDBaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI0NzAiIGN5PSIyNzciIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDUzLjUgMjc3VjI4NkExNi41IDkgMCAwIDAgNDg2LjUgMjg2VjI3N0ExNi41IDkgMCAwIDEgNDUzLjUgMjc3WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNDcwIiBjeT0iMjU0IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTQ1My41IDI1NFYyNjNBMTYuNSA5IDAgMCAwIDQ4Ni41IDI2M1YyNTRBMTYuNSA5IDAgMCAxIDQ1My41IDI1NFoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjQ3MCIgY3k9IjIzMSIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik00NTMuNSAyMzFWMjQwQTE2LjUgOSAwIDAgMCA0ODYuNSAyNDBWMjMxQTE2LjUgOSAwIDAgMSA0NTMuNSAyMzFaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI0NzAiIGN5PSIyMDgiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDUzLjUgMjA4VjIxN0ExNi41IDkgMCAwIDAgNDg2LjUgMjE3VjIwOEExNi41IDkgMCAwIDEgNDUzLjUgMjA4WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNDcwIiBjeT0iMTg1IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTQ1My41IDE4NVYxOTRBMTYuNSA5IDAgMCAwIDQ4Ni41IDE5NFYxODVBMTYuNSA5IDAgMCAxIDQ1My41IDE4NVoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjQ3MCIgY3k9IjE2MiIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik00NTMuNSAxNjJWMTcxQTE2LjUgOSAwIDAgMCA0ODYuNSAxNzFWMTYyQTE2LjUgOSAwIDAgMSA0NTMuNSAxNjJaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI0NzAiIGN5PSIxMzkiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDUzLjUgMTM5VjE0OEExNi41IDkgMCAwIDAgNDg2LjUgMTQ4VjEzOUExNi41IDkgMCAwIDEgNDUzLjUgMTM5WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNTA2IiBjeT0iMzAwIiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTQ4OS41IDMwMFYzMDlBMTYuNSA5IDAgMCAwIDUyMi41IDMwOVYzMDBBMTYuNSA5IDAgMCAxIDQ4OS41IDMwMFoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjUwNiIgY3k9IjI3NyIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik00ODkuNSAyNzdWMjg2QTE2LjUgOSAwIDAgMCA1MjIuNSAyODZWMjc3QTE2LjUgOSAwIDAgMSA0ODkuNSAyNzdaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1MDYiIGN5PSIyNTQiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDg5LjUgMjU0VjI2M0ExNi41IDkgMCAwIDAgNTIyLjUgMjYzVjI1NEExNi41IDkgMCAwIDEgNDg5LjUgMjU0WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNTA2IiBjeT0iMjMxIiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTQ4OS41IDIzMVYyNDBBMTYuNSA5IDAgMCAwIDUyMi41IDI0MFYyMzFBMTYuNSA5IDAgMCAxIDQ4OS41IDIzMVoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjUwNiIgY3k9IjIwOCIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik00ODkuNSAyMDhWMjE3QTE2LjUgOSAwIDAgMCA1MjIuNSAyMTdWMjA4QTE2LjUgOSAwIDAgMSA0ODkuNSAyMDhaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1MDYiIGN5PSIxODUiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNDg5LjUgMTg1VjE5NEExNi41IDkgMCAwIDAgNTIyLjUgMTk0VjE4NUExNi41IDkgMCAwIDEgNDg5LjUgMTg1WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNTA2IiBjeT0iMTYyIiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTQ4OS41IDE2MlYxNzFBMTYuNSA5IDAgMCAwIDUyMi41IDE3MVYxNjJBMTYuNSA5IDAgMCAxIDQ4OS41IDE2MloiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjUwNiIgY3k9IjEzOSIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik00ODkuNSAxMzlWMTQ4QTE2LjUgOSAwIDAgMCA1MjIuNSAxNDhWMTM5QTE2LjUgOSAwIDAgMSA0ODkuNSAxMzlaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1NDIiIGN5PSIzMDAiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTI1LjUgMzAwVjMwOUExNi41IDkgMCAwIDAgNTU4LjUgMzA5VjMwMEExNi41IDkgMCAwIDEgNTI1LjUgMzAwWiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNTQyIiBjeT0iMjc3IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTUyNS41IDI3N1YyODZBMTYuNSA5IDAgMCAwIDU1OC41IDI4NlYyNzdBMTYuNSA5IDAgMCAxIDUyNS41IDI3N1oiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjU0MiIgY3k9IjI1NCIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01MjUuNSAyNTRWMjYzQTE2LjUgOSAwIDAgMCA1NTguNSAyNjNWMjU0QTE2LjUgOSAwIDAgMSA1MjUuNSAyNTRaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1NDIiIGN5PSIyMzEiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTI1LjUgMjMxVjI0MEExNi41IDkgMCAwIDAgNTU4LjUgMjQwVjIzMUExNi41IDkgMCAwIDEgNTI1LjUgMjMxWiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNTQyIiBjeT0iMjA4IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTUyNS41IDIwOFYyMTdBMTYuNSA5IDAgMCAwIDU1OC41IDIxN1YyMDhBMTYuNSA5IDAgMCAxIDUyNS41IDIwOFoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjU0MiIgY3k9IjE4NSIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01MjUuNSAxODVWMTk0QTE2LjUgOSAwIDAgMCA1NTguNSAxOTRWMTg1QTE2LjUgOSAwIDAgMSA1MjUuNSAxODVaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1NDIiIGN5PSIxNjIiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTI1LjUgMTYyVjE3MUExNi41IDkgMCAwIDAgNTU4LjUgMTcxVjE2MkExNi41IDkgMCAwIDEgNTI1LjUgMTYyWiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNTQyIiBjeT0iMTM5IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTUyNS41IDEzOVYxNDhBMTYuNSA5IDAgMCAwIDU1OC41IDE0OFYxMzlBMTYuNSA5IDAgMCAxIDUyNS41IDEzOVoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjU3OCIgY3k9IjMwMCIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01NjEuNSAzMDBWMzA5QTE2LjUgOSAwIDAgMCA1OTQuNSAzMDlWMzAwQTE2LjUgOSAwIDAgMSA1NjEuNSAzMDBaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1NzgiIGN5PSIyNzciIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTYxLjUgMjc3VjI4NkExNi41IDkgMCAwIDAgNTk0LjUgMjg2VjI3N0ExNi41IDkgMCAwIDEgNTYxLjUgMjc3WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNTc4IiBjeT0iMjU0IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTU2MS41IDI1NFYyNjNBMTYuNSA5IDAgMCAwIDU5NC41IDI2M1YyNTRBMTYuNSA5IDAgMCAxIDU2MS41IDI1NFoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjU3OCIgY3k9IjIzMSIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01NjEuNSAyMzFWMjQwQTE2LjUgOSAwIDAgMCA1OTQuNSAyNDBWMjMxQTE2LjUgOSAwIDAgMSA1NjEuNSAyMzFaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1NzgiIGN5PSIyMDgiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTYxLjUgMjA4VjIxN0ExNi41IDkgMCAwIDAgNTk0LjUgMjE3VjIwOEExNi41IDkgMCAwIDEgNTYxLjUgMjA4WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNTc4IiBjeT0iMTg1IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTU2MS41IDE4NVYxOTRBMTYuNSA5IDAgMCAwIDU5NC41IDE5NFYxODVBMTYuNSA5IDAgMCAxIDU2MS41IDE4NVoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjU3OCIgY3k9IjE2MiIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01NjEuNSAxNjJWMTcxQTE2LjUgOSAwIDAgMCA1OTQuNSAxNzFWMTYyQTE2LjUgOSAwIDAgMSA1NjEuNSAxNjJaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI1NzgiIGN5PSIxMzkiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTYxLjUgMTM5VjE0OEExNi41IDkgMCAwIDAgNTk0LjUgMTQ4VjEzOUExNi41IDkgMCAwIDEgNTYxLjUgMTM5WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNjE0IiBjeT0iMzAwIiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTU5Ny41IDMwMFYzMDlBMTYuNSA5IDAgMCAwIDYzMC41IDMwOVYzMDBBMTYuNSA5IDAgMCAxIDU5Ny41IDMwMFoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjYxNCIgY3k9IjI3NyIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01OTcuNSAyNzdWMjg2QTE2LjUgOSAwIDAgMCA2MzAuNSAyODZWMjc3QTE2LjUgOSAwIDAgMSA1OTcuNSAyNzdaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI2MTQiIGN5PSIyNTQiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTk3LjUgMjU0VjI2M0ExNi41IDkgMCAwIDAgNjMwLjUgMjYzVjI1NEExNi41IDkgMCAwIDEgNTk3LjUgMjU0WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNjE0IiBjeT0iMjMxIiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTU5Ny41IDIzMVYyNDBBMTYuNSA5IDAgMCAwIDYzMC41IDI0MFYyMzFBMTYuNSA5IDAgMCAxIDU5Ny41IDIzMVoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjYxNCIgY3k9IjIwOCIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01OTcuNSAyMDhWMjE3QTE2LjUgOSAwIDAgMCA2MzAuNSAyMTdWMjA4QTE2LjUgOSAwIDAgMSA1OTcuNSAyMDhaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI2MTQiIGN5PSIxODUiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNTk3LjUgMTg1VjE5NEExNi41IDkgMCAwIDAgNjMwLjUgMTk0VjE4NUExNi41IDkgMCAwIDEgNTk3LjUgMTg1WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNjE0IiBjeT0iMTYyIiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTU5Ny41IDE2MlYxNzFBMTYuNSA5IDAgMCAwIDYzMC41IDE3MVYxNjJBMTYuNSA5IDAgMCAxIDU5Ny41IDE2MloiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjYxNCIgY3k9IjEzOSIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik01OTcuNSAxMzlWMTQ4QTE2LjUgOSAwIDAgMCA2MzAuNSAxNDhWMTM5QTE2LjUgOSAwIDAgMSA1OTcuNSAxMzlaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI2NTAiIGN5PSIzMDAiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNjMzLjUgMzAwVjMwOUExNi41IDkgMCAwIDAgNjY2LjUgMzA5VjMwMEExNi41IDkgMCAwIDEgNjMzLjUgMzAwWiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNjUwIiBjeT0iMjc3IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTYzMy41IDI3N1YyODZBMTYuNSA5IDAgMCAwIDY2Ni41IDI4NlYyNzdBMTYuNSA5IDAgMCAxIDYzMy41IDI3N1oiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjY1MCIgY3k9IjI1NCIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik02MzMuNSAyNTRWMjYzQTE2LjUgOSAwIDAgMCA2NjYuNSAyNjNWMjU0QTE2LjUgOSAwIDAgMSA2MzMuNSAyNTRaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI2NTAiIGN5PSIyMzEiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNjMzLjUgMjMxVjI0MEExNi41IDkgMCAwIDAgNjY2LjUgMjQwVjIzMUExNi41IDkgMCAwIDEgNjMzLjUgMjMxWiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNjUwIiBjeT0iMjA4IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTYzMy41IDIwOFYyMTdBMTYuNSA5IDAgMCAwIDY2Ni41IDIxN1YyMDhBMTYuNSA5IDAgMCAxIDYzMy41IDIwOFoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjY1MCIgY3k9IjE4NSIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik02MzMuNSAxODVWMTk0QTE2LjUgOSAwIDAgMCA2NjYuNSAxOTRWMTg1QTE2LjUgOSAwIDAgMSA2MzMuNSAxODVaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI2NTAiIGN5PSIxNjIiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNjMzLjUgMTYyVjE3MUExNi41IDkgMCAwIDAgNjY2LjUgMTcxVjE2MkExNi41IDkgMCAwIDEgNjMzLjUgMTYyWiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNjUwIiBjeT0iMTM5IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTYzMy41IDEzOVYxNDhBMTYuNSA5IDAgMCAwIDY2Ni41IDE0OFYxMzlBMTYuNSA5IDAgMCAxIDYzMy41IDEzOVoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjY4NiIgY3k9IjMwMCIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik02NjkuNSAzMDBWMzA5QTE2LjUgOSAwIDAgMCA3MDIuNSAzMDlWMzAwQTE2LjUgOSAwIDAgMSA2NjkuNSAzMDBaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI2ODYiIGN5PSIyNzciIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNjY5LjUgMjc3VjI4NkExNi41IDkgMCAwIDAgNzAyLjUgMjg2VjI3N0ExNi41IDkgMCAwIDEgNjY5LjUgMjc3WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNjg2IiBjeT0iMjU0IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTY2OS41IDI1NFYyNjNBMTYuNSA5IDAgMCAwIDcwMi41IDI2M1YyNTRBMTYuNSA5IDAgMCAxIDY2OS41IDI1NFoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjY4NiIgY3k9IjIzMSIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik02NjkuNSAyMzFWMjQwQTE2LjUgOSAwIDAgMCA3MDIuNSAyNDBWMjMxQTE2LjUgOSAwIDAgMSA2NjkuNSAyMzFaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI2ODYiIGN5PSIyMDgiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNjY5LjUgMjA4VjIxN0ExNi41IDkgMCAwIDAgNzAyLjUgMjE3VjIwOEExNi41IDkgMCAwIDEgNjY5LjUgMjA4WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNjg2IiBjeT0iMTg1IiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTY2OS41IDE4NVYxOTRBMTYuNSA5IDAgMCAwIDcwMi41IDE5NFYxODVBMTYuNSA5IDAgMCAxIDY2OS41IDE4NVoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjY4NiIgY3k9IjE2MiIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik02NjkuNSAxNjJWMTcxQTE2LjUgOSAwIDAgMCA3MDIuNSAxNzFWMTYyQTE2LjUgOSAwIDAgMSA2NjkuNSAxNjJaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI2ODYiIGN5PSIxMzkiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNjY5LjUgMTM5VjE0OEExNi41IDkgMCAwIDAgNzAyLjUgMTQ4VjEzOUExNi41IDkgMCAwIDEgNjY5LjUgMTM5WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNzIyIiBjeT0iMzAwIiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTcwNS41IDMwMFYzMDlBMTYuNSA5IDAgMCAwIDczOC41IDMwOVYzMDBBMTYuNSA5IDAgMCAxIDcwNS41IDMwMFoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjcyMiIgY3k9IjI3NyIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik03MDUuNSAyNzdWMjg2QTE2LjUgOSAwIDAgMCA3MzguNSAyODZWMjc3QTE2LjUgOSAwIDAgMSA3MDUuNSAyNzdaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI3MjIiIGN5PSIyNTQiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNzA1LjUgMjU0VjI2M0ExNi41IDkgMCAwIDAgNzM4LjUgMjYzVjI1NEExNi41IDkgMCAwIDEgNzA1LjUgMjU0WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNzIyIiBjeT0iMjMxIiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTcwNS41IDIzMVYyNDBBMTYuNSA5IDAgMCAwIDczOC41IDI0MFYyMzFBMTYuNSA5IDAgMCAxIDcwNS41IDIzMVoiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjcyMiIgY3k9IjIwOCIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik03MDUuNSAyMDhWMjE3QTE2LjUgOSAwIDAgMCA3MzguNSAyMTdWMjA4QTE2LjUgOSAwIDAgMSA3MDUuNSAyMDhaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxlbGxpcHNlIGN4PSI3MjIiIGN5PSIxODUiIHJ4PSIxNi41IiByeT0iOSIgZmlsbD0iI2ZmZDIzZiIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48cGF0aCBkPSJNNzA1LjUgMTg1VjE5NEExNi41IDkgMCAwIDAgNzM4LjUgMTk0VjE4NUExNi41IDkgMCAwIDEgNzA1LjUgMTg1WiIgZmlsbD0iI2UwYTgwMCIgc3Ryb2tlPSIjYTA2ZjAwIiBzdHJva2Utd2lkdGg9IjIiLz48ZWxsaXBzZSBjeD0iNzIyIiBjeT0iMTYyIiByeD0iMTYuNSIgcnk9IjkiIGZpbGw9IiNmZmQyM2YiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PHBhdGggZD0iTTcwNS41IDE2MlYxNzFBMTYuNSA5IDAgMCAwIDczOC41IDE3MVYxNjJBMTYuNSA5IDAgMCAxIDcwNS41IDE2MloiIGZpbGw9IiNlMGE4MDAiIHN0cm9rZT0iI2EwNmYwMCIgc3Ryb2tlLXdpZHRoPSIyIi8+PGVsbGlwc2UgY3g9IjcyMiIgY3k9IjEzOSIgcng9IjE2LjUiIHJ5PSI5IiBmaWxsPSIjZmZkMjNmIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjxwYXRoIGQ9Ik03MDUuNSAxMzlWMTQ4QTE2LjUgOSAwIDAgMCA3MzguNSAxNDhWMTM5QTE2LjUgOSAwIDAgMSA3MDUuNSAxMzlaIiBmaWxsPSIjZTBhODAwIiBzdHJva2U9IiNhMDZmMDAiIHN0cm9rZS13aWR0aD0iMiIvPjx0ZXh0IHg9IjU5NiIgeT0iMzY0IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCI+SG93IGRvIHlvdSBzaGFyZSA2NCBjb2lucz88L3RleHQ+Cjwvc3ZnPgo=" alt="A score of 2 to 1, and 64 coins with a question mark" /></p>
+<ul>
+<li><strong>Level:</strong> 2, from about 15 years old</li>
+<li><strong>Maths:</strong> what is a game worth?</li>
+<li><strong>Java:</strong> methods that call themselves, and a program
+with a memory</li>
+<li><strong>You get:</strong> an empty file</li>
+</ul>
+<p>This question is more than 500 years old. Smart people gave very
+different answers. Christiaan Huygens, after whom this project is named,
+wrote a book about questions like this one.</p>
+<p>Guess first: how many of the 64 coins are yours?</p>
+<h2 id="step-1-how-was-it-solved-before">Step 1: how was it solved
+before?</h2>
+<p>In 1494, Luca Pacioli wrote: share the coins in the same way as the
+points. At 2–1, you get 2 out of 3 parts.</p>
+<p>Now suppose that you play until 100 points, and you stop at 1–0. What
+does each of you get then? Is that fair?</p>
+<details>
+<summary>The answer</summary>
+
+<p>At 2–1, you would get almost 43 of the 64 coins. But at 1–0, you
+would get <em>everything</em>, and your friend nothing, after a single
+toss! Niccolò Tartaglia noticed this in the 16th century. He thought
+that there was no fair answer at all.</p>
+</details>
+
+<h2 id="step-2-what-still-has-to-happen">Step 2: what still has to
+happen</h2>
+<p>Around 1654, Blaise Pascal and Pierre de Fermat wrote letters to each
+other about this. They found a better idea: it doesn&#39;t matter what
+happened <em>before</em>. It only matters what can happen <em>from now
+on</em>.</p>
+<p>So your type shouldn&#39;t keep the points that you have. Which two
+numbers do you need instead?</p>
+<details>
+<summary>The answer</summary>
+
+<p>How many points both of you still <em>need</em>. At 2–1, you need 1
+and your friend needs 2. It doesn&#39;t matter if you play until 3 or until
+100.</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Game</span><span class="op">(</span><span class="dt">int</span> youNeed<span class="op">,</span> <span class="dt">int</span> theyNeed<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+</details>
+
+<p>Which games are impossible? Let your type refuse them. And add
+methods for the next point: each of them gives back a new
+<code>Game</code>.</p>
+<p>Then let your program play on 100,000 times, with a random coin. How
+often do you win from 2–1?</p>
+<p>Work in
+<code>exercises/src/main/java/huygens/exercises/level2/TheGameThatStopped.java</code>.</p>
+<details>
+<summary>The answer</summary>
+
+<p>Neither of you can need less than 0 points, and you can&#39;t both need
+0.</p>
+<p>You win about <strong>75%</strong> of the games. So it&#39;s fair if you
+get 75% of the coins.</p>
+</details>
+
+<h2 id="step-3-one-toss-ahead">Step 3: one toss ahead</h2>
+<p>A simulation gives you <em>about</em> 75%. What is it exactly? Think
+only about the <em>next</em> toss:</p>
+<ul>
+<li>If it&#39;s heads, you win. How many coins do you get then?</li>
+<li>If it&#39;s tails, it&#39;s 2–2. How many coins are yours then?</li>
+<li>Both are equally likely. So how much is the game worth now?</li>
+</ul>
+<details>
+<summary>The answer</summary>
+
+<p>64 coins, or 32, because at 2–2 you both have the same chance.
+Exactly in between is <strong>48</strong> coins. That&#39;s 3/4 of 64.</p>
+</details>
+
+<h2 id="step-4-let-the-program-think">Step 4: let the program think</h2>
+<p>The same idea works for every game. Your share is exactly in between
+what you get if you win the next point, and what you get if you lose it.
+So a method can ask <em>itself</em> how much those two games are
+worth!</p>
+<p>Write a method <code>yourShare</code>, that gets a <code>Game</code>
+and gives back a <code>Fraction</code> from the library. You made one
+yourself in <a href="../../level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.html">A
+computer that can&#39;t add</a>. Use it for every score with at most 2
+points.</p>
+<details>
+<summary>Hint: where does it stop?</summary>
+
+<p>A method that calls itself must stop somewhere. Here it stops when
+somebody has won. Then your share is <code>Fraction.ONE</code> or
+<code>Fraction.ZERO</code>.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Fraction <span class="fu">yourShare</span><span class="op">(</span>Game game<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>game<span class="op">.</span><span class="fu">youWon</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> Fraction<span class="op">.</span><span class="fu">ONE</span><span class="op">;</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>game<span class="op">.</span><span class="fu">theyWon</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> Fraction<span class="op">.</span><span class="fu">ZERO</span><span class="op">;</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    Fraction win <span class="op">=</span> <span class="fu">yourShare</span><span class="op">(</span>game<span class="op">.</span><span class="fu">yourPoint</span><span class="op">());</span></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    Fraction lose <span class="op">=</span> <span class="fu">yourShare</span><span class="op">(</span>game<span class="op">.</span><span class="fu">theirPoint</span><span class="op">());</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> win<span class="op">.</span><span class="fu">plus</span><span class="op">(</span>lose<span class="op">).</span><span class="fu">times</span><span class="op">(</span>HALF<span class="op">);</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Score</th>
+<th>Your share</th>
+<th>Coins</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–0</td>
+<td>1/2</td>
+<td>32</td>
+</tr>
+<tr>
+<td>1–0</td>
+<td>11/16</td>
+<td>44</td>
+</tr>
+<tr>
+<td>2–0</td>
+<td>7/8</td>
+<td>56</td>
+</tr>
+<tr>
+<td>2–1</td>
+<td>3/4</td>
+<td>48</td>
+</tr>
+</tbody>
+</table>
+<p>A method that calls itself is called <em>recursive</em>.</p>
+</details>
+
+<p>Do you see why we took 64 coins?</p>
+<h2 id="step-5-a-longer-game">Step 5: a longer game</h2>
+<p>How much is 0–0 worth if you play until 5 points? Until 10? Until 14?
+You know the answer already: 1/2. But look at the <em>time</em> that
+your program needs. Measure it, with <code>System.nanoTime()</code>
+before and after.</p>
+<p>Then guess: how long would 20 points take? And 30? Don&#39;t try that
+last one!</p>
+<details>
+<summary>The answer</summary>
+
+<p>On our computer, 14 points took 0.6 seconds. Each extra point takes
+almost 4 times as long. So 20 points would take more than half an hour,
+and 30 points more than <strong>50 years</strong>!</p>
+</details>
+
+<p>Why does it take so long? There are only 30 × 30 = 900 different
+games!</p>
+<details>
+<summary>The answer</summary>
+
+<p>Your program calculates the same games again and again. You can reach
+2–2 by winning, winning, losing, losing. Or by losing, winning, winning,
+losing. Every time, it forgets that it has been there before.</p>
+</details>
+
+<p>So give it a memory: a <code>Map</code> with all games that it knows
+already. How long does it take now?</p>
+<details>
+<summary>Hint: a record is a good key</summary>
+
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">static</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span>Game<span class="op">,</span> Fraction<span class="op">&gt;</span> KNOWN <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span></code></pre></div>
+<p>Two records with the same numbers are equal, so the map finds them
+back. Look in the map first, with <code>containsKey</code>. If the game
+isn&#39;t there, calculate it, and <code>put</code> it in the map.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Only an instant. It calculates 900 games instead of hundreds of
+millions of billions. A faster computer doesn&#39;t help much here, but a
+better idea does. Programmers call this <em>memoization</em>.</p>
+</details>
+
+<p>And if you play until 40 points?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Your program stops, with <em>long overflow</em>. The exact fractions
+no longer fit in a <code>long</code>. From 33 points on,
+<code>Fraction</code> refuses to go on, instead of giving you a wrong
+answer.</p>
+</details>
+
+<h2 id="step-6-was-pacioli-wrong">Step 6: was Pacioli wrong?</h2>
+<p>You are 1–0 ahead. How large is your share if you play until 3
+points? Until 10? Until 30? Compare that with step 1.</p>
+<details>
+<summary>The answer</summary>
+
+<ul>
+<li><strong>Until 3:</strong> 69%.</li>
+<li><strong>Until 10:</strong> 59%.</li>
+<li><strong>Until 30:</strong> 55%.</li>
+</ul>
+<p>The longer the game, the less that first point is worth. With
+Pacioli, you would always get 100%.</p>
+</details>
+
+<p>In 1657, Huygens used this idea as the start of his book: a game is
+worth as much as the <em>fair share</em> of what you can still get.
+Today we call that the <em>expected value</em>. Insurance companies use
+it every day, to decide how much you must pay.</p>
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>An unfair coin:</strong> it gives heads only 1 out of 3
+times. How large is your share at 2–1 now?</li>
+<li><strong>Three players:</strong> they throw a die. 1 or 2 is a point
+for you, 3 or 4 for Anna, 5 or 6 for Ben. You play until 3 points. You
+have 2, and Anna and Ben both have 1. How do you share?</li>
+</ul>
+<details>
+<summary>The answers</summary>
+
+<ul>
+<li><strong>An unfair coin:</strong> 5/9. You can win at once, with a
+chance of 1/3. Or it becomes 2–2 first, and then you win: 2/3 × 1/3 =
+2/9.</li>
+<li><strong>Three players:</strong> you get 17/27, and Anna and Ben each
+get 5/27.</li>
+</ul>
+</details>
+
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>The history:</strong> <a href="https://en.wikipedia.org/wiki/Problem_of_points">Problem of
+points</a> on Wikipedia.</li>
+<li><strong>The book:</strong> <a href="https://en.wikipedia.org/wiki/Christiaan_Huygens">Christiaan
+Huygens</a> on Wikipedia.</li>
+<li><strong>Our choice:</strong> the 64 coins, the coin, and the
+dinner.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p><strong>Next:</strong> <a href="../3_is_the_test_right/is_the_test_right.html">Is the test
+right?</a></p>
+<nav><a class="home" href="https://markhm.github.io/">← Learn and play with science</a></nav>
+</body>
+</html>

@@ -238,4 +238,6 @@ Small mistakes can become big ones. In 1982, the stock exchange of Vancouver sta
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
+The library of this project has a `Fraction` as well: `huygens.maths.numbers.Fraction`. Compare it with yours. It can go a bit further, because it looks for the *smallest* bottom that fits both. In level 2, you can use it.
+
 **Next:** [Secret messages](../4_secret_messages/secret_messages.md)
