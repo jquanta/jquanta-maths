@@ -3,13 +3,16 @@ package huygens.exercises.level1;
 import huygens.charts.SimpleChart;
 import huygens.maths.chance.Probability;
 
+import java.time.LocalDate;
 import java.time.MonthDay;
+import java.util.HashSet;
 import java.util.Random;
+import java.util.Set;
 
 /**
- * Exercise: how many people do you need, until two of them probably have the same birthday?
+ * Solution: how many people do you need, until two of them probably have the same birthday?
  *
- * The assignment is in exercises/docs/level-1/2_the_same_birthday. Every method below that says TODO is yours to finish.
+ * The assignment is in exercises/docs/level-1/2_the_same_birthday.
  */
 public class TheSameBirthday {
 
@@ -18,64 +21,69 @@ public class TheSameBirthday {
 
     public static void main(String[] args) {
         Random random = new Random();
-
-        // Step 2
         System.out.println("A random birthday: " + randomBirthday(random));
 
-        // Step 3
-        System.out.println("A group of 23 with the same birthday? " + hasSameBirthday(23, random));
+        for (int people = 10; people <= 60; people += 10) {
+            System.out.println(people + " people: " + simulate(people, GROUPS, random) + ", exactly " + exact(people));
+        }
 
-        // Step 4
-        System.out.println("The chance with 23 people: " + simulate(23, GROUPS, random));
+        int needed = peopleNeeded();
+        System.out.println("More than half for the first time with " + needed + " people: " + exact(needed));
+        System.out.println("One of 23 others has the same birthday as you: " + sameAsYou(23));
+        System.out.println("One of 182 others: " + sameAsYou(182));
+        System.out.println("One of 252 others: " + sameAsYou(252).value() + ", and of 253: " + sameAsYou(253).value());
 
-        // Step 5
-        System.out.println("The exact chance with 23 people: " + exact(23));
-
-        // Step 6
-        System.out.println("One of 23 others has your birthday: " + sameAsYou(23));
-
-        // When everything works: remove the // in front of the next line
-        // drawChart(random);
+        drawChart(random);
     }
 
-    /**
-     * Step 2: chooses a random day in a year of 365 days.
-     */
+    /** A random day in a year of 365 days. */
     static MonthDay randomBirthday(Random random) {
-        return null; // TODO
+        return MonthDay.from(LocalDate.ofYearDay(2027, 1 + random.nextInt(DAYS)));
     }
 
-    /**
-     * Step 3: makes a group of people with random birthdays, and tells if two of them have the same one.
-     */
+    /** Makes a group of people with random birthdays, and tells if two of them have the same one. */
     static boolean hasSameBirthday(int people, Random random) {
-        return false; // TODO
+        Set<MonthDay> birthdays = new HashSet<>();
+        for (int i = 0; i < people; i++) {
+            if (!birthdays.add(randomBirthday(random))) {
+                return true;
+            }
+        }
+        return false;
     }
 
-    /**
-     * Step 4: makes many groups, and calculates in which part of them two people have the same birthday.
-     */
     static Probability simulate(int people, int groups, Random random) {
-        return null; // TODO
+        int found = 0;
+        for (int i = 0; i < groups; i++) {
+            if (hasSameBirthday(people, random)) {
+                found++;
+            }
+        }
+        return Probability.of(found, groups);
     }
 
-    /**
-     * Step 5: calculates the same without random numbers.
-     */
+    /** Everybody who comes in must have a birthday that nobody has yet. */
     static Probability exact(int people) {
-        return null; // TODO
+        Probability allDifferent = new Probability(1);
+        for (int i = 0; i < people; i++) {
+            allDifferent = allDifferent.and(Probability.of(DAYS - i, DAYS));
+        }
+        return allDifferent.not();
     }
 
-    /**
-     * Step 6: calculates the chance that at least one of these others has the same birthday as you.
-     */
+    /** The smallest group with a chance of more than a half. */
+    static int peopleNeeded() {
+        int people = 1;
+        while (exact(people).value() <= 0.5) {
+            people++;
+        }
+        return people;
+    }
+
     static Probability sameAsYou(int others) {
-        return null; // TODO
+        return Probability.of(1, DAYS).atLeastOnce(others);
     }
 
-    /**
-     * Draws both chances for groups of 1 to 80 people. This method is finished already.
-     */
     static void drawChart(Random random) {
         SimpleChart chart = new SimpleChart("Do two people have the same birthday?");
         chart.setXAxis("People");
