@@ -72,7 +72,7 @@ drawing.addPoint("Square", turtle.x(), turtle.y());
 drawing.show();
 ```
 
-Add a point every time that your turtle has arrived somewhere. Points with the same name are connected. You need `import huygens.charts.SimpleDrawing;`.
+Add a point every time that your turtle has arrived somewhere. Points with the same name are connected. You need `import huygens.charts.SimpleDrawing;`. There is more about it in [Charts and drawings](../../charts_and_drawings.md).
 
 </details>
 

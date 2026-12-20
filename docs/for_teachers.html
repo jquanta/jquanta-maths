@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>For teachers: choose a maths exercise</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../index.html">← Huygens Maths</a></nav>
+<h1 id="for-teachers-choose-a-maths-exercise">For teachers: choose a
+maths exercise</h1>
+<p><strong>Twelve exercises in which students discover maths by
+programming it. This page helps you choose one, prepare it and discuss
+it.</strong></p>
+<p><strong>Read first:</strong> <a href="https://markhm.github.io/docs/for_teachers.html">For teachers</a>
+tells you what is the same for every subject: how an exercise works, and
+what your school computers need.</p>
+<p><strong>On this page:</strong> <a href="#what-is-different-in-maths">What is different in maths</a> · <a href="#choose-an-exercise">Choose an exercise</a> · <a href="#do-it-for-real">Do it for real</a> · <a href="#questions-to-discuss">Questions to discuss</a> · <a href="#solutions-and-tests">Solutions and tests</a></p>
+<h2 id="what-is-different-in-maths">What is different in maths</h2>
+<p>In the other subjects, Java checks the units. Maths mostly has no
+units, so here students make <strong>their own types</strong>, and
+decide what can&#39;t exist: a chance of 120%, a fraction with a zero at the
+bottom, or a deck with 51 cards. To write such a rule down, they first
+have to find out what a chance or a fraction really is.</p>
+<p>A type that they have made once, such as <code>Probability</code>,
+they get from the library after that.</p>
+<p>Several exercises first try something many thousands of times, and
+then ask for the <em>reason</em>. So students see the difference between
+an answer that is probably right, and one that you can prove.</p>
+<h2 id="choose-an-exercise">Choose an exercise</h2>
+<p>Short on time? After the step in the last column, students have the
+answer to the main question.</p>
+<h3 id="level-1-from-about-13-years-old">Level 1: from about 13 years
+old</h3>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Maths</th>
+<th>Java</th>
+<th>Stop after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../exercises/docs/level-1/1_three_doors/three_doors.html">1. Three
+doors</a></td>
+<td>Chance, percentages</td>
+<td><code>enum</code>, <code>record</code>, <code>while</code></td>
+<td>Step 5</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-1/2_the_same_birthday/the_same_birthday.html">2.
+The same birthday</a></td>
+<td>Chance, counting pairs</td>
+<td>A <code>Set</code>, a chart, types that exist already</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.html">3.
+A computer that can&#39;t add</a></td>
+<td>Fractions</td>
+<td>A type that can calculate</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-1/4_secret_messages/secret_messages.html">4.
+Secret messages</a></td>
+<td>Counting in a circle, how often letters occur</td>
+<td><code>char</code>, loops, two types that you can&#39;t mix up</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-1/5_draw_a_star/draw_a_star.html">5. Draw
+a star</a></td>
+<td>Angles, simplifying fractions. Sine and cosine are given</td>
+<td>A loop, a type with methods that give back a new one</td>
+<td>Step 5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="level-2-from-about-15-years-old">Level 2: from about 15 years
+old</h3>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Maths</th>
+<th>Java</th>
+<th>Stop after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../exercises/docs/level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.html">1.
+Dice that beat each other</a></td>
+<td>Chance, what an order is</td>
+<td>A list in a type, sorting</td>
+<td>Step 3</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-2/2_the_game_that_stopped/the_game_that_stopped.html">2.
+The game that stopped</a></td>
+<td>Expected value, fractions</td>
+<td>Recursion, a <code>Map</code> as a memory</td>
+<td>Step 3</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-2/3_is_the_test_right/is_the_test_right.html">3.
+Is the test right?</a></td>
+<td>Conditional probability, Bayes&#39; rule</td>
+<td>A simulation, a chart</td>
+<td>Step 3</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-2/4_find_pi/find_pi.html">4. Find
+pi with random dots</a></td>
+<td>Area of a circle, Pythagoras, how precise an answer is</td>
+<td>An interface, a lambda</td>
+<td>Step 3</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.html">5.
+Shuffle the cards</a></td>
+<td>Counting orders, what random means</td>
+<td><code>enum</code>, very large numbers</td>
+<td>Step 5</td>
+</tr>
+</tbody>
+</table>
+<h3 id="level-3-from-about-17-years-old">Level 3: from about 17 years
+old</h3>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Maths</th>
+<th>Java</th>
+<th>Stop after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../exercises/docs/level-3/1_the_bridges/the_bridges.html">1. The
+bridges of Königsberg</a></td>
+<td>Graphs, a proof that something is impossible</td>
+<td>Sets, recursion, testing one method with another</td>
+<td>Step 3</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-3/2_a_public_secret/a_public_secret.html">2.
+A secret that everybody may see</a></td>
+<td>Prime numbers, powers, modular arithmetic</td>
+<td>Very large numbers, two types that you can&#39;t mix up</td>
+<td>Step 4</td>
+</tr>
+</tbody>
+</table>
+<p><strong>They are new to Java:</strong> no exercise here starts with a
+program that is almost finished. Begin with <a href="https://markhm.github.io/stevin-physics/exercises/docs/level-1/1_the_race/the_race.html">The
+race</a> in Stevin Physics. After that, The same birthday is a good
+start, because its methods are there already, and only empty.</p>
+<p><strong>Do these first:</strong> it helps to do</p>
+<ul>
+<li>Three doors before The same birthday, and The same birthday before
+Is the test right?</li>
+<li>A computer that can&#39;t add before The game that stopped</li>
+<li>The game that stopped before The bridges of Königsberg, if recursion
+is new</li>
+<li>Secret messages before A secret that everybody may see</li>
+</ul>
+<h2 id="do-it-for-real">Do it for real</h2>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>What you do</th>
+<th>What you need</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Three doors</td>
+<td>Play 10 times and always stay, then 10 times and always switch. Add
+up the results of the whole class</td>
+<td>Three cups, something small</td>
+</tr>
+<tr>
+<td>The same birthday</td>
+<td>Guess first, and then ask everybody</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Secret messages</td>
+<td>Send a secret to another group, without the key</td>
+<td>Paper</td>
+</tr>
+<tr>
+<td>Draw a star</td>
+<td>Be the turtle: somebody calls out the steps and the turns</td>
+<td>Chalk, a large floor</td>
+</tr>
+<tr>
+<td>Dice that beat each other</td>
+<td>Let the other choose first, and play 25 rolls</td>
+<td>Three dice, stickers</td>
+</tr>
+<tr>
+<td>The game that stopped</td>
+<td>Stop a game of heads or tails at 2–1, and let both players argue
+about the prize</td>
+<td>A coin, 64 counters</td>
+</tr>
+<tr>
+<td>Find pi with random dots</td>
+<td>Drop grains of rice on a circle in a square, and count</td>
+<td>Paper, rice</td>
+</tr>
+<tr>
+<td>Shuffle the cards</td>
+<td>Shuffle new cards three times, and look for the old order</td>
+<td>A pack of cards</td>
+</tr>
+<tr>
+<td>The bridges of Königsberg</td>
+<td>Walk over the bridges</td>
+<td>Chalk</td>
+</tr>
+<tr>
+<td>A secret that everybody may see</td>
+<td>Send something in a box with an open padlock that only the other one
+can unlock</td>
+<td>A box, a padlock with a key</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Take care:</strong> a birthday is personal, so let students
+decide if they want to share theirs. The illness in Is the test right?
+is invented, but somebody in your class may be waiting for a real
+result. And play for counters, not for money.</p>
+<h2 id="questions-to-discuss">Questions to discuss</h2>
+<p><strong>Guess, and then be surprised</strong></p>
+<ul>
+<li><strong>Three doors, step 7:</strong> you see exactly the same as
+before: your door and a goat. Why is the chance still different?</li>
+<li><strong>The same birthday, step 6:</strong> why do you need 23
+people for <em>any</em> two, but 253 others for <em>your</em>
+birthday?</li>
+<li><strong>Is the test right?, step 3:</strong> the test finds 80% of
+the ill people. Why is the answer only 7.5%?</li>
+<li><strong>The game that stopped, step 1:</strong> Pacioli&#39;s rule
+sounds fair. When does it go wrong?</li>
+</ul>
+<p><strong>Can you trust the computer?</strong></p>
+<ul>
+<li><strong>A computer that can&#39;t add, step 6:</strong> what is worse, a
+program that stops, or one that goes on with a wrong answer?</li>
+<li><strong>Dice that beat each other, step 4:</strong> Java tells you
+which die is the best. Who made the mistake, Java or you? What else
+can&#39;t you put in order?</li>
+<li><strong>A secret that everybody may see, step 7:</strong> the
+program works. Why should you still not use it for a real secret?</li>
+</ul>
+<p><strong>When are you really sure?</strong></p>
+<ul>
+<li><strong>Find pi, step 6:</strong> Archimedes needs four steps, and a
+million dots do worse. When would you still choose the dots?</li>
+<li><strong>Shuffle the cards, step 5:</strong> after seven times, the
+cards look mixed. Does that prove it?</li>
+<li><strong>The bridges of Königsberg, step 4:</strong> hundreds of
+random cities agree with the rule. What does a proof give you that this
+doesn&#39;t?</li>
+</ul>
+<h2 id="solutions-and-tests">Solutions and tests</h2>
+<p>The complete programs are on a separate branch on GitHub, with the
+name <code>solutions</code>.</p>
+<ul>
+<li><a href="https://github.com/markhm/huygens-maths/tree/solutions/exercises/src/main/java/huygens/exercises">See
+the solutions</a>, in a folder for each level</li>
+<li><a href="https://github.com/markhm/huygens-maths/tree/solutions/exercises/src/test/java/huygens/exercises">See
+their tests</a></li>
+<li><a href="https://github.com/markhm/huygens-maths/archive/refs/heads/solutions.zip">Download
+everything with the solutions</a>, to run them yourself</li>
+</ul>
+<p>The tests only fit our own programs, because students choose their
+own names for methods.</p>
+<nav><a class="home" href="../index.html">← Huygens Maths</a></nav>
+</body>
+</html>

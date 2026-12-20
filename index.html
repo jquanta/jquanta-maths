@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Huygens Maths</title>
+  <meta name="description" content="Maths that you can play with, in Java. Exercises to discover maths and programming.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://markhm.github.io/huygens-maths/">
+  <meta property="og:title" content="Huygens Maths: maths that you can play with">
+  <meta property="og:description" content="Discover maths and programming together, in Java. Free for everybody.">
+  <link rel="stylesheet" href="exercises/docs/exercise.css">
+  <style>
+    body { max-width: 62rem; padding-top: 4rem; position: relative; }
+    .theme { position: absolute; top: 1rem; right: 1.25rem; font: inherit; font-size: .88rem; font-weight: 600; color: var(--accent); background: var(--box); border: 1px solid var(--line); border-radius: 8px; padding: .3rem .8rem; cursor: pointer; }
+    .theme:hover { border-color: var(--accent); }
+    .theme:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+    .theme[hidden] { display: none; }
+    .hero { display: grid; grid-template-columns: 1.4fr 1fr; gap: 3rem; align-items: center; }
+    .hero > *, .two > * { min-width: 0; }
+    .hero h1 { font-size: 2.9rem; letter-spacing: -.02em; margin-bottom: .75rem; }
+    .hero svg { display: block; width: 100%; max-width: 20rem; margin: 0 auto; }
+    .lead { font-size: 1.25rem; line-height: 1.45; margin: 0 0 1.5rem; }
+    .go { display: flex; flex-wrap: wrap; gap: .75rem 1.5rem; align-items: center; }
+    .go .main { background: var(--accent); color: var(--bg); text-decoration: none; font-weight: 600; padding: .6rem 1.1rem; border-radius: 8px; }
+    .cards { list-style: none; padding: 0; margin: 1.5rem 0 2rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 2rem 1.5rem; }
+    .cards li { margin: 0; }
+    .cards a { text-decoration: none; display: block; }
+    .cards a:hover h3 { text-decoration: underline; }
+    .cards img { width: 100%; aspect-ratio: 16 / 9; object-fit: contain; background: #f4f7fb; border: 1px solid var(--line); margin: 0 0 .75rem; }
+    .cards h3 { margin: 0 0 .25rem; font-size: 1.1rem; }
+    .cards p { margin: 0 0 .25rem; line-height: 1.45; }
+    .about { color: var(--soft); font-size: .88rem; }
+    .tabs { display: flex; gap: .25rem; margin: 1.25rem 0 1.75rem; border-bottom: 1px solid var(--line); }
+    .level { scroll-margin-top: 9rem; }
+    .tabs[hidden], .level[hidden] { display: none; }
+    .tabs button { font: inherit; font-weight: 600; color: var(--soft); background: none; border: 1px solid transparent; border-top-width: 3px; border-radius: 8px 8px 0 0; padding: .5rem 1.25rem .6rem; margin-bottom: -1px; cursor: pointer; }
+    .tabs span { font-weight: 400; font-size: .85rem; margin-left: .3rem; }
+    .tabs button:hover { color: var(--accent); }
+    .tabs button[aria-selected="true"] { color: var(--accent); background: var(--bg); border-color: var(--accent) var(--line) var(--bg); }
+    .tabs button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+    @media (max-width: 40rem) { .tabs button { flex: 1; padding: .4rem .25rem .5rem; } .tabs span { display: block; margin: 0; } }
+    h2 { font-size: 1.7rem; margin-top: 3.5rem; }
+    .text { max-width: 42rem; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 3rem; }
+    footer { margin-top: 4rem; padding-top: 1.25rem; border-top: 1px solid var(--line); color: var(--soft); font-size: .88rem; }
+    .side { fill: var(--box); stroke: var(--text); stroke-width: 5; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+    .top { fill: var(--accent); }
+    .pip { fill: var(--text); }
+    .top ~ .pip { fill: var(--bg); }
+    @media (max-width: 48rem) { .hero h1 { font-size: 2.3rem; } .hero, .two { grid-template-columns: 1fr; } .hero svg { max-width: 14rem; } }
+  </style>
+  <script>
+    // Light or dark, if you have chosen one here or on one of the other websites
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<button class="theme" type="button" hidden></button>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Huygens Maths</h1>
+      <p class="lead"><strong>Maths that you can play with, in Java.</strong> You start with a question about doors, dice or secrets, and find the answer with a small program. Often, it’s not what you expect.</p>
+      <p class="go"><a class="main" href="exercises/docs/level-1/1_three_doors/three_doors.html">Start with exercise 1</a> <a href="https://github.com/markhm/huygens-maths">See the code on GitHub</a></p>
+    </div>
+    <svg viewBox="26 10 234 266" aria-hidden="true"><g transform="matrix(104 60 -104 60 143 23)"><path class="side top" d="M0 0H1V1H0Z"/><circle class="pip" cx="0.25" cy="0.25" r=".1"/><circle class="pip" cx="0.75" cy="0.25" r=".1"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/><circle class="pip" cx="0.25" cy="0.75" r=".1"/><circle class="pip" cx="0.75" cy="0.75" r=".1"/></g><g transform="matrix(104 60 0 120 39 83)"><path class="side " d="M0 0H1V1H0Z"/><circle class="pip" cx="0.25" cy="0.75" r=".1"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/><circle class="pip" cx="0.75" cy="0.25" r=".1"/></g><g transform="matrix(104 -60 0 120 143 143)"><path class="side " d="M0 0H1V1H0Z"/><circle class="pip" cx="0.5" cy="0.5" r=".1"/></g></svg>
+  </div>
+
+  <h2 id="exercises">The exercises</h2>
+  <div class="tabs" role="tablist" aria-label="Levels" hidden>
+    <button role="tab" id="tab-1" aria-controls="level-1">Level 1 <span>age 13+</span></button>
+    <button role="tab" id="tab-2" aria-controls="level-2">Level 2 <span>age 15+</span></button>
+    <button role="tab" id="tab-3" aria-controls="level-3">Level 3 <span>age 17+</span></button>
+  </div>
+
+  <section class="level" id="level-1" role="tabpanel" aria-labelledby="tab-1">
+  <p class="text"><strong>Level 1.</strong> You need a little bit of Java, or somebody who can help you start. Most exercises begin with an empty file, and there are many hints. The age is only a hint: if you are curious, just try.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-1/1_three_doors/three_doors.html"><img src="exercises/docs/level-1/1_three_doors/three_doors.svg" alt=""><h3>1. Three doors</h3></a><p>The host opens a door with a goat. Should you switch?</p><p class="about">About chance, and your first own types</p></li>
+    <li><a href="exercises/docs/level-1/2_the_same_birthday/the_same_birthday.html"><img src="exercises/docs/level-1/2_the_same_birthday/birthday.svg" alt=""><h3>2. The same birthday</h3></a><p>How many people do you need, until two of them probably share one?</p><p class="about">About chance, pairs and a chart</p></li>
+    <li><a href="exercises/docs/level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.html"><img src="exercises/docs/level-1/3_a_computer_that_cant_add/calculator.svg" alt=""><h3>3. A computer that can’t add</h3></a><p>0.1 + 0.2 is not 0.3, says Java. Can you do better?</p><p class="about">About fractions, and a type that calculates</p></li>
+    <li><a href="exercises/docs/level-1/4_secret_messages/secret_messages.html"><img src="exercises/docs/level-1/4_secret_messages/secret.svg" alt=""><h3>4. Secret messages</h3></a><p>Can you read a secret without the key?</p><p class="about">About letters, and counting in a circle</p></li>
+    <li><a href="exercises/docs/level-1/5_draw_a_star/draw_a_star.html"><img src="exercises/docs/level-1/5_draw_a_star/star.svg" alt=""><h3>5. Draw a star</h3></a><p>Which stars can you draw without lifting your pen?</p><p class="about">About angles, and a turtle</p></li>
+  </ol>
+  </section>
+
+  <section class="level" id="level-2" role="tabpanel" aria-labelledby="tab-2">
+  <p class="text"><strong>Level 2.</strong> You combine what you know, and you get fewer hints. Guess before you calculate: many answers are a surprise.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.html"><img src="exercises/docs/level-2/1_dice_that_beat_each_other/dice.svg" alt=""><h3>1. Dice that beat each other</h3></a><p>Three dice, and a friend who chooses first. Why is that bad for your friend?</p><p class="about">About chance, and what “better” means</p></li>
+    <li><a href="exercises/docs/level-2/2_the_game_that_stopped/the_game_that_stopped.html"><img src="exercises/docs/level-2/2_the_game_that_stopped/game.svg" alt=""><h3>2. The game that stopped</h3></a><p>It’s 2–1, and you have to stop. How do you share the coins?</p><p class="about">About what a game is worth, and recursion</p></li>
+    <li><a href="exercises/docs/level-2/3_is_the_test_right/is_the_test_right.html"><img src="exercises/docs/level-2/3_is_the_test_right/test.svg" alt=""><h3>3. Is the test right?</h3></a><p>A test says that you are ill. How likely is it that you are?</p><p class="about">About false alarms, and a simulation</p></li>
+    <li><a href="exercises/docs/level-2/4_find_pi/find_pi.html"><img src="exercises/docs/level-2/4_find_pi/dots.png" alt=""><h3>4. Find pi with random dots</h3></a><p>You throw dots without aiming. Can that tell you how large pi is?</p><p class="about">About area, and how fast an answer gets better</p></li>
+    <li><a href="exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.html"><img src="exercises/docs/level-2/5_shuffle_the_cards/cards.svg" alt=""><h3>5. Shuffle the cards</h3></a><p>How often must you shuffle, until they are really mixed?</p><p class="about">About orders, and a type that can’t lose a card</p></li>
+  </ol>
+  </section>
+
+  <section class="level" id="level-3" role="tabpanel" aria-labelledby="tab-3">
+  <p class="text"><strong>Level 3.</strong> You design the whole program yourself. And at the end, you don’t only know <em>that</em> something is true, but also <em>why</em>.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/level-3/1_the_bridges/the_bridges.html"><img src="exercises/docs/level-3/1_the_bridges/map.svg" alt=""><h3>1. The bridges of Königsberg</h3></a><p>Can you cross all seven bridges exactly once?</p><p class="about">About networks, and a proof</p></li>
+    <li><a href="exercises/docs/level-3/2_a_public_secret/a_public_secret.html"><img src="exercises/docs/level-3/2_a_public_secret/locks.svg" alt=""><h3>2. A secret that everybody may see</h3></a><p>How can you get a secret message, if everybody may see your key?</p><p class="about">About prime numbers, and very large powers</p></li>
+  </ol>
+  </section>
+
+  <div class="text">
+    <p>Is Java new for you? Begin with <a href="https://markhm.github.io/docs/getting_started.html">Getting started</a>. Are you a teacher, or do you help somebody? Then read <a href="docs/for_teachers.html">For teachers</a>. And if you want to make a picture of your numbers, look at <a href="exercises/docs/charts_and_drawings.html">Charts and drawings</a>.</p>
+    <p>This project has just started. Did you try an exercise? <a href="https://github.com/markhm/huygens-maths/issues">Tell us</a> what you liked, and where you got stuck.</p>
+  </div>
+
+  <h2 id="types">Types that can’t be wrong</h2>
+  <div class="two">
+    <div>
+      <p>To Java, a chance is just a number. So 4 wins in 1 game is fine, and nobody warns you. Here, <strong>you make your own types</strong>, and you decide what can’t exist: a chance of 400%, a door number 7, or a deck with 51 cards.</p>
+      <p>You make a type yourself once. After that, you get it from the library.</p>
+    </div>
+    <pre><code>Probability win = Probability.of(1, 4);
+Probability oops = Probability.of(4, 1);
+
+IllegalArgumentException: A probability
+is between 0 and 1, not 4.0</code></pre>
+  </div>
+
+  <h2 id="huygens">Who was Huygens?</h2>
+  <div class="text">
+    <p>Christiaan Huygens (1629–1695) came from The Hague. In 1655, he looked at Saturn with a telescope that he had built with his brother, and discovered its largest moon, Titan. Two years later, he invented the pendulum clock.</p>
+    <p>In that same year, 1657, his small book about games of chance was published. He asked what a game is <em>worth</em>, and that is the question in <a href="exercises/docs/level-2/2_the_game_that_stopped/the_game_that_stopped.html">The game that stopped</a>. At the end of the book, he left five puzzles for his readers. Mathematicians worked on them for the next sixty years.</p>
+  </div>
+</main>
+<footer>Part of <a href="https://markhm.github.io/">Learn and play with science, in Java</a>, together with <a href="https://markhm.github.io/stevin-physics/">Stevin Physics</a>, <a href="https://markhm.github.io/vant-hoff-chemistry/">Van ’t Hoff Chemistry</a> and <a href="https://markhm.github.io/van-leeuwenhoek-biology/">Van Leeuwenhoek Biology</a>.<br> Made by <a href="https://github.com/markhm">Mark Hissink Muller</a> and <a href="https://claude.com/claude-code">Claude Code</a>, with <a href="https://www.jfree.org/jfreechart/">JFreeChart</a> by David Gilbert and contributors, and <a href="https://djunits.org/manual/">DJUnits</a> by Alexander Verbraeck and colleagues.<br> Free to use, change and share under the <a href="https://github.com/markhm/huygens-maths/blob/master/LICENSE">BSD 3-Clause license</a>.</footer>
+<script>
+  // Shows one level at a time. Without JavaScript, all levels are simply below each other
+  const tabs = [...document.querySelectorAll('[role=tab]')];
+
+  function show(tab) {
+    for (const other of tabs) {
+      const chosen = other === tab;
+      other.setAttribute('aria-selected', chosen);
+      other.tabIndex = chosen ? 0 : -1;
+      document.getElementById(other.getAttribute('aria-controls')).hidden = !chosen;
+    }
+  }
+
+  // A link to #level-2 opens that tab
+  function showFromAddress() {
+    const tab = tabs.find(t => '#' + t.getAttribute('aria-controls') === location.hash);
+    if (tab) {
+      show(tab);
+      document.querySelector(location.hash).scrollIntoView();
+    }
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', () => show(tab));
+    tab.addEventListener('keydown', event => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (step) {
+        const next = tabs[(i + step + tabs.length) % tabs.length];
+        show(next);
+        next.focus();
+      }
+    });
+  });
+
+  document.querySelector('.tabs').hidden = false;
+  show(tabs[0]);
+  showFromAddress();
+  addEventListener('hashchange', showFromAddress);
+
+  // The button for light or dark. If you choose what your computer uses already, the page follows the computer again
+  const themeButton = document.querySelector('.theme');
+  const computerIsDark = matchMedia('(prefers-color-scheme: dark)');
+
+  function isDark() {
+    const chosen = document.documentElement.dataset.theme;
+    return chosen ? chosen === 'dark' : computerIsDark.matches;
+  }
+
+  function showThemeButton() {
+    themeButton.textContent = isDark() ? '☀ Light' : '☾ Dark';
+    themeButton.setAttribute('aria-label', 'Switch to ' + (isDark() ? 'light' : 'dark') + ' colors');
+  }
+
+  themeButton.addEventListener('click', () => {
+    const dark = !isDark();
+    const theme = dark === computerIsDark.matches ? '' : dark ? 'dark' : 'light';
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem('theme', theme); } catch { /* then only this page changes */ }
+    showThemeButton();
+  });
+  computerIsDark.addEventListener('change', showThemeButton);
+  themeButton.hidden = false;
+  showThemeButton();
+</script>
+</body>
+</html>

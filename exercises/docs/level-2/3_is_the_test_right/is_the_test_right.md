@@ -90,7 +90,7 @@ It's the same with: *you are a goalkeeper, so you probably play football*. Turn 
 
 Write a method `illIfPositive`, that gets how many people are ill, and a test. It gives back a `Probability`, without random numbers.
 
-Then draw a chart with [`SimpleChart`](../../level-1/2_the_same_birthday/the_same_birthday.md): from left to right how many people are ill, from 0% to 100%, and upwards how likely it is that you are.
+Then draw a chart with [`SimpleChart`](../../charts_and_drawings.md): from left to right how many people are ill, from 0% to 100%, and upwards how likely it is that you are.
 
 <details>
 <summary>Hint: the same as with the 1000 people</summary>

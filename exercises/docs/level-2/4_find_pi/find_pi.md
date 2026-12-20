@@ -46,7 +46,7 @@ drawing.addDot("Inside", point.x(), point.y());
 drawing.show();
 ```
 
-Every name gets its own color: the first name that you use is red, the second blue. You need `import huygens.charts.SimpleDrawing;`. You can also use it for lines, like in [Draw a star](../../level-1/5_draw_a_star/draw_a_star.md).
+Every name gets its own color: the first name that you use is red, the second blue. You need `import huygens.charts.SimpleDrawing;`. There is more about it in [Charts and drawings](../../charts_and_drawings.md).
 
 </details>
 
