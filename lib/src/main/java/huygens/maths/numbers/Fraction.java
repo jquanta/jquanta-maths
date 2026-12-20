@@ -13,6 +13,10 @@ public record Fraction(long top, long bottom) {
         if (bottom == 0) {
             throw new IllegalArgumentException("You can't divide by 0");
         }
+        if (top == Long.MIN_VALUE || bottom == Long.MIN_VALUE) {
+            // Java has no long that is the opposite of this one
+            throw new ArithmeticException("long overflow");
+        }
         long divisor = greatestDivisor(top, bottom);
         // A minus always goes to the top
         if (bottom / divisor < 0) {

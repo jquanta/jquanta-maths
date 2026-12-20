@@ -187,8 +187,8 @@ does each of you get then? Is that fair?</p>
 
 <p>At 2–1, you would get almost 43 of the 64 coins. But at 1–0, you
 would get <em>everything</em>, and your friend nothing, after a single
-toss! Niccolò Tartaglia noticed this in the 16th century. He thought
-that there was no fair answer at all.</p>
+toss! Niccolò Tartaglia noticed this in the 16th century. He wasn&#39;t sure
+if there is a fair answer at all.</p>
 </details>
 
 <h2 id="step-2-what-still-has-to-happen">Step 2: what still has to
@@ -221,6 +221,24 @@ often do you win from 2–1?</p>
 
 <p>Neither of you can need less than 0 points, and you can&#39;t both need
 0.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Game</span><span class="op">(</span><span class="dt">int</span> youNeed<span class="op">,</span> <span class="dt">int</span> theyNeed<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    Game <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>youNeed <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> theyNeed <span class="op">&lt;</span> <span class="dv">0</span> <span class="op">||</span> youNeed <span class="op">+</span> theyNeed <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalArgumentException</span><span class="op">(</span><span class="st">&quot;This can&#39;t happen&quot;</span><span class="op">);</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">boolean</span> <span class="fu">youWon</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> youNeed <span class="op">==</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>    Game <span class="fu">yourPoint</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Game</span><span class="op">(</span>youNeed <span class="op">-</span> <span class="dv">1</span><span class="op">,</span> theyNeed<span class="op">);</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p><code>theyWon</code> and <code>theirPoint</code> work in the same
+way.</p>
 <p>You win about <strong>75%</strong> of the games. So it&#39;s fair if you
 get 75% of the coins.</p>
 </details>
@@ -261,17 +279,17 @@ somebody has won. Then your share is <code>Fraction.ONE</code> or
 <details>
 <summary>The answer</summary>
 
-<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Fraction <span class="fu">yourShare</span><span class="op">(</span>Game game<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>game<span class="op">.</span><span class="fu">youWon</span><span class="op">())</span> <span class="op">{</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> Fraction<span class="op">.</span><span class="fu">ONE</span><span class="op">;</span></span>
-<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>game<span class="op">.</span><span class="fu">theyWon</span><span class="op">())</span> <span class="op">{</span></span>
-<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> Fraction<span class="op">.</span><span class="fu">ZERO</span><span class="op">;</span></span>
-<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
-<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    Fraction win <span class="op">=</span> <span class="fu">yourShare</span><span class="op">(</span>game<span class="op">.</span><span class="fu">yourPoint</span><span class="op">());</span></span>
-<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    Fraction lose <span class="op">=</span> <span class="fu">yourShare</span><span class="op">(</span>game<span class="op">.</span><span class="fu">theirPoint</span><span class="op">());</span></span>
-<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> win<span class="op">.</span><span class="fu">plus</span><span class="op">(</span>lose<span class="op">).</span><span class="fu">times</span><span class="op">(</span>HALF<span class="op">);</span></span>
-<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Fraction <span class="fu">yourShare</span><span class="op">(</span>Game game<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>game<span class="op">.</span><span class="fu">youWon</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> Fraction<span class="op">.</span><span class="fu">ONE</span><span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>game<span class="op">.</span><span class="fu">theyWon</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> Fraction<span class="op">.</span><span class="fu">ZERO</span><span class="op">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>    Fraction win <span class="op">=</span> <span class="fu">yourShare</span><span class="op">(</span>game<span class="op">.</span><span class="fu">yourPoint</span><span class="op">());</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a>    Fraction lose <span class="op">=</span> <span class="fu">yourShare</span><span class="op">(</span>game<span class="op">.</span><span class="fu">theirPoint</span><span class="op">());</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> win<span class="op">.</span><span class="fu">plus</span><span class="op">(</span>lose<span class="op">).</span><span class="fu">times</span><span class="op">(</span>HALF<span class="op">);</span></span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <table>
 <thead>
 <tr>
@@ -308,6 +326,14 @@ calls itself is called <em>recursive</em>.</p>
 </details>
 
 <p>Do you see why we took 64 coins?</p>
+<details>
+<summary>The answer</summary>
+
+<p>You can divide 64 by 2 again and again: 32, 16, 8, 4, 2, 1. So every
+share is a whole number of coins. With 10 coins, you would have to cut
+some of them.</p>
+</details>
+
 <h2 id="step-5-a-longer-game">Step 5: a longer game</h2>
 <p>How much is 0–0 worth if you play until 5 points? Until 10? Until 14?
 You know the answer already: 1/2. But look at the <em>time</em> that
@@ -319,8 +345,8 @@ last one!</p>
 <summary>The answer</summary>
 
 <p>On our computer, 14 points took 0.6 seconds. Each extra point takes
-almost 4 times as long. So 20 points would take more than half an hour,
-and 30 points more than <strong>50 years</strong>!</p>
+almost 4 times as long. So 20 points would take about half an hour, and
+30 points <strong>tens of years</strong>!</p>
 </details>
 
 <p>Why does it take so long? There are only 30 × 30 = 900 different
@@ -338,7 +364,7 @@ already. How long does it take now?</p>
 <details>
 <summary>Hint: a record is a good key</summary>
 
-<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">static</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span>Game<span class="op">,</span> Fraction<span class="op">&gt;</span> KNOWN <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span></code></pre></div>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">private</span> <span class="dt">static</span> <span class="dt">final</span> <span class="bu">Map</span><span class="op">&lt;</span>Game<span class="op">,</span> Fraction<span class="op">&gt;</span> KNOWN <span class="op">=</span> <span class="kw">new</span> <span class="bu">HashMap</span><span class="op">&lt;&gt;();</span></span></code></pre></div>
 <p>Two records with the same numbers are equal, so the map finds them
 back. Look in the map first, with <code>containsKey</code>. If the game
 isn&#39;t there, calculate it, and <code>put</code> it in the map.</p>
