@@ -93,7 +93,7 @@ Now let your program try *all* wheels from 7 to 220 teeth. Which ones are the be
 | Planet | Driver | Ring | Wrong after 100 years |
 |---|---|---|---|
 | Mercury | 191 | 46 | 7.57° |
-| Venus | 13 | 8 | 6.61° |
+| Venus | 13 | 8 | 6.60° |
 | Mars | 109 | 205 | 0.15° |
 | Jupiter | 7 | 83 | 0.48° |
 | Saturn | 7 | 206 | 0.13° |
