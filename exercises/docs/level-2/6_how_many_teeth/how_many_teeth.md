@@ -81,7 +81,7 @@ After 100 years, the real Saturn has made 100 ÷ 29.42545 rounds. Yours has made
 <details>
 <summary>The answer</summary>
 
-**17.95 degrees.** That's too much: it's about as wide as 35 full Moons next to each other.
+**17.95 degrees.** That's too much: it's 5% of a whole round.
 
 </details>
 
