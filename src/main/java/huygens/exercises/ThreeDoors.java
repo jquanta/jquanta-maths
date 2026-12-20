@@ -1,0 +1,13 @@
+package huygens.exercises;
+
+/**
+ * Exercise: three doors and one car. Do you stay with your first choice, or do you switch?
+ *
+ * The assignment is in docs/three_doors.
+ */
+public class ThreeDoors {
+
+    public static void main(String[] args) {
+        // Your program starts here
+    }
+}

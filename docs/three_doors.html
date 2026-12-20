@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Three doors</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="https://markhm.github.io/">← Learn and play with science</a></nav>
+<h1 id="three-doors">Three doors</h1>
+<p><strong>Behind one of three doors is a car. You choose a door, and
+then the host of the show opens another one: a goat! You may still
+switch to the last door. Should you?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUaHJlZSBjbG9zZWQgZG9vcnMuIFlvdSBjaG9zZSB0aGUgbGVmdCBvbmUuIFRoZSBob3N0IG9wZW5lZCB0aGUgbWlkZGxlIG9uZSwgd2l0aCBhIGdvYXQgYmVoaW5kIGl0LiBUaGUgcmlnaHQgb25lIGhhcyBhIHF1ZXN0aW9uIG1hcmsiPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQyMCIgcng9IjEyIiBmaWxsPSIjZjRmN2ZiIi8+PHBhdGggZD0iTTAgMzYwSDgwMFY0MDhRODAwIDQyMCA3ODggNDIwSDEyUTAgNDIwIDAgNDA4WiIgZmlsbD0iI2Q4Y2JiMyIvPjx0ZXh0IHg9IjQwMCIgeT0iNDQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIj5EbyB5b3Ugc3RheSwgb3IgZG8geW91IHN3aXRjaD88L3RleHQ+PHJlY3QgeD0iOTUiIHk9IjExMCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSIyNTAiIGZpbGw9IiNiODQzMWYiIHN0cm9rZT0iIzVkM2QyMiIgc3Ryb2tlLXdpZHRoPSI1Ii8+PGcgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utb3BhY2l0eT0iLjQ1IiBzdHJva2Utd2lkdGg9IjQiPjxyZWN0IHg9IjExNyIgeT0iMTMyIiB3aWR0aD0iMTA2IiBoZWlnaHQ9Ijg2Ii8+PHJlY3QgeD0iMTE3IiB5PSIyNDQiIHdpZHRoPSIxMDYiIGhlaWdodD0iOTIiLz48L2c+PGNpcmNsZSBjeD0iMjI5IiBjeT0iMjM0IiByPSI3IiBmaWxsPSIjZjJkOThhIiBzdHJva2U9IiM1ZDNkMjIiIHN0cm9rZS13aWR0aD0iMiIvPjxyZWN0IHg9IjU1NSIgeT0iMTEwIiB3aWR0aD0iMTUwIiBoZWlnaHQ9IjI1MCIgZmlsbD0iIzFmNWZhOCIgc3Ryb2tlPSIjNWQzZDIyIiBzdHJva2Utd2lkdGg9IjUiLz48ZyBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS1vcGFjaXR5PSIuNDUiIHN0cm9rZS13aWR0aD0iNCI+PHJlY3QgeD0iNTc3IiB5PSIxMzIiIHdpZHRoPSIxMDYiIGhlaWdodD0iODYiLz48cmVjdCB4PSI1NzciIHk9IjI0NCIgd2lkdGg9IjEwNiIgaGVpZ2h0PSI5MiIvPjwvZz48Y2lyY2xlIGN4PSI2ODkiIGN5PSIyMzQiIHI9IjciIGZpbGw9IiNmMmQ5OGEiIHN0cm9rZT0iIzVkM2QyMiIgc3Ryb2tlLXdpZHRoPSIyIi8+PHJlY3QgeD0iMzI1IiB5PSIxMTAiIHdpZHRoPSIxNTAiIGhlaWdodD0iMjUwIiBmaWxsPSIjM2EzZjRhIiBzdHJva2U9IiM1ZDNkMjIiIHN0cm9rZS13aWR0aD0iNSIvPjxwYXRoIGQ9Ik0zMjUgMTEwTDI3MiA5MlYzODRMMzI1IDM2MFoiIGZpbGw9IiMyZjhmNGUiIHN0cm9rZT0iIzVkM2QyMiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PGNpcmNsZSBjeD0iMjgzIiBjeT0iMjQwIiByPSI2IiBmaWxsPSIjZjJkOThhIiBzdHJva2U9IiM1ZDNkMjIiIHN0cm9rZS13aWR0aD0iMiIvPjxnIHN0cm9rZT0iIzRhNGE0YSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWpvaW49InJvdW5kIiBzdHJva2UtbGluZWNhcD0icm91bmQiPjxwYXRoIGQ9Ik0zNzIgMzE4VjM1NE0zODYgMzIwVjM1NE00MjQgMzIwVjM1NE00MzggMzE2VjM1NCIgc3Ryb2tlLXdpZHRoPSI4IiBzdHJva2U9IiNkOWQ0YzgiLz48cGF0aCBkPSJNNDUyIDI4NEw0NjYgMjcwIiBzdHJva2Utd2lkdGg9IjciIHN0cm9rZT0iI2Y1ZjJlYSIvPjxlbGxpcHNlIGN4PSI0MDgiIGN5PSIyOTgiIHJ4PSI0NiIgcnk9IjI3IiBmaWxsPSIjZjVmMmVhIi8+PHBhdGggZD0iTTM3NCAzMDBMMzUwIDI2MkwzNzIgMjQwTDM5NiAyODBaIiBmaWxsPSIjZjVmMmVhIi8+PHBhdGggZD0iTTM0MCAyNjJRMzM4IDI1MCAzNTIgMjQwTDM3MiAyMzBRMzg2IDIzNiAzODIgMjUwTDM2MiAyNjhRMzQ0IDI3NCAzNDAgMjYyWiIgZmlsbD0iI2Y1ZjJlYSIvPjxwYXRoIGQ9Ik0zNjQgMjMyUTM2MCAyMDYgMzgwIDE5Nk0zNzQgMjMxUTM3NiAyMTAgMzk2IDIwNiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSIjOGE3MjQ3IiBzdHJva2Utd2lkdGg9IjYiLz48cGF0aCBkPSJNMzgwIDI0Mkw0MDAgMjQ2TDM4NCAyNTRaIiBmaWxsPSIjZDlkNGM4Ii8+PHBhdGggZD0iTTM1MCAyNzFMMzQ4IDI5MEwzNjAgMjY5WiIgZmlsbD0iI2Q5ZDRjOCIvPjwvZz48Y2lyY2xlIGN4PSIzNjEiIGN5PSIyNDciIHI9IjMuNSIgZmlsbD0iIzIyMiIvPjxnIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtd2VpZ2h0PSJib2xkIj48dGV4dCB4PSIxNzAiIHk9IjkwIj5Zb3VyIGNob2ljZTwvdGV4dD48dGV4dCB4PSI0MDAiIHk9IjkwIj5UaGUgaG9zdCBvcGVucyB0aGlzIG9uZTwvdGV4dD48dGV4dCB4PSI2MzAiIHk9IjkwIj5PciB0aGlzIG9uZT88L3RleHQ+PHRleHQgeD0iNjMwIiB5PSIyNjIiIGZvbnQtc2l6ZT0iODAiIGZpbGw9IiNmZmYiPj88L3RleHQ+PHRleHQgeD0iMTcwIiB5PSIyNjIiIGZvbnQtc2l6ZT0iODAiIGZpbGw9IiNmZmYiPj88L3RleHQ+PC9nPgo8L3N2Zz4K" alt="Three closed doors. You chose the left one. The host opened the middle one, with a goat behind it. The right one has a question mark" /></p>
+<ul>
+<li><strong>Level:</strong> 1, from about 13 years old</li>
+<li><strong>Maths:</strong> chance</li>
+<li><strong>Java:</strong> your own types, with <code>enum</code> and
+<code>record</code></li>
+<li><strong>You get:</strong> an empty file</li>
+</ul>
+<p>These are the rules of the show:</p>
+<ol type="1">
+<li>The car is behind one of the doors, and every door is equally
+likely. Behind the other two is a goat.</li>
+<li>You choose a door. It stays closed.</li>
+<li>The host knows where the car is. He <em>always</em> opens another
+door, and <em>always</em> one with a goat.</li>
+<li>You may stay with your door, or switch to the other closed one. Then
+you get what is behind it.</li>
+</ol>
+<p>Guess first, and write it down. Is it better to stay, better to
+switch, or does it make no difference?</p>
+<p><strong>Try it for real:</strong> take three cups and a sweet.
+Somebody else is the host. Play 10 times and always stay. Then play 10
+times and always switch.</p>
+<h2 id="step-1-a-door-is-not-a-number">Step 1: a door is not a
+number</h2>
+<p>You could number the doors 1, 2 and 3. But then Java also accepts
+door 7. And it lets you mix up a door with the number of games that you
+played, because both are just an <code>int</code>.</p>
+<p>So make your own type, that can only be one of three doors:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> Door <span class="op">{</span> LEFT<span class="op">,</span> MIDDLE<span class="op">,</span> RIGHT <span class="op">}</span></span></code></pre></div>
+<p>Now door 7 doesn&#39;t exist. If you make a mistake, Java tells you
+before your program even starts.</p>
+<p>Write a method <code>randomDoor</code>, that gives you one of the
+three. Work in
+<code>src/main/java/huygens/exercises/ThreeDoors.java</code>. Call it a
+few times, and print the doors.</p>
+<details>
+<summary>Hint</summary>
+
+<p><code>Door.values()</code> gives you all doors, and
+<code>random.nextInt(3)</code> gives 0, 1 or 2.</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Door <span class="fu">randomDoor</span><span class="op">(</span><span class="bu">Random</span> random<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> Door<span class="op">.</span><span class="fu">values</span><span class="op">()[</span>random<span class="op">.</span><span class="fu">nextInt</span><span class="op">(</span><span class="dv">3</span><span class="op">)];</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>In <code>main</code>, make one <code>Random</code> with
+<code>Random random = new Random();</code> and give it to your methods.
+It needs <code>import java.util.Random;</code> at the top of your
+file.</p>
+</details>
+
+<h2 id="step-2-the-host">Step 2: the host</h2>
+<p>Write a method <code>hostOpens</code>. It gets the door with the car
+and the door that you chose. It gives back the door that the host
+opens.</p>
+<p>Look at the rules again. Which doors can he never open?</p>
+<details>
+<summary>Hint</summary>
+
+<p>Take a random door. <em>While</em> it&#39;s your door, or the door with
+the car, take another one.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Door <span class="fu">hostOpens</span><span class="op">(</span>Door car<span class="op">,</span> Door choice<span class="op">,</span> <span class="bu">Random</span> random<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    Door door <span class="op">=</span> <span class="fu">randomDoor</span><span class="op">(</span>random<span class="op">);</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">while</span> <span class="op">(</span>door <span class="op">==</span> choice <span class="op">||</span> door <span class="op">==</span> car<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>        door <span class="op">=</span> <span class="fu">randomDoor</span><span class="op">(</span>random<span class="op">);</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> door<span class="op">;</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+</details>
+
+<h2 id="step-3-stay-or-switch">Step 3: stay or switch</h2>
+<p>There are two ways to play. That&#39;s another type:</p>
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">enum</span> Strategy <span class="op">{</span> STAY<span class="op">,</span> SWITCH <span class="op">}</span></span></code></pre></div>
+<p>Write a method <code>wins</code>, that gets a strategy and the three
+doors: the car, your choice, and the opened one. It tells you if you win
+the car.</p>
+<details>
+<summary>Hint: which door do you switch to?</summary>
+
+<p>To the only one that is not your choice, and not opened. Look at all
+doors, until you find it:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Door <span class="fu">otherDoor</span><span class="op">(</span>Door choice<span class="op">,</span> Door opened<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span>Door door <span class="op">:</span> Door<span class="op">.</span><span class="fu">values</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>door <span class="op">!=</span> choice <span class="op">&amp;&amp;</span> door <span class="op">!=</span> opened<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb5-4"><a href="#cb5-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">return</span> door<span class="op">;</span></span>
+<span id="cb5-5"><a href="#cb5-5" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb5-6"><a href="#cb5-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb5-7"><a href="#cb5-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalStateException</span><span class="op">(</span><span class="st">&quot;There is always another door&quot;</span><span class="op">);</span></span>
+<span id="cb5-8"><a href="#cb5-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+</details>
+
+<h2 id="step-4-a-chance-that-cant-be-wrong">Step 4: a chance that can&#39;t
+be wrong</h2>
+<p>A chance is also called a <em>probability</em>. It&#39;s a number from 0
+(it never happens) to 1 (it always happens). So 0.5 is half of the time.
+A probability of 1.2 makes no sense.</p>
+<p>A <code>double</code> doesn&#39;t know that. Your own type does:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Probability</span><span class="op">(</span><span class="dt">double</span> value<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    Probability <span class="op">{</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!(</span>value <span class="op">&gt;=</span> <span class="dv">0</span> <span class="op">&amp;&amp;</span> value <span class="op">&lt;=</span> <span class="dv">1</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalArgumentException</span><span class="op">(</span><span class="st">&quot;Not between 0 and 1: &quot;</span> <span class="op">+</span> value<span class="op">);</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>The part between the inner <code>{</code> and <code>}</code> runs
+each time that somebody makes a <code>Probability</code>. So a wrong one
+can&#39;t exist, anywhere in your program.</p>
+<p>Add a method <code>of</code> to your record, that makes a probability
+out of the number of wins and the number of games. Try it with 1 win in
+4 games. Then change the order, as if you made a mistake: 4 wins in 1
+game.</p>
+<details>
+<summary>Is your probability always 0?</summary>
+
+<p><code>1 / 4</code> is 0 in Java! If you divide two whole numbers,
+Java throws away everything behind the decimal point. Change one of them
+into a <code>double</code> first:</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> Probability <span class="fu">of</span><span class="op">(</span><span class="dt">int</span> wins<span class="op">,</span> <span class="dt">int</span> games<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Probability</span><span class="op">((</span><span class="dt">double</span><span class="op">)</span> wins <span class="op">/</span> games<span class="op">);</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>You have to solve this only once. After that, everybody who uses
+<code>Probability.of</code> does it right.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p><code>Probability.of(1, 4)</code> is 0.25. And
+<code>Probability.of(4, 1)</code> stops your program, with your own
+message: <em>Not between 0 and 1: 4.0</em>. With a <code>double</code>,
+you would just have a strange number, and perhaps you would never
+notice.</p>
+</details>
+
+<h2 id="step-5-play-100000-times">Step 5: play 100,000 times</h2>
+<p>Write a method <code>play</code>, that plays many games with one
+strategy, and gives back a <code>Probability</code>. Try 10, 100, 1000,
+10,000 and 100,000 games for both strategies. Run your program a few
+times.</p>
+<p>What do you notice? And was your guess right?</p>
+<details>
+<summary>What it could look like</summary>
+
+<table>
+<thead>
+<tr>
+<th>Games</th>
+<th>Stay</th>
+<th>Switch</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10</td>
+<td>40%</td>
+<td>70%</td>
+</tr>
+<tr>
+<td>100</td>
+<td>36%</td>
+<td>73%</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>33.5%</td>
+<td>68.8%</td>
+</tr>
+<tr>
+<td>10,000</td>
+<td>33.0%</td>
+<td>66.7%</td>
+</tr>
+<tr>
+<td>100,000</td>
+<td>33.3%</td>
+<td>66.6%</td>
+</tr>
+</tbody>
+</table>
+<p>Your numbers will be a bit different, because it&#39;s random.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p><strong>Switch!</strong> You win about 2 out of 3 times. If you stay,
+it&#39;s only about 1 out of 3.</p>
+<p>With 10 games, almost anything can happen. The more you play, the
+closer you get to the real probability. So your ten games with the cups
+were not enough to be sure.</p>
+<p>Was your guess wrong? Then you&#39;re in good company. In 1990, Marilyn
+vos Savant gave the right answer in an American magazine. She got about
+10,000 letters, most of them to say that she was wrong. Nearly 1000 came
+from people with a doctor&#39;s degree.</p>
+</details>
+
+<h2 id="step-6-but-why">Step 6: but why?</h2>
+<p>A simulation tells you <em>that</em> it&#39;s true, but not
+<em>why</em>.</p>
+<p>There are 3 places for the car, and you can choose 3 doors. So there
+are only 9 different cases, and all are equally likely. You don&#39;t need
+<code>Random</code> to choose them: let two loops go through all of
+them. How many do you win if you stay? And if you switch?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Stay: 3 of the 9. Switch: 6 of the 9. So the probability of winning
+is exactly 1/3 or 2/3.</p>
+</details>
+
+<p>Now explain it without a computer. When do you <em>lose</em>, if you
+switch?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Only if your first choice was the car. And that happens 1 out of 3
+times. In all other cases, the host has no choice: he must open the only
+other door with a goat. So he shows you where the car is!</p>
+<p>Switching wins exactly when staying loses. One is the
+<em>opposite</em> of the other. You can add that to your type:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> The chance that it does not happen<span class="co">. */</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>Probability <span class="fu">not</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Probability</span><span class="op">(</span><span class="dv">1</span> <span class="op">-</span> value<span class="op">);</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Do you still not believe it? Think of a million doors. You choose
+one, and the host opens 999,998 doors with goats. Do you stay with your
+door, or do you take the only one that he left closed?</p>
+</details>
+
+<h2 id="step-7-a-host-who-forgot">Step 7: a host who forgot</h2>
+<p>One evening, the host forgot where the car is. He just opens one of
+the two other doors. If he finds the car, the game is over, and it
+doesn&#39;t count. But tonight, he is lucky: you see a goat.</p>
+<p>You see exactly the same as before: your door, a goat, and another
+closed door. Is it still better to switch? Guess first, and then change
+your program.</p>
+<details>
+<summary>Hint: games that don&#39;t count</summary>
+
+<p>Count the games in which he opens a door with a goat. Divide your
+wins by <em>that</em> number, not by all games.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Now it makes <strong>no difference</strong>: both are about 50%.</p>
+<p>This host doesn&#39;t know anything, so he can&#39;t tell you anything. If
+you chose a goat, he often finds the car, and those games don&#39;t count.
+Those are exactly the games that you would have won by switching.</p>
+<p>So a probability is not only about what you see. It&#39;s also about
+<em>how you got to see it</em>. That&#39;s why the rules at the top of this
+page are so precise.</p>
+</details>
+
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>A hundred doors.</strong> The host opens 98 of them. Can you
+still use an <code>enum</code> for <code>Door</code>? Which type would
+you make now, and which doors must it refuse?</li>
+<li><strong>A coin decides.</strong> You throw a coin to stay or to
+switch. How often do you win? Try to find it without your program
+first.</li>
+<li><strong>A lazy host.</strong> He knows where the car is. If he can
+choose between two goats, he always opens the door that is most to the
+left. Do you still win 2 out of 3 times by switching? And what do you
+know if he does <em>not</em> open the most left one that he could?</li>
+</ul>
+<details>
+<summary>The answers</summary>
+
+<ul>
+<li>An <code>enum</code> with a hundred names is no fun. A
+<code>record Door(int number)</code> is better, if it refuses numbers
+below 1 and above 100. Switching wins 99 out of 100 times.</li>
+<li>1 out of 2 times. Half of the time you have a chance of 1/3, and
+half of the time 2/3.</li>
+<li>Yes, over all games it&#39;s still 2 out of 3. But if he skips a door,
+the car must be behind it. So sometimes you are completely sure!</li>
+</ul>
+</details>
+
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>The question:</strong> Steve Selvin wrote about it in 1975.
+It&#39;s called the <a href="https://en.wikipedia.org/wiki/Monty_Hall_problem">Monty Hall
+problem</a>, after the host of an American show. The story of the 10,000
+letters and the million doors are there as well.</li>
+<li><strong>The name of this project:</strong> <a href="https://en.wikipedia.org/wiki/Christiaan_Huygens">Christiaan
+Huygens</a> from The Hague wrote a small book about games of chance,
+which was published in 1657. In the same year he invented the pendulum
+clock.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<nav><a class="home" href="https://markhm.github.io/">← Learn and play with science</a></nav>
+</body>
+</html>
