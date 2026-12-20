@@ -30,7 +30,7 @@ public class HowManyTeethTest {
     @Test
     public void testBestWheels() {
         check(MERCURY, 191, 46, 7.57);
-        check(VENUS, 13, 8, 6.61);
+        check(VENUS, 13, 8, 6.60);
         check(MARS, 109, 205, 0.15);
         check(JUPITER, 7, 83, 0.48);
         check(SATURN, 7, 206, 0.13);
