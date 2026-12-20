@@ -189,4 +189,4 @@ Swap each card only with itself, or with a card that comes *after* it. Then ther
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [The bridges of Königsberg](../../level-3/1_the_bridges/the_bridges.md), the first exercise of level 3.
+**Next:** [How many teeth?](../6_how_many_teeth/how_many_teeth.md)

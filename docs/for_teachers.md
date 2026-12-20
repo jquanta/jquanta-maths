@@ -1,6 +1,6 @@
 # For teachers: choose a maths exercise
 
-**Twelve exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
+**Thirteen exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://markhm.github.io/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -37,6 +37,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [3. Is the test right?](../exercises/docs/level-2/3_is_the_test_right/is_the_test_right.md) | Conditional probability, Bayes' rule | A simulation, a chart | Step 3 |
 | [4. Find pi with random dots](../exercises/docs/level-2/4_find_pi/find_pi.md) | Area of a circle, Pythagoras, how precise an answer is | An interface, a lambda | Step 3 |
 | [5. Shuffle the cards](../exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.md) | Counting orders, what random means | `enum`, very large numbers | Step 5 |
+| [6. How many teeth?](../exercises/docs/level-2/6_how_many_teeth/how_many_teeth.md) | Ratios, continued fractions | Two types that look the same, loops, lists | Step 4 |
 
 ### Level 3: from about 17 years old
 
@@ -66,6 +67,7 @@ Short on time? After the step in the last column, students have the answer to th
 | The game that stopped | Stop a game of heads or tails at 2–1, and let both players argue about the prize | A coin, 64 counters |
 | Find pi with random dots | Drop grains of rice on a circle in a square, and count | Paper, rice |
 | Shuffle the cards | Shuffle new cards three times, and look for the old order | A pack of cards |
+| How many teeth? | Count the teeth at the pedals and at the back wheel, and predict how often the wheel turns | A bicycle |
 | The bridges of Königsberg | Walk over the bridges | Chalk |
 | A secret that everybody may see | Send something in a box with an open padlock that only the other one can unlock | A box, a padlock with a key |
 
@@ -88,6 +90,7 @@ Short on time? After the step in the last column, students have the answer to th
 
 **When are you really sure?**
 
+- **How many teeth?, step 5:** you can beat Huygens, but he didn't know the year of Mercury that precisely. When does it make sense to be more precise?
 - **Find pi, step 6:** Archimedes needs four steps, and a million dots do worse. When would you still choose the dots?
 - **Shuffle the cards, step 5:** after seven times, the cards look mixed. Does that prove it?
 - **The bridges of Königsberg, step 4:** hundreds of random cities agree with the rule. What does a proof give you that this doesn't?

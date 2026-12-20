@@ -14,6 +14,7 @@
 | [Is the test right?](exercises/docs/level-2/3_is_the_test_right/is_the_test_right.md) | 2 | A test says that you are ill. Are you? |
 | [Find pi with random dots](exercises/docs/level-2/4_find_pi/find_pi.md) | 2 | Can you find pi if you only throw dots? |
 | [Shuffle the cards](exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.md) | 2 | How often must you shuffle, until the cards are really mixed? |
+| [How many teeth?](exercises/docs/level-2/6_how_many_teeth/how_many_teeth.md) | 2 | Which wheels did Huygens need for his planets? |
 | [The bridges of Königsberg](exercises/docs/level-3/1_the_bridges/the_bridges.md) | 3 | Can you cross every bridge exactly once? |
 | [A secret that everybody may see](exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | 3 | How can everybody send you a secret, if they all know your key? |
 
