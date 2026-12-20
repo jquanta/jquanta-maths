@@ -99,9 +99,8 @@ public class ThreeDoors {
         int cases = 0;
         for (Door car : Door.values()) {
             for (Door choice : Door.values()) {
-                // If the host can choose between two doors, it doesn't matter which one he takes
-                Door opened = hostOpens(car, choice, new Random());
-                if (wins(strategy, car, choice, opened)) {
+                // You can only win by staying if your choice was right, and only by switching if it was wrong
+                if ((strategy == Strategy.STAY) == (choice == car)) {
                     wins++;
                 }
                 cases++;
