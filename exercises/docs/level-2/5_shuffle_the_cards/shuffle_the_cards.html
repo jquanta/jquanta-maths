@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Shuffle the cards</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="https://markhm.github.io/">← Learn and play with science</a></nav>
+<h1 id="shuffle-the-cards">Shuffle the cards</h1>
+<p><strong>You shuffle the cards three times. Are they really mixed? And
+can you shuffle so well, that they are back in the same
+order?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUd28gaGFsdmVzIG9mIGEgcGFjayBvZiBjYXJkcyBmYWxsIGludG8gZWFjaCBvdGhlciI+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDIwIiByeD0iMTIiIGZpbGw9IiNmNGY3ZmIiLz4KPHRleHQgeD0iNDAwIiB5PSI0NCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkFyZSB0aGVzZSBjYXJkcyByZWFsbHkgbWl4ZWQ/PC90ZXh0PjxyZWN0IHg9Ii0xMDUiIHk9Ii01IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjEwIiByeD0iNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI1MCAxOTgpIHJvdGF0ZSgxNikiLz48cmVjdCB4PSItMTA1IiB5PSItNSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxMCIgcng9IjQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSIzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyNDcgMTg2KSByb3RhdGUoMTYpIi8+PHJlY3QgeD0iLTEwNSIgeT0iLTUiIHdpZHRoPSIyMTAiIGhlaWdodD0iMTAiIHJ4PSI0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjQ0IDE3NCkgcm90YXRlKDE2KSIvPjxyZWN0IHg9Ii0xMDUiIHk9Ii01IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjEwIiByeD0iNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDI0MSAxNjIpIHJvdGF0ZSgxNikiLz48cmVjdCB4PSItMTA1IiB5PSItNSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxMCIgcng9IjQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSIzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMzggMTUwKSByb3RhdGUoMTYpIi8+PHJlY3QgeD0iLTEwNSIgeT0iLTUiIHdpZHRoPSIyMTAiIGhlaWdodD0iMTAiIHJ4PSI0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjM1IDEzOCkgcm90YXRlKDE2KSIvPjxyZWN0IHg9Ii0xMDUiIHk9Ii01IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjEwIiByeD0iNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIzMiAxMjYpIHJvdGF0ZSgxNikiLz48cmVjdCB4PSItMTA1IiB5PSItNSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxMCIgcng9IjQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSIzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSgyMjkgMTE0KSByb3RhdGUoMTYpIi8+PHJlY3QgeD0iLTEwNSIgeT0iLTUiIHdpZHRoPSIyMTAiIGhlaWdodD0iMTAiIHJ4PSI0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMjI2IDEwMikgcm90YXRlKDE2KSIvPjxyZWN0IHg9Ii0xMDUiIHk9Ii01IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjEwIiByeD0iNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1MCAxOTgpIHJvdGF0ZSgtMTYpIi8+PHJlY3QgeD0iLTEwNSIgeT0iLTUiIHdpZHRoPSIyMTAiIGhlaWdodD0iMTAiIHJ4PSI0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTUzIDE4Nikgcm90YXRlKC0xNikiLz48cmVjdCB4PSItMTA1IiB5PSItNSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxMCIgcng9IjQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NTYgMTc0KSByb3RhdGUoLTE2KSIvPjxyZWN0IHg9Ii0xMDUiIHk9Ii01IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjEwIiByeD0iNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU1OSAxNjIpIHJvdGF0ZSgtMTYpIi8+PHJlY3QgeD0iLTEwNSIgeT0iLTUiIHdpZHRoPSIyMTAiIGhlaWdodD0iMTAiIHJ4PSI0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTYyIDE1MCkgcm90YXRlKC0xNikiLz48cmVjdCB4PSItMTA1IiB5PSItNSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxMCIgcng9IjQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NjUgMTM4KSByb3RhdGUoLTE2KSIvPjxyZWN0IHg9Ii0xMDUiIHk9Ii01IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjEwIiByeD0iNCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjMiIHRyYW5zZm9ybT0idHJhbnNsYXRlKDU2OCAxMjYpIHJvdGF0ZSgtMTYpIi8+PHJlY3QgeD0iLTEwNSIgeT0iLTUiIHdpZHRoPSIyMTAiIGhlaWdodD0iMTAiIHJ4PSI0IiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMyIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNTcxIDExNCkgcm90YXRlKC0xNikiLz48cmVjdCB4PSItMTA1IiB5PSItNSIgd2lkdGg9IjIxMCIgaGVpZ2h0PSIxMCIgcng9IjQiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIzIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg1NzQgMTAyKSByb3RhdGUoLTE2KSIvPjxyZWN0IHg9IjI4NiIgeT0iMzcyIiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMzA0IiB5PSIzNjQiIHdpZHRoPSIyMTAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyODYiIHk9IjM1NiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjMwNCIgeT0iMzQ4IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMzA0IiB5PSIzNDAiIHdpZHRoPSIyMTAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIzMDQiIHk9IjMzMiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjI4NiIgeT0iMzI0IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMzA0IiB5PSIzMTYiIHdpZHRoPSIyMTAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iIzFmNWZhOCIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyODYiIHk9IjMwOCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjI4NiIgeT0iMzAwIiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMjg2IiB5PSIyOTIiIHdpZHRoPSIyMTAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIyODYiIHk9IjI4NCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjMwNCIgeT0iMjc2IiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMjg2IiB5PSIyNjgiIHdpZHRoPSIyMTAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIzMDQiIHk9IjI2MCIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjIuNSIvPjxyZWN0IHg9IjMwNCIgeT0iMjUyIiB3aWR0aD0iMjEwIiBoZWlnaHQ9IjciIHJ4PSIzIiBmaWxsPSIjZmZmIiBzdHJva2U9IiMxZjVmYTgiIHN0cm9rZS13aWR0aD0iMi41Ii8+PHJlY3QgeD0iMjg2IiB5PSIyNDQiIHdpZHRoPSIyMTAiIGhlaWdodD0iNyIgcng9IjMiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSIyLjUiLz48cmVjdCB4PSIzMDQiIHk9IjIzNiIgd2lkdGg9IjIxMCIgaGVpZ2h0PSI3IiByeD0iMyIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjMWY1ZmE4IiBzdHJva2Utd2lkdGg9IjIuNSIvPjx0ZXh0IHg9IjE0MCIgeT0iMzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjYzg0NTJmIiBmb250LXdlaWdodD0iYm9sZCI+TGVmdCBoYW5kPC90ZXh0Pjx0ZXh0IHg9IjY2MCIgeT0iMzAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjMWY1ZmE4IiBmb250LXdlaWdodD0iYm9sZCI+UmlnaHQgaGFuZDwvdGV4dD4KPC9zdmc+Cg==" alt="Two halves of a pack of cards, that fall into each other" /></p>
+<ul>
+<li><strong>Level:</strong> 2, from about 15 years old</li>
+<li><strong>Maths:</strong> counting orders, and what random means</li>
+<li><strong>Java:</strong> enums, and a type that can&#39;t lose a card</li>
+<li><strong>You get:</strong> an empty file</li>
+</ul>
+<p>This is called a <em>riffle shuffle</em>: you cut the cards into two
+halves, and let them fall into each other. Guess first: how often must
+you do that, until the order is really random?</p>
+<h2 id="step-1-cards-that-cant-get-lost">Step 1: cards that can&#39;t get
+lost</h2>
+<p>Make a type for a card, with an <code>enum</code> for the suits and
+one for the ranks. Then nobody can make the 14 of bananas.</p>
+<p>Then make a type <code>Deck</code>, with a list of cards. What must
+always be true for a deck? Let it refuse everything else.</p>
+<p>Work in
+<code>exercises/src/main/java/huygens/exercises/level2/ShuffleTheCards.java</code>.</p>
+<details>
+<summary>The answer</summary>
+
+<p>There are always 52 cards, and they are all different. A
+<code>Set</code> forgets doubles, so you can use that to check it:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Deck</span><span class="op">(</span><span class="bu">List</span><span class="op">&lt;</span>Card<span class="op">&gt;</span> cards<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>    Deck <span class="op">{</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>cards<span class="op">.</span><span class="fu">size</span><span class="op">()</span> <span class="op">!=</span> <span class="dv">52</span> <span class="op">||</span> <span class="kw">new</span> <span class="bu">HashSet</span><span class="op">&lt;&gt;(</span>cards<span class="op">).</span><span class="fu">size</span><span class="op">()</span> <span class="op">!=</span> <span class="dv">52</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalArgumentException</span><span class="op">(</span><span class="st">&quot;Not a full deck&quot;</span><span class="op">);</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>        cards <span class="op">=</span> <span class="bu">List</span><span class="op">.</span><span class="fu">copyOf</span><span class="op">(</span>cards<span class="op">);</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>If you make a mistake in a shuffle below, your program tells you at
+once.</p>
+</details>
+
+<h2 id="step-2-the-perfect-shuffle">Step 2: the perfect shuffle</h2>
+<p>A very good magician can cut the cards exactly in half, and then take
+one card from each half in turn. The first card stays the first, and the
+last card stays the last.</p>
+<p>Let your program do that. How often can it repeat this, until all
+cards are back in the order of the start?</p>
+<details>
+<summary>Hint: use numbers first</summary>
+
+<p>You don&#39;t need real cards for this. Make a list with the numbers 0 to
+51, shuffle it until it <code>equals</code> the list of the start, and
+count.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Only <strong>8</strong> times! So a perfect shuffle doesn&#39;t mix
+anything. You can always predict where every card is.</p>
+</details>
+
+<p>Now add the two jokers, so you have 54 cards. How often is it now?
+And with 64 cards? Guess first.</p>
+<details>
+<summary>The answer</summary>
+
+<p>With 54 cards, it&#39;s <strong>52</strong> times instead of 8. But with
+64 cards, only 6! More cards doesn&#39;t always mean more shuffles.</p>
+</details>
+
+<h2 id="step-3-how-many-orders-are-there">Step 3: how many orders are
+there?</h2>
+<p>With 3 cards, there are 3 × 2 × 1 = 6 orders. How many are there with
+52 cards? Calculate it with a <code>long</code>. Do you trust the
+answer?</p>
+<details>
+<summary>Hint: the numbers get too large</summary>
+
+<p>A <code>long</code> silently goes wrong here. Use a
+<code>BigInteger</code>: that&#39;s as large as you need. You multiply with
+<code>a.multiply(b)</code>.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>It&#39;s a number with 68 digits: 8 followed by 67 others. If you shuffle
+well, it&#39;s almost certain that nobody has <em>ever</em> had your order
+before.</p>
+</details>
+
+<h2 id="step-4-shuffle-like-a-person">Step 4: shuffle like a person</h2>
+<p>You are not a magician. You cut <em>almost</em> in half, and
+sometimes two or three cards fall from the same hand. These are the
+rules:</p>
+<ol type="1">
+<li>Toss a coin 52 times. The number of heads is the number of cards in
+your left hand.</li>
+<li>Each time, a card falls from one of your hands. The more cards a
+hand has, the more likely it is that hand. With 20 cards left and 10
+right, it&#39;s the left one in 20 out of 30 cases.</li>
+</ol>
+<p>Write this as a method, that gets a <code>Deck</code> and a
+<code>Random</code>, and gives back a new <code>Deck</code>.</p>
+<details>
+<summary>Hint: which hand?</summary>
+
+<p>If <code>left</code> and <code>right</code> are the number of cards
+in your hands, then it&#39;s the left one if
+<code>random.nextInt(left + right) &lt; left</code>. That also works if
+a hand is empty!</p>
+</details>
+
+<h2 id="step-5-are-they-mixed">Step 5: are they mixed?</h2>
+<p>How can you measure that? Here is one way. In a new deck, every card
+has a fixed <em>neighbor</em> after it: after the 3 of hearts comes the
+4 of hearts. Count how many of those pairs are still together.</p>
+<ol type="1">
+<li>How many are there in a new deck?</li>
+<li>How many are there on average if you use
+<code>Collections.shuffle</code>, which really mixes them?</li>
+<li>How many are there after 1, 2, 3... of your own shuffles? Take the
+average of some thousands of decks.</li>
+</ol>
+<details>
+<summary>The answer</summary>
+
+<ol type="1">
+<li>51, because the last card has nothing after it.</li>
+<li>Only 1.</li>
+<li>After each shuffle, about half of them are left:</li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Shuffles</th>
+<th>Pairs together</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>25.5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>12.7</td>
+</tr>
+<tr>
+<td>3</td>
+<td>6.4</td>
+</tr>
+<tr>
+<td>4</td>
+<td>3.3</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1.4</td>
+</tr>
+<tr>
+<td>7</td>
+<td>1.2</td>
+</tr>
+</tbody>
+</table>
+<p>So after three shuffles, the cards are not mixed at all! You can
+still see a lot of the old order.</p>
+</details>
+
+<p>Mathematicians looked at this in a much stricter way, with the same
+rules for the shuffle. Their advice is to shuffle <strong>seven</strong>
+times. Does your table agree?</p>
+<details>
+<summary>The answer</summary>
+
+<p>It fits well: after seven times, you are close to the 1 of a random
+deck. But it&#39;s not a proof. Your program only looks at neighbors, and
+there could be another pattern that you don&#39;t see.</p>
+</details>
+
+<h2 id="step-6-a-mistake-that-looks-right">Step 6: a mistake that looks
+right</h2>
+<p>You can also write your own version of
+<code>Collections.shuffle</code>. This looks like a good idea: go
+through all cards, and swap each of them with a random card.</p>
+<p>Try it with only 3 cards: A, B and C. You choose 3 times out of 3, so
+there are 3 × 3 × 3 = 27 cases. Don&#39;t use random numbers, but go through
+all of them. How often do you get each order?</p>
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Order</th>
+<th>ABC</th>
+<th>ACB</th>
+<th>BAC</th>
+<th>BCA</th>
+<th>CAB</th>
+<th>CBA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Times</td>
+<td>4</td>
+<td>5</td>
+<td>5</td>
+<td>5</td>
+<td>4</td>
+<td>4</td>
+</tr>
+</tbody>
+</table>
+<p>It isn&#39;t fair! And you could know that without a program: there are 6
+orders, and you can&#39;t divide 27 by 6.</p>
+</details>
+
+<p>Can you repair it, with a very small change?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Swap each card only with itself, or with a card that comes
+<em>after</em> it. Then there are 3 × 2 × 1 = 6 cases, exactly one for
+each order. This is called the <em>Fisher–Yates shuffle</em>, and
+<code>Collections.shuffle</code> works in the same way.</p>
+</details>
+
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>Real cards:</strong> shuffle new cards three times, and look
+for the old order. How many pairs do you find?</li>
+<li><strong>The other perfect shuffle:</strong> now the first card
+becomes the second. How often must you do that with 52 cards?</li>
+</ul>
+<details>
+<summary>Some answers</summary>
+
+<ul>
+<li><strong>Real cards:</strong> most people don&#39;t shuffle exactly like
+our rules, so your number will be different.</li>
+<li><strong>The other perfect shuffle:</strong> 52 times.</li>
+</ul>
+</details>
+
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>The seven times, and the rules for a person:</strong> <a href="https://en.wikipedia.org/wiki/Shuffling">Shuffling</a> on
+Wikipedia.</li>
+<li><strong>The perfect shuffle:</strong> <a href="https://en.wikipedia.org/wiki/Faro_shuffle">Faro shuffle</a> on
+Wikipedia.</li>
+<li><strong>The fair one:</strong> <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher–Yates
+shuffle</a> on Wikipedia.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p><strong>Next:</strong> <a href="../../level-3/1_the_bridges/the_bridges.html">The bridges of
+Königsberg</a>, the first exercise of level 3.</p>
+<nav><a class="home" href="https://markhm.github.io/">← Learn and play with science</a></nav>
+</body>
+</html>
