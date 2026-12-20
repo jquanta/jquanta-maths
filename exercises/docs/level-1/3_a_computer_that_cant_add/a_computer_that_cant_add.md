@@ -47,7 +47,7 @@ You can't divide by 0. So check it when somebody makes a `Fraction`:
 ```java
 Fraction {
     if (bottom == 0) {
-        throw new IllegalArgumentException("You can't divide by 0: " + top + "/0");
+        throw new IllegalArgumentException("You can't divide by 0");
     }
 }
 ```
@@ -198,8 +198,10 @@ A wrong answer that looks normal is the worst kind of mistake. Your type should 
 
 ```java
 Fraction plus(Fraction other) {
-    long newTop = Math.addExact(Math.multiplyExact(top, other.bottom), Math.multiplyExact(other.top, bottom));
-    return new Fraction(newTop, Math.multiplyExact(bottom, other.bottom));
+    long mine = Math.multiplyExact(top, other.bottom);
+    long theirs = Math.multiplyExact(other.top, bottom);
+    long newBottom = Math.multiplyExact(bottom, other.bottom);
+    return new Fraction(Math.addExact(mine, theirs), newBottom);
 }
 ```
 
@@ -224,8 +226,8 @@ Small mistakes can become big ones. In 1982, the stock exchange of Vancouver sta
 <details>
 <summary>Some answers</summary>
 
-- A computer halves everything. So it can write halves, quarters, eighths, sixteenths, and everything that you can add up from those.
-- For example 1/2 + 1/4 + 1/20. Take the largest one that fits each time.
+- **Lucky numbers:** a computer halves everything. So it can write halves, quarters, eighths, sixteenths, and everything that you can add up from those.
+- **Like in Egypt:** for example 1/2 + 1/4 + 1/20. Take the largest one that fits each time.
 
 </details>
 

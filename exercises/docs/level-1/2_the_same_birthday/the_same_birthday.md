@@ -49,7 +49,8 @@ Finish the method `randomBirthday`. Let every day be equally likely, and forget 
 
 ```java
 static MonthDay randomBirthday(Random random) {
-    return MonthDay.from(LocalDate.ofYearDay(2027, 1 + random.nextInt(DAYS)));
+    int day = 1 + random.nextInt(DAYS);
+    return MonthDay.from(LocalDate.ofYearDay(2027, day));
 }
 ```
 
@@ -188,9 +189,9 @@ In real life, some days have more birthdays than others. Does that make the chan
 <details>
 <summary>The answers</summary>
 
-- For the last person, there is less than zero room left: −1 out of 365. The type `Probability` refuses that, and it's right. With 366 people, all 365 days are full, so it's 100% sure. With more people as well.
-- 5 people, with a chance of 62%.
-- 119 people. In real life, you need fewer, because many people choose 1234.
+- **367 people:** for the last person, there is less than zero room left: −1 out of 365. The type `Probability` refuses that, and it's right. With 366 people, all 365 days are full, so it's 100% sure. With more people as well.
+- **The same month:** 5 people, with a chance of 62%.
+- **The same code:** about 120 people. In real life, you need fewer, because many people choose 1234.
 
 </details>
 

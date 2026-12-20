@@ -260,9 +260,9 @@ So a probability is not only about what you see. It's also about *how you got to
 <details>
 <summary>The answers</summary>
 
-- An `enum` with a hundred names is no fun. A `record Door(int number)` is better, if it refuses numbers below 1 and above 100. Switching wins 99 out of 100 times.
-- 1 out of 2 times. Half of the time you have a chance of 1/3, and half of the time 2/3.
-- Yes, over all games it's still 2 out of 3. But if he skips a door, the car must be behind it. So sometimes you are completely sure!
+- **A hundred doors:** an `enum` with a hundred names is no fun. A `record Door(int number)` is better, if it refuses numbers below 1 and above 100. Switching wins 99 out of 100 times.
+- **A coin decides:** 1 out of 2 times. Half of the time you have a chance of 1/3, and half of the time 2/3.
+- **A lazy host:** yes, over all games it's still 2 out of 3. But if he skips a door, the car must be behind it. So sometimes you are completely sure!
 
 </details>
 
