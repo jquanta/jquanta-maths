@@ -22,7 +22,7 @@ public class TheGameThatStopped {
 
         Game {
             if (youNeed < 0 || theyNeed < 0 || youNeed + theyNeed == 0) {
-                throw new IllegalArgumentException("This can't happen: " + youNeed + " and " + theyNeed);
+                throw new IllegalArgumentException("This can't happen");
             }
         }
 

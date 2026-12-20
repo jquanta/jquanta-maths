@@ -41,8 +41,8 @@ public class TheGameThatStoppedTest {
     public void testLongGames() {
         assertEquals(0.593, yourShareWithMemory(new Game(9, 10)).value(), 0.0005);
         assertEquals(0.552, yourShareWithMemory(new Game(29, 30)).value(), 0.0005);
-        assertEquals(new Fraction(1, 2), yourShareWithMemory(new Game(30, 30)));
-        assertThrows(ArithmeticException.class, () -> yourShareWithMemory(new Game(40, 40)));
+        assertEquals(new Fraction(1, 2), yourShareWithMemory(new Game(32, 32)));
+        assertThrows(ArithmeticException.class, () -> yourShareWithMemory(new Game(33, 33)));
     }
 
     @Test
