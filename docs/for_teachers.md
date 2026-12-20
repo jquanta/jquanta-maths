@@ -90,7 +90,7 @@ Short on time? After the step in the last column, students have the answer to th
 
 **When are you really sure?**
 
-- **How many teeth?, step 5:** you can beat Huygens, but he didn't know the year of Mercury that precisely. When does it make sense to be more precise?
+- **How many teeth?, step 5:** you can make better wheels than Huygens. But does that help, if you don't know the year of Mercury just as precisely?
 - **Find pi, step 6:** Archimedes needs four steps, and a million dots do worse. When would you still choose the dots?
 - **Shuffle the cards, step 5:** after seven times, the cards look mixed. Does that prove it?
 - **The bridges of Königsberg, step 4:** hundreds of random cities agree with the rule. What does a proof give you that this doesn't?

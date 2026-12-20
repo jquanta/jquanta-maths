@@ -81,7 +81,7 @@ After 100 years, the real Saturn has made 100 ÷ 29.42545 rounds. Yours has made
 <details>
 <summary>The answer</summary>
 
-**17.95 degrees.** That's too much. Saturn is then in a completely different part of the sky.
+**17.95 degrees.** That's too much: it's about as wide as 35 full Moons next to each other.
 
 </details>
 
@@ -243,7 +243,7 @@ So first make a list of all products that are possible. Then you know for each p
 
 Drivers with 69 and 118 teeth, and rings with 37 and 53. Then Mercury is 0.014 degrees wrong after 100 years. That's seven times as good!
 
-But Huygens was right to be happy with his own wheels. He didn't know the year of Mercury that precisely. If your measurement is not perfect, perfect wheels don't help.
+But that only helps if you know the year of Mercury just as precisely. If your measurement isn't perfect, perfect wheels don't help.
 
 </details>
 
