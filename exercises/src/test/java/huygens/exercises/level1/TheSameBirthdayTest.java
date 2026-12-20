@@ -25,7 +25,7 @@ public class TheSameBirthdayTest {
 
     @Test
     public void testExact() {
-        double[][] percentages = {{10, 11.7}, {20, 41.1}, {23, 50.7}, {30, 70.6}, {40, 89.1}, {50, 97.0}, {60, 99.4}};
+        double[][] percentages = {{10, 11.7}, {20, 41.1}, {22, 47.6}, {23, 50.7}, {30, 70.6}, {40, 89.1}, {50, 97.0}, {60, 99.4}};
         for (double[] row : percentages) {
             assertEquals(row[1], 100 * exact((int) row[0]).value(), 0.05);
         }
@@ -45,6 +45,21 @@ public class TheSameBirthdayTest {
         assertEquals(39.3, 100 * sameAsYou(182).value(), 0.05);
         assertTrue(sameAsYou(252).value() < 0.5);
         assertTrue(sameAsYou(253).value() > 0.5);
+    }
+
+    @Test
+    public void testExtraChallenges() {
+        assertTrue(same(4, 12) < 0.5);
+        assertEquals(0.62, same(5, 12), 0.005);
+        assertEquals(0.5, same(120, 10_000), 0.02);
+    }
+
+    private static double same(int people, int choices) {
+        Probability allDifferent = new Probability(1);
+        for (int i = 0; i < people; i++) {
+            allDifferent = allDifferent.and(Probability.of(choices - i, choices));
+        }
+        return allDifferent.not().value();
     }
 
     @Test

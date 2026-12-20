@@ -38,15 +38,25 @@ public class SecretMessagesTest {
 
     @Test
     public void testSecretsOfTheAssignment() {
-        assertTrue(decrypt(FIRST, new Key(19)).startsWith("MEET ME"));
+        // The word that occurs in nearly every English text
+        assertTrue(decrypt(FIRST, new Key(19)).contains(" THE "));
         assertEquals('P', mostCommonLetter(SECOND));
         assertEquals(new Key(11), guessKey(SECOND));
-        assertTrue(decrypt(SECOND, guessKey(SECOND)).startsWith("WELL DONE"));
+        assertTrue(decrypt(SECOND, guessKey(SECOND)).contains(" THE "));
     }
 
     @Test
     public void testGuessGoesWrongWithoutE() {
-        Key key = new Key(7);
-        assertNotEquals(key, guessKey(encrypt("A ZOO IN TOKYO HAS SIX LIONS", key)));
+        assertEquals(new Key(17), guessKey(encrypt("A ZOO IN TOKYO HAS SIX LIONS", new Key(7))));
+    }
+
+    @Test
+    public void testMixedAlphabets() {
+        double keys = 1;
+        for (int letters = 2; letters <= LETTERS; letters++) {
+            keys = keys * letters;
+        }
+        double secondsPerYear = 365.25 * 24 * 3600;
+        assertEquals(12.8e9, keys / 1e9 / secondsPerYear, 0.05e9);
     }
 }

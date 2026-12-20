@@ -38,7 +38,8 @@ public class TheSameBirthday {
 
     /** A random day in a year of 365 days. */
     static MonthDay randomBirthday(Random random) {
-        return MonthDay.from(LocalDate.ofYearDay(2027, 1 + random.nextInt(DAYS)));
+        int day = 1 + random.nextInt(DAYS);
+        return MonthDay.from(LocalDate.ofYearDay(2027, day));
     }
 
     /** Makes a group of people with random birthdays, and tells if two of them have the same one. */

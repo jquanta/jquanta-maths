@@ -14,7 +14,7 @@ public class SecretMessages {
 
         Key {
             if (places < 1 || places >= LETTERS) {
-                throw new IllegalArgumentException("A key is between 1 and 25, not " + places);
+                throw new IllegalArgumentException("Not a useful key: " + places);
             }
         }
 

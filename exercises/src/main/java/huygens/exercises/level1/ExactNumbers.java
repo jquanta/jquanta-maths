@@ -12,7 +12,7 @@ public class ExactNumbers {
 
         Fraction {
             if (bottom == 0) {
-                throw new IllegalArgumentException("You can't divide by 0: " + top + "/0");
+                throw new IllegalArgumentException("You can't divide by 0");
             }
             long divisor = greatestDivisor(top, bottom);
             // A minus always goes to the top
@@ -34,8 +34,10 @@ public class ExactNumbers {
         }
 
         Fraction plus(Fraction other) {
-            long newTop = Math.addExact(Math.multiplyExact(top, other.bottom), Math.multiplyExact(other.top, bottom));
-            return new Fraction(newTop, Math.multiplyExact(bottom, other.bottom));
+            long mine = Math.multiplyExact(top, other.bottom);
+            long theirs = Math.multiplyExact(other.top, bottom);
+            long newBottom = Math.multiplyExact(bottom, other.bottom);
+            return new Fraction(Math.addExact(mine, theirs), newBottom);
         }
 
         Fraction times(Fraction other) {
