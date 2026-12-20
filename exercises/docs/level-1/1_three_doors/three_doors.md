@@ -32,7 +32,7 @@ enum Door { LEFT, MIDDLE, RIGHT }
 
 Now door 7 doesn't exist. If you make a mistake, Java tells you before your program even starts.
 
-Write a method `randomDoor`, that gives you one of the three. Work in `src/main/java/huygens/exercises/ThreeDoors.java`. Call it a few times, and print the doors.
+Write a method `randomDoor`, that gives you one of the three. Work in `exercises/src/main/java/huygens/exercises/level1/ThreeDoors.java`. Call it a few times, and print the doors.
 
 <details>
 <summary>Hint</summary>

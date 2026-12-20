@@ -2,7 +2,7 @@
 # Creates the .html version of every exercise in docs from its .md version. Run this after changing one.
 # Needs pandoc (https://pandoc.org). Images and styling end up inside the .html, so each page is a single file.
 set -e
-cd "$(dirname "$0")/docs"
+cd "$(dirname "$0")"
 
 # A button to the homepage, above and below every page
 button=$(mktemp)
@@ -18,10 +18,10 @@ cat > "$theme" <<'END'
 </script>
 END
 
-for md in *.md; do
+for md in level-*/*/*.md; do
     # Links between the pages should lead to the .html version
     sed 's/\(([^):#]*\)\.md\([)#]\)/\1.html\2/g' "$md" |
-        pandoc --from gfm --to html5 --standalone --embed-resources --css exercise.css --variable lang=en \
+        pandoc --from gfm --to html5 --standalone --embed-resources --resource-path "$(dirname "$md")" --css exercise.css --variable lang=en \
            --include-in-header "$theme" --include-before-body "$button" --include-after-body "$button" \
            --metadata pagetitle="$(sed -n '1s/^# //p' "$md")" --output "${md%.md}.html"
 done

@@ -1,11 +1,11 @@
-package huygens.exercises;
+package huygens.exercises.level1;
 
 import java.util.Random;
 
 /**
  * Solution: three doors and one car. Do you stay with your first choice, or do you switch?
  *
- * The assignment is in docs/three_doors.
+ * The assignment is in exercises/docs/level-1/1_three_doors.
  */
 public class ThreeDoors {
 
