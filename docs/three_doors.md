@@ -155,12 +155,26 @@ Write a method `play`, that plays many games with one strategy, and gives back a
 What do you notice? And was your guess right?
 
 <details>
+<summary>Hint: print it as a percentage</summary>
+
+Java prints `Probability[value=0.4]`. You can choose yourself how your type looks. Add this to your record:
+
+```java
+@Override
+public String toString() {
+    return String.format("%.1f%%", 100 * value);
+}
+```
+
+</details>
+
+<details>
 <summary>What it could look like</summary>
 
 | Games | Stay | Switch |
 |---|---|---|
-| 10 | 40% | 70% |
-| 100 | 36% | 73% |
+| 10 | 40.0% | 70.0% |
+| 100 | 36.0% | 73.0% |
 | 1000 | 33.5% | 68.8% |
 | 10,000 | 33.0% | 66.7% |
 | 100,000 | 33.3% | 66.6% |
@@ -231,7 +245,7 @@ Count the games in which he opens a door with a goat. Divide your wins by *that*
 
 Now it makes **no difference**: both are about 50%.
 
-This host doesn't know anything, so he can't tell you anything. If you chose a goat, he often finds the car, and those games don't count. Those are exactly the games that you would have won by switching.
+This host doesn't know anything, so he can't tell you anything. Count 6 games. In 2 of them, you chose the car, so staying wins. In the other 4, you chose a goat, so switching would win. But in half of those, he opens the door with the car, and these games don't count. So 2 games are left for staying, and 2 for switching.
 
 So a probability is not only about what you see. It's also about *how you got to see it*. That's why the rules at the top of this page are so precise.
 
