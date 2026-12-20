@@ -9,7 +9,7 @@
 - **Java:** types for a network, sets, and a search
 - **You get:** an empty file, and fewer hints
 
-You may start and stop wherever you like. You can't swim, and you can't turn around halfway across a bridge. Try it first, with a pencil.
+The second island is *East*. It's so large that it doesn't fit on the map. You may start and stop wherever you like. You can't swim, and you can't turn around halfway across a bridge. Try it first, with a pencil.
 
 ## Step 1: what matters?
 
@@ -71,7 +71,7 @@ So now you know that it's impossible in Königsberg. But you don't know *why*. A
 
 ## Step 3: Euler's idea
 
-In 1736, Leonhard Euler published the answer. He didn't look at the walks, but at the *land*.
+In 1735, Leonhard Euler told the answer to the academy of St. Petersburg. He didn't look at the walks, but at the *land*.
 
 Suppose that you walk through a piece of land, in the middle of your walk. You come in over one bridge, and leave over another one. So what do you know about the number of bridges there?
 
