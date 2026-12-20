@@ -67,8 +67,8 @@ public class HowManyTeethTest {
 
     private static void assertNothingSmallerIsCloser(Fraction fraction) {
         double difference = Math.abs(fraction.value() - SATURN.value());
-        for (int bottom = 1; bottom < fraction.bottom(); bottom++) {
-            double closest = Math.round(SATURN.value() * bottom) / (double) bottom;
+        for (int denominator = 1; denominator < fraction.denominator(); denominator++) {
+            double closest = Math.round(SATURN.value() * denominator) / (double) denominator;
             assertTrue(Math.abs(closest - SATURN.value()) > difference, fraction + " and " + closest);
         }
     }

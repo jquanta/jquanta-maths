@@ -86,13 +86,13 @@ public class HowManyTeeth {
     /** Takes the whole part, turns the rest upside down, and goes on until there is no rest. */
     static List<Long> parts(Fraction number) {
         List<Long> parts = new ArrayList<>();
-        long top = number.top();
-        long bottom = number.bottom();
-        while (bottom != 0) {
-            parts.add(top / bottom);
-            long rest = top % bottom;
-            top = bottom;
-            bottom = rest;
+        long n = number.numerator();
+        long d = number.denominator();
+        while (d != 0) {
+            parts.add(n / d);
+            long rest = n % d;
+            n = d;
+            d = rest;
         }
         return parts;
     }
@@ -101,7 +101,7 @@ public class HowManyTeeth {
     static Fraction combine(List<Long> parts) {
         Fraction result = new Fraction(parts.getLast(), 1);
         for (int i = parts.size() - 2; i >= 0; i--) {
-            Fraction upsideDown = new Fraction(result.bottom(), result.top());
+            Fraction upsideDown = new Fraction(result.denominator(), result.numerator());
             result = new Fraction(parts.get(i), 1).plus(upsideDown);
         }
         return result;

@@ -65,7 +65,7 @@ public class DrawAStar {
 
     /** 2 rounds for 6 points is the same as 1 round for 3 points: a triangle. */
     static long realPoints(int points, int rounds) {
-        return new Fraction(rounds, points).bottom();
+        return new Fraction(rounds, points).denominator();
     }
 
     /** With half of the points or more, the turtle makes the same stars again, but in the other direction. */

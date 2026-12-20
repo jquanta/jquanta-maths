@@ -8,19 +8,19 @@ package huygens.exercises.level1;
 public class ExactNumbers {
 
     /** An exact number, always written in the simplest way: 2/4 becomes 1/2. */
-    record Fraction(long top, long bottom) {
+    record Fraction(long numerator, long denominator) {
 
         Fraction {
-            if (bottom == 0) {
+            if (denominator == 0) {
                 throw new IllegalArgumentException("You can't divide by 0");
             }
-            long divisor = greatestDivisor(top, bottom);
-            // A minus always goes to the top
-            if (bottom / divisor < 0) {
+            long divisor = greatestDivisor(numerator, denominator);
+            // A minus always goes to the numerator
+            if (denominator / divisor < 0) {
                 divisor = -divisor;
             }
-            top = top / divisor;
-            bottom = bottom / divisor;
+            numerator = numerator / divisor;
+            denominator = denominator / divisor;
         }
 
         /** The largest number that divides both. Euclid wrote about this more than 2000 years ago. */
@@ -34,23 +34,24 @@ public class ExactNumbers {
         }
 
         Fraction plus(Fraction other) {
-            long mine = Math.multiplyExact(top, other.bottom);
-            long theirs = Math.multiplyExact(other.top, bottom);
-            long newBottom = Math.multiplyExact(bottom, other.bottom);
-            return new Fraction(Math.addExact(mine, theirs), newBottom);
+            long d = other.denominator;
+            long mine = Math.multiplyExact(numerator, d);
+            long theirs = Math.multiplyExact(other.numerator, denominator);
+            long n = Math.addExact(mine, theirs);
+            return new Fraction(n, Math.multiplyExact(denominator, d));
         }
 
         Fraction times(Fraction other) {
-            return new Fraction(Math.multiplyExact(top, other.top), Math.multiplyExact(bottom, other.bottom));
+            return new Fraction(Math.multiplyExact(numerator, other.numerator), Math.multiplyExact(denominator, other.denominator));
         }
 
         double value() {
-            return (double) top / bottom;
+            return (double) numerator / denominator;
         }
 
         @Override
         public String toString() {
-            return bottom == 1 ? "" + top : top + "/" + bottom;
+            return denominator == 1 ? "" + numerator : numerator + "/" + denominator;
         }
     }
 
@@ -67,9 +68,9 @@ public class ExactNumbers {
 
         Fraction will = new Fraction(1, 2).plus(new Fraction(1, 3)).plus(new Fraction(1, 9));
         System.out.println("The will of the old man: " + will + " of the camels");
-        for (int bottom : new int[] {2, 3, 9}) {
-            System.out.println("1/" + bottom + " of 17: " + new Fraction(1, bottom).times(new Fraction(17, 1))
-                    + ", and of 18: " + new Fraction(1, bottom).times(new Fraction(18, 1)));
+        for (int part : new int[] {2, 3, 9}) {
+            System.out.println("1/" + part + " of 17: " + new Fraction(1, part).times(new Fraction(17, 1))
+                    + ", and of 18: " + new Fraction(1, part).times(new Fraction(18, 1)));
         }
 
         Fraction sum = new Fraction(0, 1);
