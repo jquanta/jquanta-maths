@@ -214,8 +214,9 @@ equally likely, and forget about 29 February.</p>
 year 2027, and <code>MonthDay.from(...)</code> throws away the year. So
 you only need a random number from 1 to 365.</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> MonthDay <span class="fu">randomBirthday</span><span class="op">(</span><span class="bu">Random</span> random<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> MonthDay<span class="op">.</span><span class="fu">from</span><span class="op">(</span>LocalDate<span class="op">.</span><span class="fu">ofYearDay</span><span class="op">(</span><span class="dv">2027</span><span class="op">,</span> <span class="dv">1</span> <span class="op">+</span> random<span class="op">.</span><span class="fu">nextInt</span><span class="op">(</span>DAYS<span class="op">)));</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> day <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> random<span class="op">.</span><span class="fu">nextInt</span><span class="op">(</span>DAYS<span class="op">);</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> MonthDay<span class="op">.</span><span class="fu">from</span><span class="op">(</span>LocalDate<span class="op">.</span><span class="fu">ofYearDay</span><span class="op">(</span><span class="dv">2027</span><span class="op">,</span> day<span class="op">));</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>It needs <code>import java.time.LocalDate;</code>.</p>
 </details>
 
@@ -386,13 +387,14 @@ people do you need, until two of them probably have the same code?</li>
 <summary>The answers</summary>
 
 <ul>
-<li>For the last person, there is less than zero room left: −1 out of
-365. The type <code>Probability</code> refuses that, and it&#39;s right.
-With 366 people, all 365 days are full, so it&#39;s 100% sure. With more
-people as well.</li>
-<li>5 people, with a chance of 62%.</li>
-<li>119 people. In real life, you need fewer, because many people choose
-1234.</li>
+<li><strong>367 people:</strong> for the last person, there is less than
+zero room left: −1 out of 365. The type <code>Probability</code> refuses
+that, and it&#39;s right. With 366 people, all 365 days are full, so it&#39;s
+100% sure. With more people as well.</li>
+<li><strong>The same month:</strong> 5 people, with a chance of
+62%.</li>
+<li><strong>The same code:</strong> about 120 people. In real life, you
+need fewer, because many people choose 1234.</li>
 </ul>
 </details>
 

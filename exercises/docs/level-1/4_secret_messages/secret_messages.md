@@ -39,7 +39,7 @@ With key 0, nothing happens, so it's not a secret. Key 26 brings every letter ba
 ```java
 Key {
     if (places < 1 || places >= LETTERS) {
-        throw new IllegalArgumentException("A key is between 1 and 25, not " + places);
+        throw new IllegalArgumentException("Not a useful key: " + places);
     }
 }
 ```
@@ -208,12 +208,12 @@ It's key **11**. Now read the secret yourself!
 
 In the 9th century, Al-Kindi wrote a book about this trick, in Arabic. It's called *frequency analysis*.
 
-Try it with a message of your own, such as `A ZOO IN TOKYO HAS SIX LIONS`. What goes wrong?
+Try it with a message of your own, such as `A ZOO IN TOKYO HAS SIX LIONS` with key 7. What goes wrong?
 
 <details>
 <summary>The answer</summary>
 
-There is no E in it at all, so your computer guesses the wrong key. Counting works only if the text is long enough. So short secrets are safer than long ones!
+There is no E in it at all, so your computer guesses the wrong key: 17. Counting works only if the text is long enough. So short secrets are safer than long ones!
 
 </details>
 
@@ -245,14 +245,14 @@ A huge number of keys is not enough. There must be no pattern left either. Moder
 
 - **Twice as safe?** Encrypt a message with key 3, and then the result with key 5. Is it harder to break now?
 - **Your own language:** what is the most common letter in a long text in another language? Count it!
-- **Change the key all the time:** use a word as the key. With CAB, the first letter moves 2 places, the second 0, the third 1, the fourth 2 again, and so on. Why does counting letters not work anymore?
+- **Change the key all the time:** use a word as the key. The B is one place after the A, so it's key 1. With the word BED, the first letter moves 1 place, the second 4, the third 3, the fourth 1 again, and so on. Why does counting letters not work anymore?
 
 <details>
 <summary>The answers</summary>
 
-- No. It's the same as key 8. (And with 3 and 23, you get your message back!)
-- In Dutch, German and French it's the E as well.
-- The same letter becomes another letter each time. So the E is hidden in different places. This one was believed to be unbreakable for a long time.
+- **Twice as safe?** No, it's the same as key 8. (And with 3 and 23, you get your message back!)
+- **Your own language:** in Dutch, German and French it's the E as well.
+- **Change the key all the time:** the same letter becomes another letter each time. So the E is hidden in different places. It took about 300 years before somebody could break this one.
 
 </details>
 

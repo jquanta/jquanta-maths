@@ -205,7 +205,7 @@ larger.</p>
 <code>Fraction</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Fraction <span class="op">{</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>bottom <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
-<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalArgumentException</span><span class="op">(</span><span class="st">&quot;You can&#39;t divide by 0: &quot;</span> <span class="op">+</span> top <span class="op">+</span> <span class="st">&quot;/0&quot;</span><span class="op">);</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalArgumentException</span><span class="op">(</span><span class="st">&quot;You can&#39;t divide by 0&quot;</span><span class="op">);</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 </details>
@@ -344,9 +344,11 @@ type should stop instead. Java has methods that check this for you:
 <summary>The answer</summary>
 
 <div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Fraction <span class="fu">plus</span><span class="op">(</span>Fraction other<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> newTop <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">addExact</span><span class="op">(</span><span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>top<span class="op">,</span> other<span class="op">.</span><span class="fu">bottom</span><span class="op">),</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>other<span class="op">.</span><span class="fu">top</span><span class="op">,</span> bottom<span class="op">));</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Fraction</span><span class="op">(</span>newTop<span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>bottom<span class="op">,</span> other<span class="op">.</span><span class="fu">bottom</span><span class="op">));</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> mine <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>top<span class="op">,</span> other<span class="op">.</span><span class="fu">bottom</span><span class="op">);</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> theirs <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>other<span class="op">.</span><span class="fu">top</span><span class="op">,</span> bottom<span class="op">);</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> newBottom <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>bottom<span class="op">,</span> other<span class="op">.</span><span class="fu">bottom</span><span class="op">);</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Fraction</span><span class="op">(</span><span class="bu">Math</span><span class="op">.</span><span class="fu">addExact</span><span class="op">(</span>mine<span class="op">,</span> theirs<span class="op">),</span> newBottom<span class="op">);</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Now your program stops at 1/44, with the message <em>long
 overflow</em>. It still can&#39;t do it, but at least it&#39;s honest.</p>
 </details>
@@ -382,10 +384,11 @@ How far do you get now?</li>
 <summary>Some answers</summary>
 
 <ul>
-<li>A computer halves everything. So it can write halves, quarters,
-eighths, sixteenths, and everything that you can add up from those.</li>
-<li>For example 1/2 + 1/4 + 1/20. Take the largest one that fits each
-time.</li>
+<li><strong>Lucky numbers:</strong> a computer halves everything. So it
+can write halves, quarters, eighths, sixteenths, and everything that you
+can add up from those.</li>
+<li><strong>Like in Egypt:</strong> for example 1/2 + 1/4 + 1/20. Take
+the largest one that fits each time.</li>
 </ul>
 </details>
 
