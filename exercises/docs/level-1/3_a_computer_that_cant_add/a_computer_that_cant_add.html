@@ -193,10 +193,12 @@ the time you don&#39;t see it, until you add a few of them.</p>
 <p>You know a way to write 1/3 without any mistake: as a fraction! Java
 doesn&#39;t have a type for that. So make it yourself, with two whole
 numbers:</p>
-<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Fraction</span><span class="op">(</span><span class="dt">long</span> top<span class="op">,</span> <span class="dt">long</span> bottom<span class="op">)</span> <span class="op">{</span></span>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Fraction</span><span class="op">(</span><span class="dt">long</span> numerator<span class="op">,</span> <span class="dt">long</span> denominator<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
-<p>A <code>long</code> is an <code>int</code> that can become much
-larger.</p>
+<p>The number above the line is the <em>numerator</em>, and the number
+below it is the <em>denominator</em>. In 3/10, the numerator is 3 and
+the denominator is 10. A <code>long</code> is an <code>int</code> that
+can become much larger.</p>
 <p>One fraction doesn&#39;t exist. Which one? Let your type refuse it.</p>
 <details>
 <summary>The answer</summary>
@@ -204,7 +206,7 @@ larger.</p>
 <p>You can&#39;t divide by 0. So check it when somebody makes a
 <code>Fraction</code>:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Fraction <span class="op">{</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>bottom <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="op">(</span>denominator <span class="op">==</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalArgumentException</span><span class="op">(</span><span class="st">&quot;You can&#39;t divide by 0&quot;</span><span class="op">);</span></span>
 <span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
 <span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
@@ -222,17 +224,18 @@ back a new one.</p>
 <p>You can only add pieces of the same size. Cut the halves in 3 pieces,
 and the thirds in 2 pieces. Then they are all sixths: 3/6 + 2/6 =
 5/6.</p>
-<p>It always works if you multiply the bottoms. Every top must then be
-multiplied by the <em>other</em> bottom.</p>
+<p>It always works if you multiply the denominators. Every numerator
+must then be multiplied by the <em>other</em> denominator.</p>
 </details>
 
 <details>
 <summary>The answer</summary>
 
 <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a>Fraction <span class="fu">plus</span><span class="op">(</span>Fraction other<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> newTop <span class="op">=</span> top <span class="op">*</span> other<span class="op">.</span><span class="fu">bottom</span> <span class="op">+</span> other<span class="op">.</span><span class="fu">top</span> <span class="op">*</span> bottom<span class="op">;</span></span>
-<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Fraction</span><span class="op">(</span>newTop<span class="op">,</span> bottom <span class="op">*</span> other<span class="op">.</span><span class="fu">bottom</span><span class="op">);</span></span>
-<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> n <span class="op">=</span> numerator <span class="op">*</span> other<span class="op">.</span><span class="fu">denominator</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>            <span class="op">+</span> other<span class="op">.</span><span class="fu">numerator</span> <span class="op">*</span> denominator<span class="op">;</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Fraction</span><span class="op">(</span>n<span class="op">,</span> denominator <span class="op">*</span> other<span class="op">.</span><span class="fu">denominator</span><span class="op">);</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>1/2 + 1/3 = 5/6.</p>
 </details>
 
@@ -249,9 +252,9 @@ made: 30/100 becomes 3/10.</p>
 <details>
 <summary>Hint: what can you divide by?</summary>
 
-<p>You need the largest number that divides both the top and the bottom.
-For 30 and 100, that&#39;s 10. Euclid wrote down a clever way to find it,
-more than 2000 years ago:</p>
+<p>You need the largest number that divides both the numerator and the
+denominator. For 30 and 100, that&#39;s 10. Euclid wrote down a clever way
+to find it, more than 2000 years ago:</p>
 <p><em>Divide the first by the second, and keep only the rest. Then do
 the same with the second and that rest. Go on until the rest is
 0.</em></p>
@@ -270,18 +273,19 @@ the same with the second and that rest. Go on until the rest is
 <summary>Hint: where do you do this?</summary>
 
 <p>In the same place where you check for 0. There you can still change
-<code>top</code> and <code>bottom</code>, before Java keeps them:</p>
-<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>top <span class="op">=</span> top <span class="op">/</span> divisor<span class="op">;</span></span>
-<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>bottom <span class="op">=</span> bottom <span class="op">/</span> divisor<span class="op">;</span></span></code></pre></div>
+<code>numerator</code> and <code>denominator</code>, before Java keeps
+them:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>numerator <span class="op">=</span> numerator <span class="op">/</span> divisor<span class="op">;</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>denominator <span class="op">=</span> denominator <span class="op">/</span> divisor<span class="op">;</span></span></code></pre></div>
 </details>
 
 <details>
 <summary>And if there is a minus?</summary>
 
 <p>−1/2 and 1/−2 are the same number as well. Choose one: the minus
-always goes to the top.</p>
-<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// A minus always goes to the top</span></span>
-<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>bottom <span class="op">/</span> divisor <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
+always goes to the numerator.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="co">// A minus always goes to the numerator</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(</span>denominator <span class="op">/</span> divisor <span class="op">&lt;</span> <span class="dv">0</span><span class="op">)</span> <span class="op">{</span></span>
 <span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    divisor <span class="op">=</span> <span class="op">-</span>divisor<span class="op">;</span></span>
 <span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 </details>
@@ -321,7 +325,7 @@ each step, also as a decimal number. Look carefully. What happens?</p>
 <summary>Hint: as a decimal number</summary>
 
 <div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="dt">double</span> <span class="fu">value</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span> top <span class="op">/</span> bottom<span class="op">;</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="op">(</span><span class="dt">double</span><span class="op">)</span> numerator <span class="op">/</span> denominator<span class="op">;</span></span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 </details>
 
@@ -331,9 +335,9 @@ each step, also as a decimal number. Look carefully. What happens?</p>
 <p>Until 1/43, everything is fine: 4.35. Then you add 1/44, and suddenly
 the sum is <strong>0.95</strong>. Two steps later, it&#39;s even
 negative!</p>
-<p>The top and the bottom get longer and longer. At 1/43, they have 18
-digits. Then they don&#39;t fit in a <code>long</code> anymore. And Java
-doesn&#39;t tell you: it just goes on with a wrong number.</p>
+<p>The numerator and the denominator get longer and longer. At 1/43,
+they have 18 digits. Then they don&#39;t fit in a <code>long</code> anymore.
+And Java doesn&#39;t tell you: it just goes on with a wrong number.</p>
 </details>
 
 <p>A wrong answer that looks normal is the worst kind of mistake. Your
@@ -344,11 +348,12 @@ type should stop instead. Java has methods that check this for you:
 <summary>The answer</summary>
 
 <div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a>Fraction <span class="fu">plus</span><span class="op">(</span>Fraction other<span class="op">)</span> <span class="op">{</span></span>
-<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> mine <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>top<span class="op">,</span> other<span class="op">.</span><span class="fu">bottom</span><span class="op">);</span></span>
-<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> theirs <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>other<span class="op">.</span><span class="fu">top</span><span class="op">,</span> bottom<span class="op">);</span></span>
-<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> newBottom <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>bottom<span class="op">,</span> other<span class="op">.</span><span class="fu">bottom</span><span class="op">);</span></span>
-<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Fraction</span><span class="op">(</span><span class="bu">Math</span><span class="op">.</span><span class="fu">addExact</span><span class="op">(</span>mine<span class="op">,</span> theirs<span class="op">),</span> newBottom<span class="op">);</span></span>
-<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> d <span class="op">=</span> other<span class="op">.</span><span class="fu">denominator</span><span class="op">;</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> mine <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>numerator<span class="op">,</span> d<span class="op">);</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> theirs <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>other<span class="op">.</span><span class="fu">numerator</span><span class="op">,</span> denominator<span class="op">);</span></span>
+<span id="cb9-5"><a href="#cb9-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">long</span> n <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">addExact</span><span class="op">(</span>mine<span class="op">,</span> theirs<span class="op">);</span></span>
+<span id="cb9-6"><a href="#cb9-6" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Fraction</span><span class="op">(</span>n<span class="op">,</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">multiplyExact</span><span class="op">(</span>denominator<span class="op">,</span> d<span class="op">));</span></span>
+<span id="cb9-7"><a href="#cb9-7" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Now your program stops at 1/44, with the message <em>long
 overflow</em>. It still can&#39;t do it, but at least it&#39;s honest.</p>
 </details>
@@ -374,8 +379,9 @@ your program divide 18 camels.</li>
 right. Which other fractions can a computer write without a
 mistake?</li>
 <li><strong>Like in Egypt:</strong> in ancient Egypt, people wrote
-fractions as a sum of different fractions with a 1 on top. So 3/4 was
-1/2 + 1/4. How would they write 4/5? Let your program search.</li>
+fractions as a sum of different fractions with 1 as the numerator. So
+3/4 was 1/2 + 1/4. How would they write 4/5? Let your program
+search.</li>
 <li><strong>No limit:</strong> Java has a type <code>BigInteger</code>,
 for whole numbers of any length. Use it in your <code>Fraction</code>.
 How far do you get now?</li>
@@ -403,8 +409,8 @@ Stock Exchange</a> on Wikipedia.</li>
 <code>solutions</code>. Ask your parent or teacher.</p>
 <p>The library of this project has a <code>Fraction</code> as well:
 <code>huygens.maths.numbers.Fraction</code>. Compare it with yours. It
-can go a bit further, because it looks for the <em>smallest</em> bottom
-that fits both. In level 2, you can use it.</p>
+can go a bit further, because it looks for the <em>smallest</em>
+denominator that fits both. In level 2, you can use it.</p>
 <p><strong>Next:</strong> <a href="../4_secret_messages/secret_messages.html">Secret messages</a></p>
 <nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
 </body>

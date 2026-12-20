@@ -31,11 +31,11 @@ You have ten fingers, so you count in tens. A computer counts with only zeros an
 You know a way to write 1/3 without any mistake: as a fraction! Java doesn't have a type for that. So make it yourself, with two whole numbers:
 
 ```java
-record Fraction(long top, long bottom) {
+record Fraction(long numerator, long denominator) {
 }
 ```
 
-A `long` is an `int` that can become much larger.
+The number above the line is the *numerator*, and the number below it is the *denominator*. In 3/10, the numerator is 3 and the denominator is 10. A `long` is an `int` that can become much larger.
 
 One fraction doesn't exist. Which one? Let your type refuse it.
 
@@ -46,7 +46,7 @@ You can't divide by 0. So check it when somebody makes a `Fraction`:
 
 ```java
 Fraction {
-    if (bottom == 0) {
+    if (denominator == 0) {
         throw new IllegalArgumentException("You can't divide by 0");
     }
 }
@@ -65,7 +65,7 @@ How much is 1/2 + 1/3? Do it on paper first. Then write a method `plus` in your 
 
 You can only add pieces of the same size. Cut the halves in 3 pieces, and the thirds in 2 pieces. Then they are all sixths: 3/6 + 2/6 = 5/6.
 
-It always works if you multiply the bottoms. Every top must then be multiplied by the *other* bottom.
+It always works if you multiply the denominators. Every numerator must then be multiplied by the *other* denominator.
 
 </details>
 
@@ -74,8 +74,9 @@ It always works if you multiply the bottoms. Every top must then be multiplied b
 
 ```java
 Fraction plus(Fraction other) {
-    long newTop = top * other.bottom + other.top * bottom;
-    return new Fraction(newTop, bottom * other.bottom);
+    long n = numerator * other.denominator
+            + other.numerator * denominator;
+    return new Fraction(n, denominator * other.denominator);
 }
 ```
 
@@ -98,7 +99,7 @@ So make sure that there is only one way to write each number. Let your type make
 <details>
 <summary>Hint: what can you divide by?</summary>
 
-You need the largest number that divides both the top and the bottom. For 30 and 100, that's 10. Euclid wrote down a clever way to find it, more than 2000 years ago:
+You need the largest number that divides both the numerator and the denominator. For 30 and 100, that's 10. Euclid wrote down a clever way to find it, more than 2000 years ago:
 
 *Divide the first by the second, and keep only the rest. Then do the same with the second and that rest. Go on until the rest is 0.*
 
@@ -120,11 +121,11 @@ static long greatestDivisor(long a, long b) {
 <details>
 <summary>Hint: where do you do this?</summary>
 
-In the same place where you check for 0. There you can still change `top` and `bottom`, before Java keeps them:
+In the same place where you check for 0. There you can still change `numerator` and `denominator`, before Java keeps them:
 
 ```java
-top = top / divisor;
-bottom = bottom / divisor;
+numerator = numerator / divisor;
+denominator = denominator / divisor;
 ```
 
 </details>
@@ -132,11 +133,11 @@ bottom = bottom / divisor;
 <details>
 <summary>And if there is a minus?</summary>
 
-−1/2 and 1/−2 are the same number as well. Choose one: the minus always goes to the top.
+−1/2 and 1/−2 are the same number as well. Choose one: the minus always goes to the numerator.
 
 ```java
-// A minus always goes to the top
-if (bottom / divisor < 0) {
+// A minus always goes to the numerator
+if (denominator / divisor < 0) {
     divisor = -divisor;
 }
 ```
@@ -176,7 +177,7 @@ Add 1 + 1/2 + 1/3 + 1/4 and so on, until 1/50. Print the sum after each step, al
 
 ```java
 double value() {
-    return (double) top / bottom;
+    return (double) numerator / denominator;
 }
 ```
 
@@ -187,7 +188,7 @@ double value() {
 
 Until 1/43, everything is fine: 4.35. Then you add 1/44, and suddenly the sum is **0.95**. Two steps later, it's even negative!
 
-The top and the bottom get longer and longer. At 1/43, they have 18 digits. Then they don't fit in a `long` anymore. And Java doesn't tell you: it just goes on with a wrong number.
+The numerator and the denominator get longer and longer. At 1/43, they have 18 digits. Then they don't fit in a `long` anymore. And Java doesn't tell you: it just goes on with a wrong number.
 
 </details>
 
@@ -198,10 +199,11 @@ A wrong answer that looks normal is the worst kind of mistake. Your type should 
 
 ```java
 Fraction plus(Fraction other) {
-    long mine = Math.multiplyExact(top, other.bottom);
-    long theirs = Math.multiplyExact(other.top, bottom);
-    long newBottom = Math.multiplyExact(bottom, other.bottom);
-    return new Fraction(Math.addExact(mine, theirs), newBottom);
+    long d = other.denominator;
+    long mine = Math.multiplyExact(numerator, d);
+    long theirs = Math.multiplyExact(other.numerator, denominator);
+    long n = Math.addExact(mine, theirs);
+    return new Fraction(n, Math.multiplyExact(denominator, d));
 }
 ```
 
@@ -220,7 +222,7 @@ Small mistakes can become big ones. In 1982, the stock exchange of Vancouver sta
 
 - **Times:** add a method `times`, and let your program divide 18 camels.
 - **Lucky numbers:** `0.5 + 0.25` is exactly right. Which other fractions can a computer write without a mistake?
-- **Like in Egypt:** in ancient Egypt, people wrote fractions as a sum of different fractions with a 1 on top. So 3/4 was 1/2 + 1/4. How would they write 4/5? Let your program search.
+- **Like in Egypt:** in ancient Egypt, people wrote fractions as a sum of different fractions with 1 as the numerator. So 3/4 was 1/2 + 1/4. How would they write 4/5? Let your program search.
 - **No limit:** Java has a type `BigInteger`, for whole numbers of any length. Use it in your `Fraction`. How far do you get now?
 
 <details>
@@ -238,6 +240,6 @@ Small mistakes can become big ones. In 1982, the stock exchange of Vancouver sta
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-The library of this project has a `Fraction` as well: `huygens.maths.numbers.Fraction`. Compare it with yours. It can go a bit further, because it looks for the *smallest* bottom that fits both. In level 2, you can use it.
+The library of this project has a `Fraction` as well: `huygens.maths.numbers.Fraction`. Compare it with yours. It can go a bit further, because it looks for the *smallest* denominator that fits both. In level 2, you can use it.
 
 **Next:** [Secret messages](../4_secret_messages/secret_messages.md)
