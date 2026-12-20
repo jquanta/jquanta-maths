@@ -309,6 +309,17 @@ strategy, and gives back a <code>Probability</code>. Try 10, 100, 1000,
 times.</p>
 <p>What do you notice? And was your guess right?</p>
 <details>
+<summary>Hint: print it as a percentage</summary>
+
+<p>Java prints <code>Probability[value=0.4]</code>. You can choose
+yourself how your type looks. Add this to your record:</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="at">@Override</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="kw">public</span> <span class="bu">String</span> <span class="fu">toString</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">String</span><span class="op">.</span><span class="fu">format</span><span class="op">(</span><span class="st">&quot;</span><span class="sc">%.1f%%</span><span class="st">&quot;</span><span class="op">,</span> <span class="dv">100</span> <span class="op">*</span> value<span class="op">);</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+</details>
+
+<details>
 <summary>What it could look like</summary>
 
 <table>
@@ -322,13 +333,13 @@ times.</p>
 <tbody>
 <tr>
 <td>10</td>
-<td>40%</td>
-<td>70%</td>
+<td>40.0%</td>
+<td>70.0%</td>
 </tr>
 <tr>
 <td>100</td>
-<td>36%</td>
-<td>73%</td>
+<td>36.0%</td>
+<td>73.0%</td>
 </tr>
 <tr>
 <td>1000</td>
@@ -388,10 +399,10 @@ times. In all other cases, the host has no choice: he must open the only
 other door with a goat. So he shows you where the car is!</p>
 <p>Switching wins exactly when staying loses. One is the
 <em>opposite</em> of the other. You can add that to your type:</p>
-<div class="sourceCode" id="cb8"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> The chance that it does not happen<span class="co">. */</span></span>
-<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>Probability <span class="fu">not</span><span class="op">()</span> <span class="op">{</span></span>
-<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Probability</span><span class="op">(</span><span class="dv">1</span> <span class="op">-</span> value<span class="op">);</span></span>
-<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<div class="sourceCode" id="cb9"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb9-1"><a href="#cb9-1" aria-hidden="true" tabindex="-1"></a><span class="co">/**</span> The chance that it does not happen<span class="co">. */</span></span>
+<span id="cb9-2"><a href="#cb9-2" aria-hidden="true" tabindex="-1"></a>Probability <span class="fu">not</span><span class="op">()</span> <span class="op">{</span></span>
+<span id="cb9-3"><a href="#cb9-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">new</span> <span class="fu">Probability</span><span class="op">(</span><span class="dv">1</span> <span class="op">-</span> value<span class="op">);</span></span>
+<span id="cb9-4"><a href="#cb9-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Do you still not believe it? Think of a million doors. You choose
 one, and the host opens 999,998 doors with goats. Do you stay with your
 door, or do you take the only one that he left closed?</p>
@@ -415,9 +426,11 @@ wins by <em>that</em> number, not by all games.</p>
 <summary>The answer</summary>
 
 <p>Now it makes <strong>no difference</strong>: both are about 50%.</p>
-<p>This host doesn&#39;t know anything, so he can&#39;t tell you anything. If
-you chose a goat, he often finds the car, and those games don&#39;t count.
-Those are exactly the games that you would have won by switching.</p>
+<p>This host doesn&#39;t know anything, so he can&#39;t tell you anything. Count
+6 games. In 2 of them, you chose the car, so staying wins. In the other
+4, you chose a goat, so switching would win. But in half of those, he
+opens the door with the car, and these games don&#39;t count. So 2 games are
+left for staying, and 2 for switching.</p>
 <p>So a probability is not only about what you see. It&#39;s also about
 <em>how you got to see it</em>. That&#39;s why the rules at the top of this
 page are so precise.</p>
