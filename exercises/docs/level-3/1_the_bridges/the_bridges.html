@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The bridges of Königsberg</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="https://markhm.github.io/">← Learn and play with science</a></nav>
+<h1 id="the-bridges-of-königsberg">The bridges of Königsberg</h1>
+<p><strong>A city has a river, two islands and seven bridges. Can you
+make a walk that crosses every bridge exactly once?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBIHJpdmVyIHdpdGggdHdvIGlzbGFuZHMuIFR3byBicmlkZ2VzIGZyb20gdGhlIGlzbGFuZCB0byB0aGUgbm9ydGgsIHR3byB0byB0aGUgc291dGgsIG9uZSB0byB0aGUgZWFzdCwgYW5kIG9uZSBmcm9tIHRoZSBlYXN0IHRvIHRoZSBub3J0aCBhbmQgdG8gdGhlIHNvdXRoIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0MjAiIHJ4PSIxMiIgZmlsbD0iI2Y0ZjdmYiIvPgo8ZGVmcz48Y2xpcFBhdGggaWQ9InIiPjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDIwIiByeD0iMTIiLz48L2NsaXBQYXRoPjwvZGVmcz48ZyBjbGlwLXBhdGg9InVybCgjcikiPjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDIwIiBmaWxsPSIjY2ZlNmI4Ii8+PHBhdGggZD0iTTAgMTA1QzE1MCA4NSAzMDAgOTIgNDIwIDEwMEM1NjAgMTA4IDY5MCA3MCA4MDAgNjBWMzYwQzY5MCAzNTAgNTYwIDMxMiA0MjAgMzIwQzMwMCAzMjggMTUwIDMzNSAwIDMxNVoiIGZpbGw9IiM4ZmMzZWEiLz48cGF0aCBkPSJNODAwIDEyOEM2OTAgMTMwIDU2MCAxNTAgNTMwIDIxMEM1NjAgMjcwIDY5MCAyOTAgODAwIDI5MloiIGZpbGw9IiNjZmU2YjgiLz48ZWxsaXBzZSBjeD0iMjYwIiBjeT0iMjEwIiByeD0iMTMwIiByeT0iNTIiIGZpbGw9IiNjZmU2YjgiLz48L2c+PHBhdGggZD0iTTIwNSA4MkwyMDUgMTcyIiBzdHJva2U9IiM1YjNhMWUiIHN0cm9rZS13aWR0aD0iMjYiLz48cGF0aCBkPSJNMjA1IDgyTDIwNSAxNzIiIHN0cm9rZT0iI2UyYjk4NSIgc3Ryb2tlLXdpZHRoPSIxOCIvPjx0ZXh0IHg9IjE3OCIgeT0iMTM5IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iYm9sZCI+YTwvdGV4dD48cGF0aCBkPSJNMzE1IDgyTDMxNSAxNzIiIHN0cm9rZT0iIzViM2ExZSIgc3Ryb2tlLXdpZHRoPSIyNiIvPjxwYXRoIGQ9Ik0zMTUgODJMMzE1IDE3MiIgc3Ryb2tlPSIjZTJiOTg1IiBzdHJva2Utd2lkdGg9IjE4Ii8+PHRleHQgeD0iMzQyIiB5PSIxMzkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSJib2xkIj5iPC90ZXh0PjxwYXRoIGQ9Ik0yMDUgMjQ4TDIwNSAzNDAiIHN0cm9rZT0iIzViM2ExZSIgc3Ryb2tlLXdpZHRoPSIyNiIvPjxwYXRoIGQ9Ik0yMDUgMjQ4TDIwNSAzNDAiIHN0cm9rZT0iI2UyYjk4NSIgc3Ryb2tlLXdpZHRoPSIxOCIvPjx0ZXh0IHg9IjE3OCIgeT0iMzA3IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI2IiBmb250LXdlaWdodD0iYm9sZCI+YzwvdGV4dD48cGF0aCBkPSJNMzE1IDI0OEwzMTUgMzQwIiBzdHJva2U9IiM1YjNhMWUiIHN0cm9rZS13aWR0aD0iMjYiLz48cGF0aCBkPSJNMzE1IDI0OEwzMTUgMzQwIiBzdHJva2U9IiNlMmI5ODUiIHN0cm9rZS13aWR0aD0iMTgiLz48dGV4dCB4PSIzNDIiIHk9IjMwNyIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9ImJvbGQiPmQ8L3RleHQ+PHBhdGggZD0iTTM3OCAyMTBMNTQ1IDIxMCIgc3Ryb2tlPSIjNWIzYTFlIiBzdHJva2Utd2lkdGg9IjI2Ii8+PHBhdGggZD0iTTM3OCAyMTBMNTQ1IDIxMCIgc3Ryb2tlPSIjZTJiOTg1IiBzdHJva2Utd2lkdGg9IjE4Ii8+PHRleHQgeD0iNDYwIiB5PSIxODciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSJib2xkIj5lPC90ZXh0PjxwYXRoIGQ9Ik02NDAgNzJMNjQwIDE1MiIgc3Ryb2tlPSIjNWIzYTFlIiBzdHJva2Utd2lkdGg9IjI2Ii8+PHBhdGggZD0iTTY0MCA3Mkw2NDAgMTUyIiBzdHJva2U9IiNlMmI5ODUiIHN0cm9rZS13aWR0aD0iMTgiLz48dGV4dCB4PSI2NjciIHk9IjEyNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNiIgZm9udC13ZWlnaHQ9ImJvbGQiPmY8L3RleHQ+PHBhdGggZD0iTTY0MCAyNjhMNjQwIDM1MiIgc3Ryb2tlPSIjNWIzYTFlIiBzdHJva2Utd2lkdGg9IjI2Ii8+PHBhdGggZD0iTTY0MCAyNjhMNjQwIDM1MiIgc3Ryb2tlPSIjZTJiOTg1IiBzdHJva2Utd2lkdGg9IjE4Ii8+PHRleHQgeD0iNjY3IiB5PSIzMjUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjYiIGZvbnQtd2VpZ2h0PSJib2xkIj5nPC90ZXh0Pjx0ZXh0IHg9IjkwIiB5PSI1NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMyYzVjMWEiPk5vcnRoPC90ZXh0Pjx0ZXh0IHg9IjkwIiB5PSIzODQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIiBmaWxsPSIjMmM1YzFhIj5Tb3V0aDwvdGV4dD48dGV4dCB4PSIyNjAiIHk9IjIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMyYzVjMWEiPklzbGFuZDwvdGV4dD48dGV4dCB4PSI2OTAiIHk9IjIxOCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiIGZpbGw9IiMyYzVjMWEiPkVhc3Q8L3RleHQ+Cjwvc3ZnPgo=" alt="A map with a river, two islands and seven bridges, with the letters a to g" /></p>
+<ul>
+<li><strong>Level:</strong> 3, from about 17 years old</li>
+<li><strong>Maths:</strong> networks, and a proof that something is
+impossible</li>
+<li><strong>Java:</strong> types for a network, sets, and a search</li>
+<li><strong>You get:</strong> an empty file, and fewer hints</li>
+</ul>
+<p>You may start and stop wherever you like. You can&#39;t swim, and you
+can&#39;t turn around halfway across a bridge. Try it first, with a
+pencil.</p>
+<h2 id="step-1-what-matters">Step 1: what matters?</h2>
+<p>You need to put this city in your program. But not everything on the
+map is important. What can you leave out?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Almost everything! The shape of the islands, the length of the
+bridges, and how you walk on the land don&#39;t matter. You only need four
+pieces of land, and which bridge connects which two.</p>
+</details>
+
+<p>Make types for that, and put the seven bridges in a <code>Set</code>.
+Then print the size of your set. Is it 7?</p>
+<p>Work in
+<code>exercises/src/main/java/huygens/exercises/level3/TheBridges.java</code>.</p>
+<details>
+<summary>The answer</summary>
+
+<p>If your bridge only knows its two sides, then bridges <code>a</code>
+and <code>b</code> are <em>equal</em>. A <code>HashSet</code> silently
+keeps one of them, and you have 5 bridges left. <code>Set.of</code> is
+stricter, and throws an exception.</p>
+<p>And if you write one of them the other way around,
+<em>north–island</em> instead of <em>island–north</em>, they are
+suddenly different.</p>
+<p>In this city, the two are really different bridges. So give each of
+them a name:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Land</span><span class="op">(</span><span class="bu">String</span> name<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Bridge</span><span class="op">(</span><span class="bu">String</span> name<span class="op">,</span> Land one<span class="op">,</span> Land two<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>When are two things the same? That&#39;s one of the first questions to
+ask about every type that you make.</p>
+</details>
+
+<h2 id="step-2-try-every-walk">Step 2: try every walk</h2>
+<p>Let your program try <em>all</em> walks, from every piece of land.
+What is the largest number of bridges that you can cross?</p>
+<details>
+<summary>Hint: a walk is a bridge, and then a shorter walk</summary>
+
+<p>Write a method that gets the place where you are, and the bridges
+that are left. For every bridge that starts here, it crosses that
+bridge, and then asks itself the same question, with one bridge less.
+Use a <em>new</em> set each time.</p>
+<p>A method <code>otherSide(Land from)</code> in <code>Bridge</code> is
+very useful.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p><strong>6</strong>. You always miss at least one.</p>
+</details>
+
+<p>So now you know that it&#39;s impossible in Königsberg. But you don&#39;t
+know <em>why</em>. And what about a city with 100 bridges? Trying all
+walks would take far too long.</p>
+<h2 id="step-3-eulers-idea">Step 3: Euler&#39;s idea</h2>
+<p>In 1736, Leonhard Euler published the answer. He didn&#39;t look at the
+walks, but at the <em>land</em>.</p>
+<p>Suppose that you walk through a piece of land, in the middle of your
+walk. You come in over one bridge, and leave over another one. So what
+do you know about the number of bridges there?</p>
+<details>
+<summary>The answer</summary>
+
+<p>You use them up two by two. So if you cross them all, that piece of
+land has an <em>even</em> number of bridges.</p>
+<p>There are only two exceptions: where you start, and where you stop.
+So at most <strong>two</strong> pieces of land can have an odd
+number.</p>
+</details>
+
+<p>Let your program count the bridges of each piece of land in
+Königsberg.</p>
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Land</th>
+<th>Bridges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Island</td>
+<td>5</td>
+</tr>
+<tr>
+<td>North</td>
+<td>3</td>
+</tr>
+<tr>
+<td>South</td>
+<td>3</td>
+</tr>
+<tr>
+<td>East</td>
+<td>3</td>
+</tr>
+</tbody>
+</table>
+<p>Four odd ones, and at most two are allowed. So it&#39;s impossible, and
+you can prove it in one sentence!</p>
+</details>
+
+<h2 id="step-4-is-the-rule-enough">Step 4: is the rule enough?</h2>
+<p>Euler&#39;s rule tells you when it&#39;s <em>impossible</em>. But is it
+always possible if there are at most two odd ones? Find a city where
+that goes wrong.</p>
+<details>
+<summary>The answer</summary>
+
+<p>Two islands with two bridges between them, and far away two others
+with two bridges as well. Every number is even, but you can never get
+from one part to the other. So you also need to check that you can
+<em>reach</em> every bridge.</p>
+<p>With that, the rule is complete: then there is always a walk.</p>
+</details>
+
+<p>Write a method <code>isPossible</code>, with both parts of the rule.
+Then test it: make hundreds of small random cities, and compare your
+method with the search of step 2. Do they always agree?</p>
+<p>Why is this a good test? And why isn&#39;t it a proof?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The two methods work in completely different ways, so it&#39;s unlikely
+that they make the same mistake. But you only test small cities, and
+only some of them. For <em>all</em> cities, you need to think, like
+Euler.</p>
+</details>
+
+<h2 id="step-5-other-cities">Step 5: other cities</h2>
+<ul>
+<li><strong>Today:</strong> bridges <code>b</code> and <code>d</code>
+don&#39;t exist anymore, so there are five left. The city is now called
+Kaliningrad. Is the walk possible now? Where must you start?</li>
+<li><strong>One more bridge:</strong> you may build an eighth bridge in
+the old city. Where do you put it?</li>
+<li><strong>A house:</strong> you can draw this in one go as well. Why
+is that the same question? Where do you start, and how many ways are
+there?</li>
+</ul>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgMzAwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJBIGhvdXNlOiBhIHNxdWFyZSB3aXRoIGEgY3Jvc3MgaW5zaWRlLCBhbmQgYSByb29mIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSIzMDAiIHJ4PSIxMiIgZmlsbD0iI2Y0ZjdmYiIvPgo8cGF0aCBkPSJNMzIwIDI2MFYxMjBMNDAwIDQwTDQ4MCAxMjBWMjYwSDMyMEw0ODAgMTIwSDMyMEw0ODAgMjYwIiBmaWxsPSJub25lIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iNiIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxjaXJjbGUgY3g9IjMyMCIgY3k9IjI2MCIgcj0iMTAiIGZpbGw9IiMxZjVmYTgiLz48Y2lyY2xlIGN4PSI0ODAiIGN5PSIyNjAiIHI9IjEwIiBmaWxsPSIjMWY1ZmE4Ii8+PGNpcmNsZSBjeD0iMzIwIiBjeT0iMTIwIiByPSIxMCIgZmlsbD0iIzFmNWZhOCIvPjxjaXJjbGUgY3g9IjQ4MCIgY3k9IjEyMCIgcj0iMTAiIGZpbGw9IiMxZjVmYTgiLz48Y2lyY2xlIGN4PSI0MDAiIGN5PSI0MCIgcj0iMTAiIGZpbGw9IiMxZjVmYTgiLz4KPC9zdmc+Cg==" alt="A house: a square with a cross inside, and a roof" /></p>
+<details>
+<summary>The answers</summary>
+
+<ul>
+<li><strong>Today:</strong> yes! The island in the middle and the east
+have 3 bridges, the others have 2. You start at one of those odd ones,
+and stop at the other. There are 12 of these walks.</li>
+<li><strong>One more bridge:</strong> between <em>any</em> two pieces of
+land! Both get one bridge more, so only two odd ones are left.</li>
+<li><strong>A house:</strong> the corners are the land, and the lines
+are the bridges. The two corners at the bottom have 3 lines, so you
+start at one of them, and stop at the other. There are 44 ways from
+each, so 88 together.</li>
+</ul>
+</details>
+
+<h2 id="step-6-find-the-walk-fast">Step 6: find the walk, fast</h2>
+<p>Now you know <em>if</em> there is a walk. Can you also find one, in a
+city with 5050 bridges? Think of a way that never tries a bridge
+twice.</p>
+<details>
+<summary>Hint: make a detour</summary>
+
+<p>Start at an odd piece of land, and just walk until you are stuck. Did
+you miss a few bridges? Then go back along your walk, until you are at a
+place where a bridge is left. Make a detour from there. Where will that
+detour end?</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>The detour always ends where it started, because all other numbers
+are even. So you can put it into your walk at that place. Repeat this
+until no bridge is left.</p>
+<p>Our solution crosses 5050 bridges in less than a second. It&#39;s in the
+method <code>findWalk</code>.</p>
+</details>
+
+<p>There is a strange twin of this question: visit every <em>piece of
+land</em> exactly once. It looks just as easy. But nobody knows a fast
+way to do that for every large city, and nobody has proved that there is
+none!</p>
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>Back home:</strong> when can you cross every bridge once,
+<em>and</em> end where you started?</li>
+<li><strong>Your own city:</strong> look at a map of a city with many
+bridges. Is there a walk?</li>
+</ul>
+<details>
+<summary>Some answers</summary>
+
+<ul>
+<li><strong>Back home:</strong> then the start needs an even number as
+well. So there may be no odd ones at all.</li>
+<li><strong>Your own city:</strong> count the bridges for each piece of
+land. If it&#39;s impossible, which bridge would you build? In Bristol, in
+England, there is a walk over all 45 large bridges, and people really do
+it.</li>
+</ul>
+</details>
+
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>The history, and the bridges of today:</strong> <a href="https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg">Seven
+Bridges of Königsberg</a> on Wikipedia.</li>
+<li><strong>The twin:</strong> <a href="https://en.wikipedia.org/wiki/Hamiltonian_path_problem">Hamiltonian
+path problem</a> on Wikipedia.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p><strong>Next:</strong> <a href="../2_a_public_secret/a_public_secret.html">A secret that everybody
+may see</a></p>
+<nav><a class="home" href="https://markhm.github.io/">← Learn and play with science</a></nav>
+</body>
+</html>

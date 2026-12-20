@@ -188,3 +188,5 @@ The numbers here are invented. Every real test has its own numbers, and doctors 
 - **The rule:** [Bayes' theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem) on Wikipedia.
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
+**Next:** [Find pi with random dots](../4_find_pi/find_pi.md)
