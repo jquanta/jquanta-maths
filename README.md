@@ -20,7 +20,7 @@
 
 - **Pages:** the homepage is `index.html`. There is also a page [for teachers](docs/for_teachers.md), and one about [charts and drawings](exercises/docs/charts_and_drawings.md).
 - **Start:** open `exercises/src/main/java/jquanta/maths/exercises/level1/ThreeDoors.java`. You need Java 25 or newer.
-- **Library:** `lib` has the types that more than one exercise needs. The rule is: you make a type yourself once, and after that you get it from the library. It needs no other libraries.
+- **Library:** [JQuanta Common](https://github.com/jquanta/jquanta-common) has the types that more than one exercise needs, such as `Probability` and `Fraction`. The rule is: you make a type yourself once, and after that you get it from the library. The folder `lib` is for types that only maths needs, and is still empty.
 - **Solution:** on the branch `solutions`, with its tests.
 - **After changing the text:** `sh exercises/docs/make-html.sh` makes the pages again. The homepage has no `.md` version, so change that one directly.
 
