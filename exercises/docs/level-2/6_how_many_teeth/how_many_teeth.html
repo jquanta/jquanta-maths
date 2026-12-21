@@ -154,7 +154,7 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 </style>
   <script>
     // Light or dark, if you have chosen one on the homepage
-    try { document.documentElement.dataset.theme = document.cookie.match(/\btheme=(\w*)/)?.[1] ?? localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
   </script>
 </head>
 <body>
@@ -541,7 +541,7 @@ about 1.618.</li>
 </details>
 
 <p><strong>Do you want to see the planets move?</strong> Build them
-without wheels in <a href="https://physics.jquanta.dev/exercises/docs/level-2/11_build_the_solar_system/build_the_solar_system.html">Build
+without wheels in <a href="https://jquanta.dev/physics/exercises/docs/level-2/11_build_the_solar_system/build_the_solar_system.html">Build
 the solar system</a> of JQuanta Physics.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>

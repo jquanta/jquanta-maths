@@ -264,7 +264,7 @@ But that only helps if you know the year of Mercury just as precisely. If your m
 
 </details>
 
-**Do you want to see the planets move?** Build them without wheels in [Build the solar system](https://physics.jquanta.dev/exercises/docs/level-2/11_build_the_solar_system/build_the_solar_system.html) of JQuanta Physics.
+**Do you want to see the planets move?** Build them without wheels in [Build the solar system](https://jquanta.dev/physics/exercises/docs/level-2/11_build_the_solar_system/build_the_solar_system.html) of JQuanta Physics.
 
 ## Where this comes from
 
