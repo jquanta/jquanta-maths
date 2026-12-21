@@ -1,7 +1,7 @@
 package jquanta.maths.exercises.level2;
 
-import jquanta.maths.chance.Probability;
-import jquanta.maths.numbers.Fraction;
+import jquanta.common.Fraction;
+import jquanta.common.Probability;
 
 import java.util.HashMap;
 import java.util.Map;

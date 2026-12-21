@@ -1,6 +1,6 @@
 package jquanta.maths.exercises.level2;
 
-import jquanta.maths.numbers.Fraction;
+import jquanta.common.Fraction;
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;

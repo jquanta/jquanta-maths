@@ -1,7 +1,7 @@
 package jquanta.maths.exercises.level2;
 
+import jquanta.common.Probability;
 import jquanta.common.charts.SimpleDrawing;
-import jquanta.maths.chance.Probability;
 
 import java.util.Random;
 

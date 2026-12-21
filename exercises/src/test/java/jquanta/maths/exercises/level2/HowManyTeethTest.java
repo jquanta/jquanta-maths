@@ -1,8 +1,8 @@
 package jquanta.maths.exercises.level2;
 
+import jquanta.common.Fraction;
 import jquanta.maths.exercises.level2.HowManyTeeth.GearTrain;
 import jquanta.maths.exercises.level2.HowManyTeeth.Gears;
-import jquanta.maths.numbers.Fraction;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

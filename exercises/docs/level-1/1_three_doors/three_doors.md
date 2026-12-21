@@ -273,6 +273,6 @@ So a probability is not only about what you see. It's also about *how you got to
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-The library of this project has a `Probability` as well: `jquanta.maths.chance.Probability`. Compare it with yours. In the next exercises, you can use it.
+The library, JQuanta Common, has a `Probability` as well: `jquanta.common.Probability`. Compare it with yours. In the next exercises, you can use it.
 
 **Next:** [The same birthday](../2_the_same_birthday/the_same_birthday.md)

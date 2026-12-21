@@ -29,7 +29,7 @@ Huygens had calculated how many years a planet needs for one round. He wrote it 
 
 Why can't he just make a ring with 77,708,431 teeth?
 
-So we need a rule. Let's say that a wheel has at least **7** and at most **220** teeth. Make a type `Gears` for two wheels, that refuses everything else. For the fractions, use the `Fraction` from the library: `jquanta.maths.numbers.Fraction`.
+So we need a rule. Let's say that a wheel has at least **7** and at most **220** teeth. Make a type `Gears` for two wheels, that refuses everything else. For the fractions, use the `Fraction` from the library: `jquanta.common.Fraction`.
 
 Work in `exercises/src/main/java/jquanta/maths/exercises/level2/HowManyTeeth.java`.
 

@@ -1,7 +1,7 @@
 package jquanta.maths.exercises.level1;
 
+import jquanta.common.Fraction;
 import jquanta.common.charts.SimpleDrawing;
-import jquanta.maths.numbers.Fraction;
 import org.djunits.quantity.Angle;
 
 /**

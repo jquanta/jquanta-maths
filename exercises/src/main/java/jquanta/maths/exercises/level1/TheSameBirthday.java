@@ -1,7 +1,7 @@
 package jquanta.maths.exercises.level1;
 
+import jquanta.common.Probability;
 import jquanta.common.charts.SimpleChart;
-import jquanta.maths.chance.Probability;
 
 import java.time.LocalDate;
 import java.time.MonthDay;

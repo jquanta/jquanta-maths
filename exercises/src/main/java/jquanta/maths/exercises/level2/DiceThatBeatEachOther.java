@@ -1,6 +1,6 @@
 package jquanta.maths.exercises.level2;
 
-import jquanta.maths.chance.Probability;
+import jquanta.common.Probability;
 
 import java.util.ArrayList;
 import java.util.Comparator;

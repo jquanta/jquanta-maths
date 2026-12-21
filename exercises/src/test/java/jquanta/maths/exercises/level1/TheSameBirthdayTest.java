@@ -1,6 +1,6 @@
 package jquanta.maths.exercises.level1;
 
-import jquanta.maths.chance.Probability;
+import jquanta.common.Probability;
 import org.junit.jupiter.api.Test;
 
 import java.util.Random;

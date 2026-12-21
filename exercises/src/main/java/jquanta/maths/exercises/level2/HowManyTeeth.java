@@ -1,6 +1,6 @@
 package jquanta.maths.exercises.level2;
 
-import jquanta.maths.numbers.Fraction;
+import jquanta.common.Fraction;
 
 import java.util.ArrayList;
 import java.util.Comparator;

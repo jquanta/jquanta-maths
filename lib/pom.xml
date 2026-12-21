@@ -11,5 +11,5 @@
 
     <artifactId>jquanta-maths</artifactId>
     <name>JQuanta Maths - library</name>
-    <description>Maths with types that can't be wrong. Needs no other libraries.</description>
+    <description>For types that only maths needs. There are none yet. Needs no other libraries.</description>
 </project>
