@@ -26,7 +26,7 @@ These are your numbers. Everybody may know the lock:
 
 Your friend wants to send you the number 8. To lock it, they take 8³, and then the rest when you divide that by 55. What do you get? And what happens if you now take *that* number to the power 27, and the rest again?
 
-Work in `exercises/src/main/java/huygens/exercises/level3/APublicSecret.java`.
+Work in `exercises/src/main/java/jquanta/maths/exercises/level3/APublicSecret.java`.
 
 <details>
 <summary>The answer</summary>

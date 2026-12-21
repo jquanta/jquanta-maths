@@ -50,7 +50,7 @@ Key {
 
 ## Step 2: move one letter
 
-Write a method `move`, that gets a letter and a key, and gives back the new letter. Work in `exercises/src/main/java/huygens/exercises/level1/SecretMessages.java`.
+Write a method `move`, that gets a letter and a key, and gives back the new letter. Work in `exercises/src/main/java/jquanta/maths/exercises/level1/SecretMessages.java`.
 
 In Java, a letter is a `char`. You can calculate with it: `'C' - 'A'` is 2, because the C is two places after the A.
 

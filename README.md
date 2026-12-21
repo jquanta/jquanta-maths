@@ -19,7 +19,7 @@
 | [A secret that everybody may see](exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | 3 | How can everybody send you a secret, if they all know your key? |
 
 - **Pages:** the homepage is `index.html`. There is also a page [for teachers](docs/for_teachers.md), and one about [charts and drawings](exercises/docs/charts_and_drawings.md).
-- **Start:** open `exercises/src/main/java/huygens/exercises/level1/ThreeDoors.java`. You need Java 25 or newer.
+- **Start:** open `exercises/src/main/java/jquanta/maths/exercises/level1/ThreeDoors.java`. You need Java 25 or newer.
 - **Library:** `lib` has the types that more than one exercise needs. The rule is: you make a type yourself once, and after that you get it from the library. It needs no other libraries.
 - **Solution:** on the branch `solutions`, with its tests.
 - **After changing the text:** `sh exercises/docs/make-html.sh` makes the pages again. The homepage has no `.md` version, so change that one directly.

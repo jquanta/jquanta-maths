@@ -32,7 +32,7 @@ enum Door { LEFT, MIDDLE, RIGHT }
 
 Now door 7 doesn't exist. If you make a mistake, Java tells you before your program even starts.
 
-Write a method `randomDoor`, that gives you one of the three. Work in `exercises/src/main/java/huygens/exercises/level1/ThreeDoors.java`. Call it a few times, and print the doors.
+Write a method `randomDoor`, that gives you one of the three. Work in `exercises/src/main/java/jquanta/maths/exercises/level1/ThreeDoors.java`. Call it a few times, and print the doors.
 
 <details>
 <summary>Hint</summary>
@@ -273,6 +273,6 @@ So a probability is not only about what you see. It's also about *how you got to
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-The library of this project has a `Probability` as well: `huygens.maths.chance.Probability`. Compare it with yours. In the next exercises, you can use it.
+The library of this project has a `Probability` as well: `jquanta.maths.chance.Probability`. Compare it with yours. In the next exercises, you can use it.
 
 **Next:** [The same birthday](../2_the_same_birthday/the_same_birthday.md)

@@ -24,7 +24,7 @@ MonthDay.of(31, 12)
 MonthDay.of(Month.APRIL, 5)
 ```
 
-Work in `exercises/src/main/java/huygens/exercises/level1/TheSameBirthday.java`. For `Month`, you need `import java.time.Month;` at the top.
+Work in `exercises/src/main/java/jquanta/maths/exercises/level1/TheSameBirthday.java`. For `Month`, you need `import java.time.Month;` at the top.
 
 <details>
 <summary>The answer</summary>

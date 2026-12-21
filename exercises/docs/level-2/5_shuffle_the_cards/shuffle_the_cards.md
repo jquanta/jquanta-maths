@@ -17,7 +17,7 @@ Make a type for a card, with an `enum` for the suits and one for the ranks. Then
 
 Then make a type `Deck`, with a list of cards. What must always be true for a deck? Let it refuse everything else.
 
-Work in `exercises/src/main/java/huygens/exercises/level2/ShuffleTheCards.java`.
+Work in `exercises/src/main/java/jquanta/maths/exercises/level2/ShuffleTheCards.java`.
 
 <details>
 <summary>The answer</summary>

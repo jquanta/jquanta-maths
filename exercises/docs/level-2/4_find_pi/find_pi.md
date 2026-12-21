@@ -15,7 +15,7 @@ The square has sides of 2, and the circle just fits inside. So its radius is 1, 
 
 Make a type `Point`, with a method that makes a random one in the square. Put the middle of the square at 0, 0. Between which numbers are x and y then?
 
-Work in `exercises/src/main/java/huygens/exercises/level2/FindPi.java`.
+Work in `exercises/src/main/java/jquanta/maths/exercises/level2/FindPi.java`.
 
 <details>
 <summary>The answer</summary>
@@ -46,7 +46,7 @@ drawing.addDot("Inside", point.x(), point.y());
 drawing.show();
 ```
 
-Every name gets its own color: the first name that you use is red, the second blue. You need `import huygens.charts.SimpleDrawing;`. There is more about it in [Charts and drawings](../../charts_and_drawings.md).
+Every name gets its own color: the first name that you use is red, the second blue. You need `import jquanta.common.charts.SimpleDrawing;`. There is more about it in [Charts and drawings](../../charts_and_drawings.md).
 
 </details>
 
