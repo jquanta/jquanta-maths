@@ -154,11 +154,11 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 </style>
   <script>
     // Light or dark, if you have chosen one on the homepage
-    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+    try { document.documentElement.dataset.theme = document.cookie.match(/\btheme=(\w*)/)?.[1] ?? localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
   </script>
 </head>
 <body>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 <h1 id="the-game-that-stopped">The game that stopped</h1>
 <p><strong>You toss a coin with a friend. Heads is a point for you,
 tails for your friend. The first with 3 points gets 64 coins. It&#39;s 2–1
@@ -173,8 +173,8 @@ with a memory</li>
 <li><strong>You get:</strong> an empty file</li>
 </ul>
 <p>This question is more than 500 years old. Smart people gave very
-different answers. Christiaan Huygens, after whom this project is named,
-wrote a book about questions like this one.</p>
+different answers. Christiaan Huygens wrote a book about questions like
+this one.</p>
 <p>Guess first: how many of the 64 coins are yours?</p>
 <h2 id="step-1-how-was-it-solved-before">Step 1: how was it solved
 before?</h2>
@@ -440,6 +440,6 @@ dinner.</li>
 <code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../3_is_the_test_right/is_the_test_right.html">Is the test
 right?</a></p>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>
 </html>

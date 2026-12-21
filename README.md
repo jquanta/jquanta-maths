@@ -1,6 +1,6 @@
-# Huygens Maths
+# JQuanta Maths
 
-**Maths that you can play with, in Java.** In the exercises, you make your own types that can't be wrong. This project has just started. Part of [Learn and play with science, in Java](https://markhm.github.io/).
+**Maths that you can play with, in Java.** In the exercises, you make your own types that can't be wrong. This project has just started. Part of [Learn and play with science, in Java](https://jquanta.dev/).
 
 | Exercise | Level | The question |
 |---|---|---|

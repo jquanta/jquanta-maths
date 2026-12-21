@@ -154,11 +154,11 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 </style>
   <script>
     // Light or dark, if you have chosen one on the homepage
-    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+    try { document.documentElement.dataset.theme = document.cookie.match(/\btheme=(\w*)/)?.[1] ?? localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
   </script>
 </head>
 <body>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 <h1 id="dice-that-beat-each-other">Dice that beat each other</h1>
 <p><strong>You and a friend each take one of three dice. Who rolls the
 highest number, wins. Which die do you take?</strong></p>
@@ -420,6 +420,6 @@ dice</a> on Wikipedia.</li>
 <code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../2_the_game_that_stopped/the_game_that_stopped.html">The game
 that stopped</a></p>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>
 </html>

@@ -154,11 +154,11 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 </style>
   <script>
     // Light or dark, if you have chosen one on the homepage
-    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+    try { document.documentElement.dataset.theme = document.cookie.match(/\btheme=(\w*)/)?.[1] ?? localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
   </script>
 </head>
 <body>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 <h1 id="draw-a-star">Draw a star</h1>
 <p><strong>You can draw a star with five points without lifting your
 pen. Can you teach that to your computer? And which other stars can it
@@ -395,6 +395,6 @@ on Wikipedia.</li>
 <code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../../level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.html">Dice
 that beat each other</a>, the first exercise of level 2.</p>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>
 </html>

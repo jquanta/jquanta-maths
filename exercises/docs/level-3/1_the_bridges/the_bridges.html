@@ -154,11 +154,11 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 </style>
   <script>
     // Light or dark, if you have chosen one on the homepage
-    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+    try { document.documentElement.dataset.theme = document.cookie.match(/\btheme=(\w*)/)?.[1] ?? localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
   </script>
 </head>
 <body>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 <h1 id="the-bridges-of-königsberg">The bridges of Königsberg</h1>
 <p><strong>A city has a river, two islands and seven bridges. Can you
 make a walk that crosses every bridge exactly once?</strong></p>
@@ -397,6 +397,6 @@ path problem</a> on Wikipedia.</li>
 <code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../2_a_public_secret/a_public_secret.html">A secret that everybody
 may see</a></p>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>
 </html>

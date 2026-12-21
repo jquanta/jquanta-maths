@@ -154,11 +154,11 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 </style>
   <script>
     // Light or dark, if you have chosen one on the homepage
-    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+    try { document.documentElement.dataset.theme = document.cookie.match(/\btheme=(\w*)/)?.[1] ?? localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
   </script>
 </head>
 <body>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 <h1 id="how-many-teeth">How many teeth?</h1>
 <p><strong>Christiaan Huygens wants to build a machine that shows the
 planets. Saturn must turn 29.425 times as slowly as the Earth. But a
@@ -541,8 +541,8 @@ about 1.618.</li>
 </details>
 
 <p><strong>Do you want to see the planets move?</strong> Build them
-without wheels in <a href="https://markhm.github.io/stevin-physics/exercises/docs/level-2/11_build_the_solar_system/build_the_solar_system.html">Build
-the solar system</a> of Stevin Physics.</p>
+without wheels in <a href="https://physics.jquanta.dev/exercises/docs/level-2/11_build_the_solar_system/build_the_solar_system.html">Build
+the solar system</a> of JQuanta Physics.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The numbers and the wheels of Huygens:</strong> <a href="https://web.archive.org/web/20210413204446/https://repository.tudelft.nl/islandora/object/uuid:34d16f38-51f4-4f55-854a-5f317a5e79af/datastream/OBJ/download">The
@@ -561,6 +561,6 @@ smallest wheel of Huygens has 7 teeth, and the largest has 206.</li>
 <code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../../level-3/1_the_bridges/the_bridges.html">The bridges of
 Königsberg</a>, the first exercise of level 3.</p>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>
 </html>
