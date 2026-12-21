@@ -2,7 +2,7 @@
 
 **Thirteen exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
-**Read first:** [For teachers](https://markhm.github.io/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
+**Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
 **On this page:** [What is different in maths](#what-is-different-in-maths) · [Choose an exercise](#choose-an-exercise) · [Do it for real](#do-it-for-real) · [Questions to discuss](#questions-to-discuss) · [Solutions and tests](#solutions-and-tests)
 
@@ -46,7 +46,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [1. The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md) | Graphs, a proof that something is impossible | Sets, recursion, testing one method with another | Step 3 |
 | [2. A secret that everybody may see](../exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | Prime numbers, powers, modular arithmetic | Very large numbers, two types that you can't mix up | Step 4 |
 
-**They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://markhm.github.io/stevin-physics/exercises/docs/level-1/1_the_race/the_race.html) in Stevin Physics. After that, do Three doors: it starts with an empty file, but the page helps with every step. In The same birthday, the methods are there already, and students only fill them in.
+**They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://physics.jquanta.dev/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Three doors: it starts with an empty file, but the page helps with every step. In The same birthday, the methods are there already, and students only fill them in.
 
 **Do these first:** it helps to do
 
@@ -99,8 +99,8 @@ Short on time? After the step in the last column, students have the answer to th
 
 The complete programs are on a separate branch on GitHub, with the name `solutions`.
 
-- [See the solutions](https://github.com/markhm/huygens-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level
-- [See their tests](https://github.com/markhm/huygens-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises)
-- [Download everything with the solutions](https://github.com/markhm/huygens-maths/archive/refs/heads/solutions.zip), to run them yourself
+- [See the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level
+- [See their tests](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises)
+- [Download everything with the solutions](https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip), to run them yourself
 
 The tests only fit our own programs, because students choose their own names for methods.

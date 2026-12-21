@@ -59,7 +59,7 @@ After 7 weeks, you have 140 coins if you always get the same, and 127 with the o
 
 </details>
 
-Do your numbers have a unit, such as meters or seconds? `SimpleChart` can do that as well. Stevin Physics has [a page about that](https://markhm.github.io/stevin-physics/exercises/docs/drawing_a_chart.html).
+Do your numbers have a unit, such as meters or seconds? `SimpleChart` can do that as well. JQuanta Physics has [a page about that](https://physics.jquanta.dev/exercises/docs/drawing_a_chart.html).
 
 ## A drawing
 

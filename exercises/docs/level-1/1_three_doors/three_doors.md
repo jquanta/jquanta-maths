@@ -269,7 +269,7 @@ So a probability is not only about what you see. It's also about *how you got to
 ## Where this comes from
 
 - **The question:** Steve Selvin wrote about it in 1975. It's called the [Monty Hall problem](https://en.wikipedia.org/wiki/Monty_Hall_problem), after the host of an American show. The story of the 10,000 letters and the million doors are there as well.
-- **The name of this project:** [Christiaan Huygens](https://en.wikipedia.org/wiki/Christiaan_Huygens) from The Hague wrote a small book about games of chance, which was published in 1657. In the same year he invented the pendulum clock.
+- **An old book about chance:** [Christiaan Huygens](https://en.wikipedia.org/wiki/Christiaan_Huygens) from The Hague wrote a small book about games of chance, which was published in 1657. In the same year he invented the pendulum clock.
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 

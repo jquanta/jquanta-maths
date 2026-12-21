@@ -154,11 +154,11 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 </style>
   <script>
     // Light or dark, if you have chosen one on the homepage
-    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+    try { document.documentElement.dataset.theme = document.cookie.match(/\btheme=(\w*)/)?.[1] ?? localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
   </script>
 </head>
 <body>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 <h1 id="is-the-test-right">Is the test right?</h1>
 <p><strong>1 out of 100 people has an illness. A test finds 80% of them.
 You do the test, and it says: ill. How likely is it that you really
@@ -395,6 +395,6 @@ on Wikipedia.</li>
 <code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../4_find_pi/find_pi.html">Find pi
 with random dots</a></p>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>
 </html>

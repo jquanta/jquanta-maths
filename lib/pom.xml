@@ -10,6 +10,6 @@
     </parent>
 
     <artifactId>jquanta-maths</artifactId>
-    <name>Huygens Maths - library</name>
+    <name>JQuanta Maths - library</name>
     <description>Maths with types that can't be wrong. Needs no other libraries.</description>
 </project>

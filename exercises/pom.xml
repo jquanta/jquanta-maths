@@ -10,7 +10,7 @@
     </parent>
 
     <artifactId>jquanta-maths-exercises</artifactId>
-    <name>Huygens Maths - exercises</name>
+    <name>JQuanta Maths - exercises</name>
     <description>Exercises to discover maths and Java.</description>
 
     <dependencies>

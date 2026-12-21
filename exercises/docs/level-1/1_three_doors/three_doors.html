@@ -154,11 +154,11 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 </style>
   <script>
     // Light or dark, if you have chosen one on the homepage
-    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+    try { document.documentElement.dataset.theme = document.cookie.match(/\btheme=(\w*)/)?.[1] ?? localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
   </script>
 </head>
 <body>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 <h1 id="three-doors">Three doors</h1>
 <p><strong>Behind one of three doors is a car. You choose a door, and
 then the host of the show opens another one: a goat! You may still
@@ -471,7 +471,7 @@ you are completely sure!</li>
 It&#39;s called the <a href="https://en.wikipedia.org/wiki/Monty_Hall_problem">Monty Hall
 problem</a>, after the host of an American show. The story of the 10,000
 letters and the million doors are there as well.</li>
-<li><strong>The name of this project:</strong> <a href="https://en.wikipedia.org/wiki/Christiaan_Huygens">Christiaan
+<li><strong>An old book about chance:</strong> <a href="https://en.wikipedia.org/wiki/Christiaan_Huygens">Christiaan
 Huygens</a> from The Hague wrote a small book about games of chance,
 which was published in 1657. In the same year he invented the pendulum
 clock.</li>
@@ -483,6 +483,6 @@ clock.</li>
 the next exercises, you can use it.</p>
 <p><strong>Next:</strong> <a href="../2_the_same_birthday/the_same_birthday.html">The same
 birthday</a></p>
-<nav><a class="home" href="../../../../index.html">← Huygens Maths</a></nav>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>
 </html>

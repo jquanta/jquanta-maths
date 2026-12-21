@@ -9,7 +9,7 @@
 - **Java:** methods that call themselves, and a program with a memory
 - **You get:** an empty file
 
-This question is more than 500 years old. Smart people gave very different answers. Christiaan Huygens, after whom this project is named, wrote a book about questions like this one.
+This question is more than 500 years old. Smart people gave very different answers. Christiaan Huygens wrote a book about questions like this one.
 
 Guess first: how many of the 64 coins are yours?
 
