@@ -89,7 +89,7 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 </style>
   <script>
     // Light or dark, if you have chosen one on the homepage
-    try { document.documentElement.dataset.theme = document.cookie.match(/\btheme=(\w*)/)?.[1] ?? localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
   </script>
 </head>
 <body>
@@ -253,7 +253,7 @@ A secret that everybody may see</a></td>
 </tbody>
 </table>
 <p><strong>They are new to Java:</strong> no exercise here starts with a
-program that is almost finished. Begin with <a href="https://physics.jquanta.dev/exercises/docs/level-1/1_the_race/the_race.html">The
+program that is almost finished. Begin with <a href="https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html">The
 race</a> in JQuanta Physics. After that, do Three doors: it starts with
 an empty file, but the page helps with every step. In The same birthday,
 the methods are there already, and students only fill them in.</p>
