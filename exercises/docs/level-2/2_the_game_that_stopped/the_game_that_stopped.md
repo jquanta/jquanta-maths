@@ -48,7 +48,7 @@ Which games are impossible? Let your type refuse them. And add methods for the n
 
 Then let your program play on 100,000 times, with a random coin. How often do you win from 2–1?
 
-Work in `exercises/src/main/java/huygens/exercises/level2/TheGameThatStopped.java`.
+Work in `exercises/src/main/java/jquanta/maths/exercises/level2/TheGameThatStopped.java`.
 
 <details>
 <summary>The answer</summary>

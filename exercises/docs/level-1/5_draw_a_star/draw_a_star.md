@@ -17,7 +17,7 @@ Imagine a small turtle on the paper, that pulls a pen behind it. It only knows w
 
 Make a type `Turtle` for it. For the direction, use an `Angle` from DJUnits. Then you can write `new Angle(90, Angle.Unit.deg)`, and nobody has to guess if you mean degrees.
 
-Work in `exercises/src/main/java/huygens/exercises/level1/DrawAStar.java`.
+Work in `exercises/src/main/java/jquanta/maths/exercises/level1/DrawAStar.java`.
 
 <details>
 <summary>Hint: how does it walk?</summary>
@@ -72,7 +72,7 @@ drawing.addPoint("Square", turtle.x(), turtle.y());
 drawing.show();
 ```
 
-Add a point every time that your turtle has arrived somewhere. Points with the same name are connected. You need `import huygens.charts.SimpleDrawing;`. There is more about it in [Charts and drawings](../../charts_and_drawings.md).
+Add a point every time that your turtle has arrived somewhere. Points with the same name are connected. You need `import jquanta.common.charts.SimpleDrawing;`. There is more about it in [Charts and drawings](../../charts_and_drawings.md).
 
 </details>
 

@@ -23,7 +23,7 @@ Add up the sides: it's 30 for each die. So on average, they all roll a 5. Guess 
 
 Make a type `Die`, with a color and a list of six numbers. Let it refuse a list with another length.
 
-Work in `exercises/src/main/java/huygens/exercises/level2/DiceThatBeatEachOther.java`.
+Work in `exercises/src/main/java/jquanta/maths/exercises/level2/DiceThatBeatEachOther.java`.
 
 Then try to cheat. Make a list, put it in a die, and change the list afterwards. Does your die change as well?
 

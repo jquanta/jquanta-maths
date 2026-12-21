@@ -99,8 +99,8 @@ Short on time? After the step in the last column, students have the answer to th
 
 The complete programs are on a separate branch on GitHub, with the name `solutions`.
 
-- [See the solutions](https://github.com/markhm/huygens-maths/tree/solutions/exercises/src/main/java/huygens/exercises), in a folder for each level
-- [See their tests](https://github.com/markhm/huygens-maths/tree/solutions/exercises/src/test/java/huygens/exercises)
+- [See the solutions](https://github.com/markhm/huygens-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level
+- [See their tests](https://github.com/markhm/huygens-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises)
 - [Download everything with the solutions](https://github.com/markhm/huygens-maths/archive/refs/heads/solutions.zip), to run them yourself
 
 The tests only fit our own programs, because students choose their own names for methods.

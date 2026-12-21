@@ -30,7 +30,7 @@ record MedicalTest(Probability findsIll, Probability falseAlarm) {
 }
 ```
 
-Use the `Probability` from the library. Work in `exercises/src/main/java/huygens/exercises/level2/IsTheTestRight.java`.
+Use the `Probability` from the library. Work in `exercises/src/main/java/jquanta/maths/exercises/level2/IsTheTestRight.java`.
 
 ## Step 2: a million people
 
@@ -102,7 +102,7 @@ First calculate which part of *all* people is ill and has a positive test. For t
 <details>
 <summary>Hint: the chart</summary>
 
-`import huygens.charts.SimpleChart;`, and then you need `new SimpleChart("My title")`, `chart.addPoint("After one test", x, y)` for every point, and `chart.show()` at the end.
+`import jquanta.common.charts.SimpleChart;`, and then you need `new SimpleChart("My title")`, `chart.addPoint("After one test", x, y)` for every point, and `chart.show()` at the end.
 
 </details>
 

@@ -197,7 +197,7 @@ names, in your own type:</p>
 <div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">MedicalTest</span><span class="op">(</span>Probability findsIll<span class="op">,</span> Probability falseAlarm<span class="op">)</span> <span class="op">{</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
 <p>Use the <code>Probability</code> from the library. Work in
-<code>exercises/src/main/java/huygens/exercises/level2/IsTheTestRight.java</code>.</p>
+<code>exercises/src/main/java/jquanta/maths/exercises/level2/IsTheTestRight.java</code>.</p>
 <h2 id="step-2-a-million-people">Step 2: a million people</h2>
 <p>Simulate a million random people. Some of them are ill, and all of
 them do the test. Look only at the people with a <em>positive</em> test.
@@ -272,8 +272,8 @@ the healthy people. <code>not()</code> helps you there.</p>
 <details>
 <summary>Hint: the chart</summary>
 
-<p><code>import huygens.charts.SimpleChart;</code>, and then you need
-<code>new SimpleChart(&quot;My title&quot;)</code>,
+<p><code>import jquanta.common.charts.SimpleChart;</code>, and then you
+need <code>new SimpleChart(&quot;My title&quot;)</code>,
 <code>chart.addPoint(&quot;After one test&quot;, x, y)</code> for every point, and
 <code>chart.show()</code> at the end.</p>
 </details>

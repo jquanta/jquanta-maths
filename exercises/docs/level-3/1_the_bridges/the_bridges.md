@@ -24,7 +24,7 @@ Almost everything! The shape of the islands, the length of the bridges, and how 
 
 Make types for that, and put the seven bridges in a `Set`. Then print the size of your set. Is it 7?
 
-Work in `exercises/src/main/java/huygens/exercises/level3/TheBridges.java`.
+Work in `exercises/src/main/java/jquanta/maths/exercises/level3/TheBridges.java`.
 
 <details>
 <summary>The answer</summary>

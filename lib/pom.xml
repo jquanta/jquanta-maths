@@ -4,12 +4,12 @@
     <modelVersion>4.0.0</modelVersion>
 
     <parent>
-        <groupId>io.github.markhm</groupId>
-        <artifactId>huygens-maths-parent</artifactId>
+        <groupId>dev.jquanta</groupId>
+        <artifactId>jquanta-maths-parent</artifactId>
         <version>0.1.0-SNAPSHOT</version>
     </parent>
 
-    <artifactId>huygens-maths</artifactId>
+    <artifactId>jquanta-maths</artifactId>
     <name>Huygens Maths - library</name>
     <description>Maths with types that can't be wrong. Needs no other libraries.</description>
 </project>

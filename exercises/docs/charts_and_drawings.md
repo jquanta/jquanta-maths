@@ -13,12 +13,12 @@
 
 You may choose your pocket money. Either you get 20 coins every week, or you get 1 coin in the first week, 2 in the second, then 4, and so on. Which one is better?
 
-Make a new class `ChartExample` in `exercises/src/main/java/huygens/exercises`, copy this into it, and run it:
+Make a new class `ChartExample` in `exercises/src/main/java/jquanta/maths/exercises`, copy this into it, and run it:
 
 ```java
-package huygens.exercises;
+package jquanta.maths.exercises;
 
-import huygens.charts.SimpleChart;
+import jquanta.common.charts.SimpleChart;
 
 public class ChartExample {
 
@@ -66,9 +66,9 @@ Do your numbers have a unit, such as meters or seconds? `SimpleChart` can do tha
 Now the same three steps with `SimpleDrawing`. Call this class `DrawingExample`:
 
 ```java
-package huygens.exercises;
+package jquanta.maths.exercises;
 
-import huygens.charts.SimpleDrawing;
+import jquanta.common.charts.SimpleDrawing;
 
 import java.util.Random;
 
