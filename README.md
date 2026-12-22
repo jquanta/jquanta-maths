@@ -15,6 +15,7 @@
 | [Find pi with random dots](exercises/docs/level-2/4_find_pi/find_pi.md) | 2 | Can you find pi if you only throw dots? |
 | [Shuffle the cards](exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.md) | 2 | How often must you shuffle, until the cards are really mixed? |
 | [How many teeth?](exercises/docs/level-2/6_how_many_teeth/how_many_teeth.md) | 2 | Which wheels did Huygens need for his planets? |
+| [Rabbits and foxes](exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md) | 2 | Foxes eat rabbits. Why do both go up and down in waves? |
 | [The bridges of Königsberg](exercises/docs/level-3/1_the_bridges/the_bridges.md) | 3 | Can you cross every bridge exactly once? |
 | [A secret that everybody may see](exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | 3 | How can everybody send you a secret, if they all know your key? |
 
