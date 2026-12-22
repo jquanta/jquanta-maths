@@ -1,0 +1,19 @@
+# What changed
+
+Every version of JQuanta Maths, newest first. The version on top, with "Not released yet", is the one that is being made: add a line there for every change that you notice when you use it.
+
+## 0.1.0
+
+Not released yet.
+
+The first version of JQuanta Maths.
+
+### The exercises
+
+- 13 exercises: 5 in level 1 (from about 13 years old), 6 in level 2 (from about 15) and 2 in level 3 (from about 17).
+- In maths, you make your own types. After that, they come from a library: `Fraction` and `Probability` are in JQuanta Common.
+- The answers and their tests are on the branch `solutions`.
+
+### Uses
+
+- Java 25, and JQuanta Common 0.2.0 for the charts, fractions and chances.
