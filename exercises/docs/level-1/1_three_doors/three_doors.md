@@ -116,7 +116,8 @@ record Probability(double value) {
 
     Probability {
         if (!(value >= 0 && value <= 1)) {
-            throw new IllegalArgumentException("Not between 0 and 1: " + value);
+            throw new IllegalArgumentException(
+                    "Not between 0 and 1: " + value);
         }
     }
 }
