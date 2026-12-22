@@ -16,4 +16,4 @@ The first version of JQuanta Maths.
 
 ### Uses
 
-- Java 25, and JQuanta Common 0.2.0 for the charts, fractions and chances.
+- Java 25, and JQuanta Common 0.3.0 for the charts, fractions and chances.
