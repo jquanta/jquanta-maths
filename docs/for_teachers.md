@@ -1,6 +1,6 @@
 # For teachers: choose a maths exercise
 
-**Thirteen exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
+**Fourteen exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -38,6 +38,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [4. Find pi with random dots](../exercises/docs/level-2/4_find_pi/find_pi.md) | Area of a circle, Pythagoras, how precise an answer is | An interface, a lambda | Step 3 |
 | [5. Shuffle the cards](../exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.md) | Counting orders, what random means | `enum`, very large numbers | Step 5 |
 | [6. How many teeth?](../exercises/docs/level-2/6_how_many_teeth/how_many_teeth.md) | Ratios, continued fractions | Two types that look the same, loops, lists | Step 4 |
+| [7. Rabbits and foxes](../exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md) | Rates of change, small steps in time, how mistakes grow | Your own type, loops, lists, charts | Step 4 |
 
 ### Level 3: from about 17 years old
 
@@ -68,6 +69,7 @@ Short on time? After the step in the last column, students have the answer to th
 | Find pi with random dots | Drop grains of rice on a circle in a square, and count | Paper, rice |
 | Shuffle the cards | Shuffle new cards three times, and look for the old order | A pack of cards |
 | How many teeth? | Count the teeth at the pedals and at the back wheel, and predict how often the wheel turns | A bicycle |
+| Rabbits and foxes | Find the tops in the real chart of hare and lynx furs, and count the years between them | The chart on the page about the Hudson Bay furs (see the sources) |
 | The bridges of Königsberg | Walk over the bridges | Chalk |
 | A secret that everybody may see | Send something in a box with an open padlock that only the other one can unlock | A box, a padlock with a key |
 
@@ -86,11 +88,13 @@ Short on time? After the step in the last column, students have the answer to th
 
 - **A computer that can't add, step 6:** what is worse, a program that stops, or one that goes on with a wrong answer?
 - **Dice that beat each other, step 4:** Java tells you which die is the best. Who made the mistake, Java or you? What else can't you put in order?
+- **Rabbits and foxes, step 4:** with big steps, the waves grow. How could you find out that this is a mistake, if nobody told you?
 - **A secret that everybody may see, step 7:** the program works. Why should you still not use it for a real secret?
 
 **When are you really sure?**
 
 - **How many teeth?, step 5:** you can make better wheels than Huygens. But does that help, if you don't know the year of Mercury just as precisely?
+- **Rabbits and foxes, step 6:** our waves take 9.8 years, and the real ones 9.6. Does that prove that the lynx cause the waves of the hares?
 - **Find pi, step 6:** Archimedes needs four steps, and a million dots do worse. When would you still choose the dots?
 - **Shuffle the cards, step 5:** after seven times, the cards look mixed. Does that prove it?
 - **The bridges of Königsberg, step 4:** hundreds of random cities agree with the rule. What does a proof give you that this doesn't?

@@ -10,7 +10,7 @@ The first version of JQuanta Maths.
 
 ### The exercises
 
-- 13 exercises: 5 in level 1 (from about 13 years old), 6 in level 2 (from about 15) and 2 in level 3 (from about 17).
+- 14 exercises: 5 in level 1 (from about 13 years old), 7 in level 2 (from about 15) and 2 in level 3 (from about 17).
 - In maths, you make your own types. After that, they come from a library: `Fraction` and `Probability` are in JQuanta Common.
 - The answers and their tests are on the branch `solutions`.
 

@@ -275,4 +275,4 @@ But that only helps if you know the year of Mercury just as precisely. If your m
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [The bridges of Königsberg](../../level-3/1_the_bridges/the_bridges.md), the first exercise of level 3.
+**Next:** [Rabbits and foxes](../7_rabbits_and_foxes/rabbits_and_foxes.md)
