@@ -178,6 +178,10 @@ public class TheBridges {
         if (!isPossible(bridges)) {
             throw new IllegalArgumentException("Euler says that this is impossible");
         }
+        if (bridges.isEmpty()) {
+            // Nothing to cross, so the walk is done before it starts
+            return List.of();
+        }
         record Step(Bridge bridge, Land arrival) {
         }
         List<Land> odd = oddLands(bridges);

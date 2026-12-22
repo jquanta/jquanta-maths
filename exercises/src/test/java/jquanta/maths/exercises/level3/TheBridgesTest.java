@@ -105,6 +105,14 @@ public class TheBridgesTest {
         assertIsCompleteWalk(findWalk(city), city);
     }
 
+    @Test
+    public void testACityWithoutBridges() {
+        Set<Bridge> none = Set.of();
+        assertTrue(isPossible(none));
+        assertEquals(List.of(), findWalk(none));
+        assertEquals(0, longestWalk(none));
+    }
+
     private static void assertIsCompleteWalk(List<Bridge> walk, Set<Bridge> city) {
         assertEquals(city.size(), walk.size());
         assertEquals(city, new HashSet<>(walk));
