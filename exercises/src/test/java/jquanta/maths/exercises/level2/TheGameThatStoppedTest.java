@@ -48,6 +48,7 @@ public class TheGameThatStoppedTest {
     @Test
     public void testImpossibleGamesAreRefused() {
         assertThrows(IllegalArgumentException.class, () -> new Game(-1, 2));
+        assertThrows(IllegalArgumentException.class, () -> new Game(2, -1));
         assertThrows(IllegalArgumentException.class, () -> new Game(0, 0));
     }
 

@@ -6,6 +6,7 @@ import jquanta.maths.exercises.level3.APublicSecret.Secret;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigInteger;
+import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -53,6 +54,23 @@ public class APublicSecretTest {
         for (String text : new String[] {"Meet me at the windmill", "één", " spaces ", "漢字"}) {
             Secret secret = keys.forEverybody().lock(APublicSecret.toNumber(text));
             assertEquals(text, APublicSecret.toText(keys.forYou().open(secret)));
+        }
+    }
+
+    /**
+     * With 8 bits, both primes have 4 bits: 11 or 13. So half of the time they are the same, and random must try again. This
+     * random always begins in the same way: twice 11 and 11, and then 13 and 11.
+     */
+    @Test
+    public void testRandomTriesAgainWithTheSamePrimeTwice() throws NoSuchAlgorithmException {
+        SecureRandom sameEveryTime = SecureRandom.getInstance("SHA1PRNG");
+        sameEveryTime.setSeed(2);
+        Keys tiny = Keys.random(8, sameEveryTime);
+
+        assertEquals(number(143), tiny.forEverybody().product());
+        assertEquals(number(65537), tiny.forEverybody().power());
+        for (int message = 0; message < 143; message++) {
+            assertEquals(number(message), tiny.forYou().open(tiny.forEverybody().lock(number(message))));
         }
     }
 

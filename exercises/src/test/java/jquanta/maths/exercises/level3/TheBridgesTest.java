@@ -64,6 +64,20 @@ public class TheBridgesTest {
     }
 
     @Test
+    public void testOtherSide() {
+        Bridge bridge = new Bridge("1", NORTH, ISLAND);
+        assertEquals(ISLAND, bridge.otherSide(NORTH));
+        assertEquals(NORTH, bridge.otherSide(ISLAND));
+        assertThrows(IllegalArgumentException.class, () -> bridge.otherSide(SOUTH));
+    }
+
+    @Test
+    public void testNoBridgesAtAll() {
+        // Without bridges there is no land that you can't reach
+        assertTrue(isConnected(Set.of()));
+    }
+
+    @Test
     public void testEulerIsRightForRandomCities() {
         Random random = new Random(1);
         List<Land> lands = List.of(NORTH, SOUTH, ISLAND, EAST, new Land("west"));

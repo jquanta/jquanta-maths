@@ -16,6 +16,8 @@ public class SecretMessagesTest {
         assertEquals('A', move('X', new Key(3)));
         assertEquals('Y', move('Z', new Key(25)));
         assertEquals('!', move('!', new Key(3)));
+        // Only capital letters move: small letters stay as they are
+        assertEquals('a', move('a', new Key(3)));
     }
 
     @Test
