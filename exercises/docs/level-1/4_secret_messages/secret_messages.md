@@ -39,7 +39,8 @@ With key 0, nothing happens, so it's not a secret. Key 26 brings every letter ba
 ```java
 Key {
     if (places < 1 || places >= LETTERS) {
-        throw new IllegalArgumentException("Not a useful key: " + places);
+        throw new IllegalArgumentException(
+                "Not a useful key: " + places);
     }
 }
 ```
