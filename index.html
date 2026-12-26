@@ -81,6 +81,7 @@ is between 0 and 1, not 4.0</code></pre>
     <button role="tab" id="tab-1" aria-controls="level-1">Level 1 <span>age 13+</span></button>
     <button role="tab" id="tab-2" aria-controls="level-2">Level 2 <span>age 15+</span></button>
     <button role="tab" id="tab-3" aria-controls="level-3">Level 3 <span>age 17+</span></button>
+    <button role="tab" id="tab-color" aria-controls="color">Color <span>age 13+</span></button>
   </div>
 
   <section class="level" id="level-1" role="tabpanel" aria-labelledby="tab-1">
@@ -115,6 +116,19 @@ is between 0 and 1, not 4.0</code></pre>
   </ol>
   </section>
 
+  <section class="level" id="color" role="tabpanel" aria-labelledby="tab-color">
+  <p class="text"><strong>Color.</strong> Seven exercises about one subject, because a color is really a few numbers. The first one is for level 1, the next three are for level 2, and the last three are for level 3. Do them in this order: each one uses what you made before.</p>
+  <ol class="cards">
+    <li><a href="exercises/docs/color/1_light_and_paint/light_and_paint.html"><img src="exercises/docs/color/1_light_and_paint/light_paint.svg" alt=""><h3>1. Light and paint</h3></a><p>Red and green light make yellow, but red and green paint make brown. Why?</p><p class="about">About adding and multiplying colors, for screens and printers. Age 13+</p></li>
+    <li><a href="exercises/docs/color/2_can_you_read_this/can_you_read_this.html"><img src="exercises/docs/color/2_can_you_read_this/signs.svg" alt=""><h3>2. Can you read this?</h3></a><p>Can everybody read this sign? Can you calculate that?</p><p class="about">About the light of a screen, and contrast. Age 15+</p></li>
+    <li><a href="exercises/docs/color/3_one_in_twelve/one_in_twelve.html"><img src="exercises/docs/color/3_one_in_twelve/one_in_twelve.svg" alt=""><h3>3. One in twelve</h3></a><p>For one in twelve men, this chart is hard to read. How can you see what they see?</p><p class="about">About color blindness, and a matrix. Age 15+</p></li>
+    <li><a href="exercises/docs/color/4_the_map_that_lies/the_map_that_lies.html"><img src="exercises/docs/color/4_the_map_that_lies/rainbow_hill.svg" alt=""><h3>4. The map that lies</h3></a><p>The hill is perfectly smooth. So why do you see rings on the map?</p><p class="about">About the distance between two colors. Age 15+</p></li>
+    <li><a href="exercises/docs/color/5_a_cozy_lamp/a_cozy_lamp.html"><img src="exercises/docs/color/5_a_cozy_lamp/two_rooms.svg" alt=""><h3>5. A cozy lamp</h3></a><p>Why is the light at home cozy, and the light in an office harsh?</p><p class="about">About the temperature of light, and what your eyes make of it. Age 17+</p></li>
+    <li><a href="exercises/docs/color/6_the_same_orange/the_same_orange.html"><img src="exercises/docs/color/6_the_same_orange/three_vests.svg" alt=""><h3>6. The same orange</h3></a><p>No machine makes the same color twice. When is it good enough?</p><p class="about">About differences, chance, and copies of copies. Age 17+</p></li>
+    <li><a href="exercises/docs/color/7_a_smaller_photo/a_smaller_photo.html"><img src="exercises/docs/color/7_a_smaller_photo/smaller.svg" alt=""><h3>7. A smaller photo</h3></a><p>You throw away nine tenths of a photo, and nobody notices. How?</p><p class="about">About how JPEG works, with waves and rounding. Age 17+</p></li>
+  </ol>
+  </section>
+
   <h2 id="chart">Draw your own chart</h2>
   <div class="two">
     <div>
@@ -128,7 +142,7 @@ chart.addPoint("Twice as many", week, coins);
 
 // 3. Show the chart
 chart.show();</code></pre>
-      <p><a href="exercises/docs/charts_and_drawings.html">Read how to make charts and drawings</a>, with complete examples. With <code>SimpleDrawing</code>, you draw shapes, such as a star.</p>
+      <p><a href="exercises/docs/charts_and_drawings.html">Read how to make charts and drawings</a>, with complete examples. With <code>SimpleDrawing</code>, you draw shapes, such as a star. And with <code>SimplePicture</code>, you choose the color of every pixel.</p>
     </div>
     <a href="exercises/docs/charts_and_drawings.html"><img class="chart" src="exercises/docs/chart_example.png" alt="A chart with a flat line at 20 coins, and a line that goes up faster and faster, to 64 coins in week 7"></a>
   </div>
@@ -148,11 +162,16 @@ chart.show();</code></pre>
 Probability once = six.atLeastOnce(4);
 
 System.out.println(once);</code></pre>
-      <p>The answer is 51.8%, so a bit more than a half. The library is small: you get a type from it after you made it yourself in an exercise. It is part of <a href="https://github.com/jquanta/jquanta-common">JQuanta Common</a>, which all subjects share.</p>
+      <p>The answer is 51.8%, so a bit more than a half. The library is small: you get a type from it after you made it yourself in an exercise. The types for chance and numbers are part of <a href="https://github.com/jquanta/jquanta-common">JQuanta Common</a>, which all subjects share.</p>
+      <p>For a color, there are many types, because there are many ways to write one down. If you mix them up, Java tells you.</p>
     </div>
     <dl>
       <dt>Chance</dt><dd><code>Probability</code>: never less than 0%, and never more than 100%</dd>
       <dt>Numbers</dt><dd><code>Fraction</code>: 1/10 + 2/10 is exactly 3/10, and not 0.30000000000000004</dd>
+      <dt>Colors on a screen</dt><dd><code>Rgb</code>, <code>LinearRgb</code>: the steps of the screen, and the real amount of light</dd>
+      <dt>Other ways to write a color</dt><dd><code>Hsl</code>, <code>Cmyk</code>, <code>YCbCr</code>: for people, for printers and for photos</dd>
+      <dt>Colors for your eyes</dt><dd><code>Oklab</code>, <code>Lab</code>, <code>DeltaE</code>: how different two colors look</dd>
+      <dt>Light</dt><dd><code>Luminance</code>, <code>ContrastRatio</code>, <code>Kelvin</code>: how bright it is, if you can read it, and how warm it looks</dd>
     </dl>
   </div>
 

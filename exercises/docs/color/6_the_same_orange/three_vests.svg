@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Three factories, each with an orange safety vest. The three colors are almost, but not exactly, the same.">
+
+  <rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+  <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="bold">Three factories, one orange</text>
+  <path d="M80 172 V122 L110 140 V122 L140 140 V122 L170 140 V84 H194 V122 H220 V172 Z" fill="#59616d"/>
+  <rect x="94" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <rect x="126" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <rect x="158" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <rect x="190" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <path d="M88 210 L116 200 C124 226 176 226 184 200 L212 210 L204 250 L208 336 L92 336 L96 250 Z" fill="#fe7626"/>
+  <path d="M150 222 V336" fill="none" stroke="#404040" stroke-width="2"/>
+  <rect x="93" y="268" width="114" height="15" fill="#d5dae1"/>
+  <rect x="93" y="304" width="114" height="15" fill="#d5dae1"/>
+  <path d="M330 172 V122 L360 140 V122 L390 140 V122 L420 140 V84 H444 V122 H470 V172 Z" fill="#59616d"/>
+  <rect x="344" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <rect x="376" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <rect x="408" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <rect x="440" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <path d="M338 210 L366 200 C374 226 426 226 434 200 L462 210 L454 250 L458 336 L342 336 L346 250 Z" fill="#ff7016"/>
+  <path d="M400 222 V336" fill="none" stroke="#404040" stroke-width="2"/>
+  <rect x="343" y="268" width="114" height="15" fill="#d5dae1"/>
+  <rect x="343" y="304" width="114" height="15" fill="#d5dae1"/>
+  <path d="M580 172 V122 L610 140 V122 L640 140 V122 L670 140 V84 H694 V122 H720 V172 Z" fill="#59616d"/>
+  <rect x="594" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <rect x="626" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <rect x="658" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <rect x="690" y="150" width="16" height="12" fill="#f4f7fb"/>
+  <path d="M588 210 L616 200 C624 226 676 226 684 200 L712 210 L704 250 L708 336 L592 336 L596 250 Z" fill="#f96a35"/>
+  <path d="M650 222 V336" fill="none" stroke="#404040" stroke-width="2"/>
+  <rect x="593" y="268" width="114" height="15" fill="#d5dae1"/>
+  <rect x="593" y="304" width="114" height="15" fill="#d5dae1"/>
+  <text x="400" y="386" text-anchor="middle">Which one do we send back?</text>
+
+</svg>
