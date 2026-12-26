@@ -1,13 +1,12 @@
 # Charts and drawings
 
-**A picture often shows you more than a list of numbers. There are two ways to make one, and both take three steps: create it, add points, show it.**
+**A picture often shows you more than a list of numbers. There are three ways to make one, and all of them take three steps: create it, add something, show it.**
 
-| | `SimpleChart` | `SimpleDrawing` |
+| | Use it for | You see |
 |---|---|---|
-| **Use it for** | Numbers that you want to compare | Shapes |
-| **Example** | How a chance grows with the number of people | A star, or thousands of dots |
-| **You see** | Two axes with numbers | Only your lines and dots |
-| **Scale** | Fills the window, so a circle can look like an egg | The same in both directions, so a circle stays round |
+| `SimpleChart` | Numbers that you want to compare, such as how a chance grows with the number of people | Two axes with numbers. It fills the window, so a circle can look like an egg |
+| `SimpleDrawing` | Shapes, such as a star, or thousands of dots | Only your lines and dots. A circle stays round |
+| `SimplePicture` | Colors, such as a sunset or a photo | Colors, words and pictures, next to each other. Each one keeps its shape |
 
 ## A chart
 
@@ -107,6 +106,45 @@ public class DrawingExample {
 - Every name gets its own color. The first one is red, then blue, green, purple and orange.
 - You don't choose how large it is. Your drawing always fits in the window.
 
+## A picture with your own colors
+
+With `SimplePicture`, you choose the color of everything. You need it for the exercises about color. Call this class `PictureExample`:
+
+```java
+package jquanta.maths.exercises;
+
+import jquanta.maths.color.Rgb;
+import jquanta.maths.color.SimplePicture;
+
+public class PictureExample {
+
+    public static void main(String[] args) {
+        // 1. Create the picture
+        SimplePicture picture = new SimplePicture("An evening");
+
+        // 2. Add colors, words, and pictures made of pixels
+        picture.addColor("The sun", 255, 200, 80);
+        picture.addText("Good night", Rgb.of("#ffd100"),
+                Rgb.of("#1b2a5c"));
+        picture.addPixels("The sky", 300, 200, (x, y) -> {
+            boolean sun = Math.hypot(x - 150, y - 150) < 30;
+            return sun
+                    ? new Rgb(255, 200, 80)
+                    : new Rgb(40 + y, 50 + y / 3, 120 - y / 3);
+        });
+
+        // 3. Show the picture
+        picture.show();
+    }
+}
+```
+
+![Three pictures: the yellow color of the sun, the words Good night in yellow on dark blue, and an orange sky with a sun](picture_example.png)
+
+- A color is three numbers from 0 to 255: how much red, green and blue. `Rgb.of("#ffd100")` reads a color as you find it on websites.
+- `addPixels` wants a name, a width and a height. After that, you tell the color of every pixel. *x* goes to the right, and *y* goes **down**, so (0, 0) is the corner at the top left.
+- Everything that you add gets its own place in the window.
+
 ## It doesn't work!
 
 <details>
@@ -141,3 +179,4 @@ Points with the same name are all connected, also if you meant to start somewher
 
 - **A chart:** [The same birthday](level-1/2_the_same_birthday/the_same_birthday.md) and [Is the test right?](level-2/3_is_the_test_right/is_the_test_right.md)
 - **A drawing:** [Draw a star](level-1/5_draw_a_star/draw_a_star.md) and [Find pi with random dots](level-2/4_find_pi/find_pi.md)
+- **A picture:** all exercises about color, such as [Light and paint](color/1_light_and_paint/light_and_paint.md)

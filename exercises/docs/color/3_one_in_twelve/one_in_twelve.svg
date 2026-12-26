@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="A chart with a red, an orange and a green bar, and the same chart as somebody without long cones sees it: three bars in dark yellow. Below are twelve people, and one of them is orange.">
+
+  <rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+  <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="bold">The same chart, for two people</text>
+  <rect x="70" y="72" width="300" height="190" rx="8" fill="#ffffff" stroke="#c9d1dc" stroke-width="2"/>
+  <path d="M110 92 V236 H346" fill="none" stroke="#59616d" stroke-width="3"/>
+  <rect x="132" y="166" width="48" height="68" fill="#d62728"/>
+  <rect x="202" y="111" width="48" height="123" fill="#ff7f0e"/>
+  <rect x="272" y="138" width="48" height="96" fill="#2ca02c"/>
+  <rect x="430" y="72" width="300" height="190" rx="8" fill="#ffffff" stroke="#c9d1dc" stroke-width="2"/>
+  <path d="M470 92 V236 H706" fill="none" stroke="#59616d" stroke-width="3"/>
+  <rect x="492" y="166" width="48" height="68" fill="#53532a"/>
+  <rect x="562" y="111" width="48" height="123" fill="#949414"/>
+  <rect x="632" y="138" width="48" height="96" fill="#98982a"/>
+  <circle cx="98" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M76 366 C76 334 84 322 98 322 C112 322 120 334 120 366 Z" fill="#8a94a3"/>
+  <circle cx="153" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M131 366 C131 334 139 322 153 322 C167 322 175 334 175 366 Z" fill="#8a94a3"/>
+  <circle cx="208" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M186 366 C186 334 194 322 208 322 C222 322 230 334 230 366 Z" fill="#8a94a3"/>
+  <circle cx="263" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M241 366 C241 334 249 322 263 322 C277 322 285 334 285 366 Z" fill="#8a94a3"/>
+  <circle cx="318" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M296 366 C296 334 304 322 318 322 C332 322 340 334 340 366 Z" fill="#8a94a3"/>
+  <circle cx="373" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M351 366 C351 334 359 322 373 322 C387 322 395 334 395 366 Z" fill="#8a94a3"/>
+  <circle cx="428" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M406 366 C406 334 414 322 428 322 C442 322 450 334 450 366 Z" fill="#8a94a3"/>
+  <circle cx="483" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M461 366 C461 334 469 322 483 322 C497 322 505 334 505 366 Z" fill="#8a94a3"/>
+  <circle cx="538" cy="302" r="15" fill="#d98200"/>
+  <path d="M516 366 C516 334 524 322 538 322 C552 322 560 334 560 366 Z" fill="#d98200"/>
+  <circle cx="593" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M571 366 C571 334 579 322 593 322 C607 322 615 334 615 366 Z" fill="#8a94a3"/>
+  <circle cx="648" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M626 366 C626 334 634 322 648 322 C662 322 670 334 670 366 Z" fill="#8a94a3"/>
+  <circle cx="703" cy="302" r="15" fill="#8a94a3"/>
+  <path d="M681 366 C681 334 689 322 703 322 C717 322 725 334 725 366 Z" fill="#8a94a3"/>
+  <text x="400" y="398" text-anchor="middle">One in twelve men sees red and green differently</text>
+
+</svg>

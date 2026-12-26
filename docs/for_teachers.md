@@ -1,6 +1,6 @@
 # For teachers: choose a maths exercise
 
-**Fourteen exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
+**Twenty-one exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -16,7 +16,7 @@ Several exercises first try something many thousands of times, and then ask for 
 
 ## Choose an exercise
 
-Short on time? After the step in the last column, students have the answer to the main question. Some of the Java in the table comes later, such as the recursion in The game that stopped and the interface in Find pi.
+Short on time? After the step in the last column, students have the answer to the main question. Some of the Java in the table comes later, such as the recursion in The game that stopped and the interface in Find pi. Seven exercises about color have [their own table](#color-one-subject-for-all-ages).
 
 ### Level 1: from about 13 years old
 
@@ -47,6 +47,20 @@ Short on time? After the step in the last column, students have the answer to th
 | [1. The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md) | Graphs, a proof that something is impossible | Sets, recursion, testing one method with another | Step 3 |
 | [2. A secret that everybody may see](../exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | Prime numbers, powers, modular arithmetic | Very large numbers, two types that you can't mix up | Step 4 |
 
+### Color: one subject for all ages
+
+These seven belong together, and also fit in a lesson about art, physics or computer science. Later ones use types from earlier ones, but the library has those as well, so students can start anywhere.
+
+| Exercise | Level | Maths | Java | Stop after |
+|---|---|---|---|---|
+| [1. Light and paint](../exercises/docs/color/1_light_and_paint/light_and_paint.md) | 1 | Adding, multiplying, parts between 0 and 1 | A type with methods that give back a new one | Step 4 |
+| [2. Can you read this?](../exercises/docs/color/2_can_you_read_this/can_you_read_this.md) | 2 | Powers, ratios | Two types that you can't mix up, a list | Step 5 |
+| [3. One in twelve](../exercises/docs/color/3_one_in_twelve/one_in_twelve.md) | 2 | A matrix, comparing all pairs | A type in a type, a `Map`, a loop in a loop | Step 4 |
+| [4. The map that lies](../exercises/docs/color/4_the_map_that_lies/the_map_that_lies.md) | 2 | Pythagoras in three directions, a straight line between two points | An interface, a lambda | Step 5 |
+| [5. A cozy lamp](../exercises/docs/color/5_a_cozy_lamp/a_cozy_lamp.md) | 3 | Powers of *e*, adding up small pieces, three equations with three unknowns | Methods as values, default methods | Step 4 |
+| [6. The same orange](../exercises/docs/color/6_the_same_orange/the_same_orange.md) | 3 | Distances, chance, why "looks the same" isn't transitive | Simulation, `equals` and its promise | Step 4 |
+| [7. A smaller photo](../exercises/docs/color/7_a_smaller_photo/a_smaller_photo.md) | 3 | A matrix, averages, cosines, rounding | Bytes, arrays in arrays | Step 3 |
+
 **They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Three doors: it starts with an empty file, but the page helps with every step. In The same birthday, the methods are there already, and students only fill them in.
 
 **Do these first:** it helps to do
@@ -55,6 +69,8 @@ Short on time? After the step in the last column, students have the answer to th
 - A computer that can't add before The game that stopped
 - The game that stopped before The bridges of Königsberg, if recursion is new
 - Secret messages before A secret that everybody may see
+- Light and paint before Can you read this?
+- One in twelve before The map that lies, and The map that lies before the three of level 3
 
 ## Do it for real
 
@@ -72,8 +88,17 @@ Short on time? After the step in the last column, students have the answer to th
 | Rabbits and foxes | Find the tops in the real chart of hare and lynx furs, and count the years between them | The chart on the page about the Hudson Bay furs (see the sources) |
 | The bridges of Königsberg | Walk over the bridges | Chalk |
 | A secret that everybody may see | Send something in a box with an open padlock that only the other one can unlock | A box, a padlock with a key |
+| Light and paint | Shine two lamps with colored plastic on one white wall. Then mix the same two colors of paint | Two lamps, colored plastic, paint |
+| Can you read this? | Hang signs in the hall, and find out from how far you can read each of them | Printed signs, a tape measure |
+| One in twelve | Print a chart in black and white. What can you still read? | A printer |
+| The map that lies | Look for a sharp border on today's weather map, and find out how large the difference really is | A weather map |
+| A cozy lamp | Look at the same tomato under different lamps | Lamps, tomatoes |
+| The same orange | One student mixes a color, the next one copies it, and so on. Compare the first and the last | Paint, paper |
+| A smaller photo | Save one photo with three qualities, and let others put them in order | A computer |
 
 **Take care:** a birthday is personal, so let students decide if they want to share theirs. The illness in Is the test right? is invented, but somebody in your class may be waiting for a real result. And play for counters, not for money.
+
+In a class of 25, there is probably somebody who is color-blind, and they may not know it. So never test anybody in front of the others, and tell that One in twelve is not a medical test. If a student has questions about their own eyes, an optician can test them. For somebody who sees little difference between red and green, the exercises about color still work, because the program gives the numbers as well.
 
 ## Questions to discuss
 
@@ -83,12 +108,16 @@ Short on time? After the step in the last column, students have the answer to th
 - **The same birthday, step 6:** why do you need 23 people for *any* two, but 253 others for *your* birthday?
 - **Is the test right?, step 3:** the test finds 80% of the ill people. Why is the answer only 7.5%?
 - **The game that stopped, step 1:** Pacioli's rule sounds fair. When does it go wrong?
+- **Light and paint, step 5:** is brown a color of the light, or something that your brain makes?
+- **A cozy lamp, step 6:** two lamps look exactly the same, and still they are different. What does that tell you about your eyes?
 
 **Can you trust the computer?**
 
 - **A computer that can't add, step 6:** what is worse, a program that stops, or one that goes on with a wrong answer?
 - **Dice that beat each other, step 4:** Java tells you which die is the best. Who made the mistake, Java or you? What else can't you put in order?
 - **Rabbits and foxes, step 4:** with big steps, the waves grow. How could you find out that this is a mistake, if nobody told you?
+- **The map that lies, step 5:** every number on the rainbow map is right. Can a map with only right numbers still lie?
+- **A smaller photo, step 5:** the program throws away most of the photo. When is that a bad idea?
 - **A secret that everybody may see, step 7:** the program works. Why should you still not use it for a real secret?
 
 **When are you really sure?**
@@ -97,13 +126,15 @@ Short on time? After the step in the last column, students have the answer to th
 - **Rabbits and foxes, step 6:** our waves take 9.8 years, and the real ones 9.6. Does that prove that the lynx cause the waves of the hares?
 - **Find pi, step 6:** Archimedes needs four steps, and a million dots do worse. When would you still choose the dots?
 - **Shuffle the cards, step 5:** after seven times, the cards look mixed. Does that prove it?
+- **Can you read this?, step 5:** a contrast of 4.49 isn't allowed, and 4.50 is. Is a rule like that fair? What would you do instead?
+- **The same orange, step 2:** two formulas choose a different winner. Which one is right, and how could you find out?
 - **The bridges of Königsberg, step 4:** hundreds of random cities agree with the rule. What does a proof give you that this doesn't?
 
 ## Solutions and tests
 
 The complete programs are on a separate branch on GitHub, with the name `solutions`.
 
-- [See the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level
+- [See the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level, and one for color
 - [See their tests](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises)
 - [Download everything with the solutions](https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip), to run them yourself
 

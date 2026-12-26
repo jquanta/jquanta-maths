@@ -18,11 +18,19 @@
 | [Rabbits and foxes](exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md) | 2 | Foxes eat rabbits. Why do both go up and down in waves? |
 | [The bridges of Königsberg](exercises/docs/level-3/1_the_bridges/the_bridges.md) | 3 | Can you cross every bridge exactly once? |
 | [A secret that everybody may see](exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | 3 | How can everybody send you a secret, if they all know your key? |
+| [Light and paint](exercises/docs/color/1_light_and_paint/light_and_paint.md) | Color, 1 | Red and green light make yellow, but red and green paint make brown. Why? |
+| [Can you read this?](exercises/docs/color/2_can_you_read_this/can_you_read_this.md) | Color, 2 | Can everybody read this sign? Can you calculate that? |
+| [One in twelve](exercises/docs/color/3_one_in_twelve/one_in_twelve.md) | Color, 2 | For one in twelve men, this chart is hard to read. How can you see what they see? |
+| [The map that lies](exercises/docs/color/4_the_map_that_lies/the_map_that_lies.md) | Color, 2 | The hill is perfectly smooth. So why do you see rings on the map? |
+| [A cozy lamp](exercises/docs/color/5_a_cozy_lamp/a_cozy_lamp.md) | Color, 3 | Why is the light at home cozy, and the light in an office harsh? |
+| [The same orange](exercises/docs/color/6_the_same_orange/the_same_orange.md) | Color, 3 | No machine makes the same color twice. When is it good enough? |
+| [A smaller photo](exercises/docs/color/7_a_smaller_photo/a_smaller_photo.md) | Color, 3 | You throw away nine tenths of a photo, and nobody notices. How? |
 
 - **Pages:** the homepage is `index.html`. There is also a page [for teachers](docs/for_teachers.md), and one about [charts and drawings](exercises/docs/charts_and_drawings.md).
 - **Start:** open `exercises/src/main/java/jquanta/maths/exercises/level1/ThreeDoors.java`. You need Java 25 or newer.
-- **Library:** [JQuanta Common](https://github.com/jquanta/jquanta-common) has the types that more than one exercise needs, such as `Probability` and `Fraction`. The rule is: you make a type yourself once, and after that you get it from the library. The folder `lib` is for types that only maths needs, and is still empty.
+- **Library:** [JQuanta Common](https://github.com/jquanta/jquanta-common) has the types that more than one exercise needs, such as `Probability` and `Fraction`. The rule is: you make a type yourself once, and after that you get it from the library. The folder `lib` has the types that only maths needs: the ones for color, such as `Rgb`, `Oklab` and `ContrastRatio`, and `SimplePicture` to draw them. It needs no other libraries.
 - **Solution:** on the branch `solutions`, with its tests.
+- **Photo:** the bird in A smaller photo is from [NASA](https://images.nasa.gov/details/KSC-00pp0154). We cut out a part and made it smaller. NASA has nothing to do with this project.
 - **After changing the text:** `sh exercises/docs/make-html.sh` makes the pages again. The homepage has no `.md` version, so change that one directly.
 
 Free to use, change and share under the [BSD 3-Clause license](LICENSE).
