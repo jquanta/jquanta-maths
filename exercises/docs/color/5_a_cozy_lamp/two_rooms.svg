@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="A living room in the warm light of a lamp with 2700 K, and an office desk in the cool light of a lamp with 4000 K.">
+  <defs><radialGradient id="warm"><stop offset="0" stop-color="#fff3cf"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient><clipPath id="l"><rect x="40" y="72" width="350" height="290" rx="10"/></clipPath><clipPath id="r"><rect x="410" y="72" width="350" height="290" rx="10"/></clipPath></defs>
+  <rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+  <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="bold">Two white lamps</text>
+  <rect x="40" y="72" width="350" height="290" rx="10" fill="#e9b778"/>
+  <circle cx="150" cy="196" r="150" fill="url(#warm)" clip-path="url(#l)"/>
+  <rect x="40" y="322" width="350" height="40" fill="#8a5a33" clip-path="url(#l)"/>
+  <rect x="147" y="205" width="6" height="120" fill="#5b3a20"/>
+  <rect x="122" y="320" width="56" height="8" rx="4" fill="#5b3a20"/>
+  <path d="M118 210 L182 210 L168 160 L132 160 Z" fill="#fff0c4"/>
+  <rect x="232" y="226" width="118" height="76" rx="18" fill="#a63f2b"/>
+  <rect x="216" y="252" width="30" height="68" rx="12" fill="#8c3221"/>
+  <rect x="336" y="252" width="30" height="68" rx="12" fill="#8c3221"/>
+  <rect x="240" y="276" width="102" height="34" rx="10" fill="#bb4e38"/>
+  <rect x="228" y="318" width="8" height="12" fill="#5b3a20"/>
+  <rect x="346" y="318" width="8" height="12" fill="#5b3a20"/>
+  <rect x="410" y="72" width="350" height="290" rx="10" fill="#dfe6ee"/>
+  <rect x="410" y="322" width="350" height="40" fill="#97a3b1" clip-path="url(#r)"/>
+  <path d="M500 96 H670 L740 322 H430 Z" fill="#ffffff" opacity=".65"/>
+  <rect x="558" y="72" width="4" height="16" fill="#59616d"/>
+  <rect x="608" y="72" width="4" height="16" fill="#59616d"/>
+  <rect x="494" y="86" width="182" height="14" rx="4" fill="#ffffff" stroke="#8a94a3" stroke-width="2"/>
+  <rect x="470" y="252" width="230" height="12" fill="#6d7a89"/>
+  <rect x="480" y="264" width="10" height="64" fill="#6d7a89"/>
+  <rect x="680" y="264" width="10" height="64" fill="#6d7a89"/>
+  <rect x="540" y="184" width="92" height="58" rx="5" fill="#2b323b"/>
+  <rect x="546" y="190" width="80" height="46" fill="#a9c7e6"/>
+  <rect x="581" y="242" width="10" height="10" fill="#2b323b"/>
+  <text x="215" y="394" text-anchor="middle">2700 K</text>
+  <text x="585" y="394" text-anchor="middle">4000 K</text>
+
+</svg>
