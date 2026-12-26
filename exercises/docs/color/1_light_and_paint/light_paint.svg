@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="On the left, red and green light on a dark wall make yellow where they overlap. On the right, red and green paint make brown.">
+  <defs><clipPath id="left"><circle cx="165" cy="240" r="82"/></clipPath></defs>
+  <rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+  <text x="400" y="44" text-anchor="middle" font-size="24" font-weight="bold">Red and green. What do you get?</text>
+  <rect x="40" y="70" width="350" height="300" rx="10" fill="#15171c"/>
+  <circle cx="165" cy="240" r="82" fill="#ff0000"/>
+  <circle cx="265" cy="240" r="82" fill="#00ff00"/>
+  <g clip-path="url(#left)">
+    <circle cx="265" cy="240" r="82" fill="#ffff00"/>
+  </g>
+  <g transform="translate(110 112) rotate(-22)"><rect x="-13" y="-34" width="26" height="30" rx="5" fill="#59616d"/><path d="M-13 -6 L13 -6 L20 12 L-20 12 Z" fill="#8a94a3"/><ellipse cx="0" cy="12" rx="20" ry="5" fill="#ff5a4a"/></g>
+  <g transform="translate(320 112) rotate(22)"><rect x="-13" y="-34" width="26" height="30" rx="5" fill="#59616d"/><path d="M-13 -6 L13 -6 L20 12 L-20 12 Z" fill="#8a94a3"/><ellipse cx="0" cy="12" rx="20" ry="5" fill="#5dff6a"/></g>
+  <text x="215" y="400" text-anchor="middle">Light</text>
+  <path d="M590 82 C700 78 768 140 764 222 C760 312 690 366 590 366 C480 366 414 306 414 224 C414 140 480 86 590 82 Z" fill="#ffffff" stroke="#c9d1dc" stroke-width="3"/>
+  <path d="M470 160 C490 128 548 126 566 156 C584 190 560 226 520 226 C478 228 452 194 470 160 Z" fill="#cc1a1a"/>
+  <path d="M622 150 C650 122 706 132 716 168 C724 206 694 232 656 226 C618 222 600 178 622 150 Z" fill="#1a8033"/>
+  <path d="M520 262 C546 232 640 232 664 262 C688 296 650 336 592 336 C534 336 496 298 520 262 Z" fill="#483924"/>
+  <path d="M540 206 C548 232 556 240 566 254" fill="none" stroke="#cc1a1a" stroke-width="16" stroke-linecap="round"/>
+  <path d="M648 206 C640 230 632 240 624 254" fill="none" stroke="#1a8033" stroke-width="16" stroke-linecap="round"/>
+  <text x="590" y="400" text-anchor="middle">Paint</text>
+
+</svg>

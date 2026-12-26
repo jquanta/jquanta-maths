@@ -11,5 +11,5 @@
 
     <artifactId>jquanta-maths</artifactId>
     <name>JQuanta Maths - library</name>
-    <description>For types that only maths needs. There are none yet. Needs no other libraries.</description>
+    <description>Types that only maths needs, such as colors that you cannot mix up. Needs no other libraries.</description>
 </project>
