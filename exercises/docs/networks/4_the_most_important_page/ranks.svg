@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Nine pages with arrows between them. The encyclopedia, the news and the videos are the largest">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">The larger, the more important</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8b949e"/></marker></defs>
+<path d="M337.1 188.2L259.3 164.1" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M339.1 246.1L254.1 301.3" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M252.3 176.6L330.1 200.7" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M135.5 190.3L110.4 213.2" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M257.3 152.5L535.5 162.6" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M117.6 225.6L142.7 202.6" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M637.5 214.3L676.5 254.9" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M540.3 179.9L468.9 197.8" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M688.6 247.4L649.7 206.7" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M259.2 314.7L344.2 259.5" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M173.2 311.1L122.1 281.9" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M584.3 339.4L458.9 254.7" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M616.5 340.7L672.9 308.8" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M600.0 331.1L600.0 229.5" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M408.4 113.8L405.9 144.2" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M427.7 101.5L539.5 142.7" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M408.8 356.1L404.4 285.9" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M422.7 361.0L556.7 212.8" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="400.0" cy="215.0" r="68.0" fill="#1f5fa8"/>
+<text x="400.0" y="221.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">Encyclopedia</text>
+<circle cx="190.0" cy="150.0" r="67.4" fill="#1f5fa8"/>
+<text x="190.0" y="156.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">News</text>
+<circle cx="215.0" cy="335.0" r="48.1" fill="#1f5fa8"/>
+<text x="215.0" y="341.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">School</text>
+<circle cx="75.0" cy="255.0" r="51.3" fill="#1f5fa8"/>
+<text x="75.0" y="261.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">Weather</text>
+<circle cx="600.0" cy="165.0" r="61.5" fill="#1f5fa8"/>
+<text x="600.0" y="171.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="17">Videos</text>
+<circle cx="715.0" cy="285.0" r="45.4" fill="#1f5fa8"/>
+<text x="715.0" y="291.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">Shop</text>
+<circle cx="600.0" cy="350.0" r="18.9" fill="#1f5fa8"/>
+<text x="626.0" y="356.0" text-anchor="start">Recipes</text>
+<circle cx="410.0" cy="95.0" r="18.9" fill="#c8452f"/>
+<text x="436.0" y="101.0" text-anchor="start">Cats</text>
+<circle cx="410.0" cy="375.0" r="18.9" fill="#c8452f"/>
+<text x="436.0" y="381.0" text-anchor="start">Dogs</text>
+</svg>
