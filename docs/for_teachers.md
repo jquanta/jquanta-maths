@@ -1,6 +1,6 @@
 # For teachers: choose a maths exercise
 
-**Twenty-seven exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
+**Twenty-nine exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
 
@@ -21,7 +21,7 @@ Several exercises first try something many thousands of times, and then ask for 
 
 ## What it covers
 
-The topics in this table are close to those of the [IB Diploma](https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf), because schools in many countries use it. Your own curriculum may put them in another order. An exercise shows one part of a topic, and doesn't replace a chapter. Networks, secret codes and color are extra: many schools don't teach them.
+The topics in this table are close to those of the [IB Diploma](https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf), because schools in many countries use it. Your own curriculum may put them in another order. An exercise shows one part of a topic, and doesn't replace a chapter. Networks, voting, secret codes and color are extra: many schools don't teach them.
 
 | Topic | Exercises | In the library |
 |---|---|---|
@@ -34,6 +34,7 @@ The topics in this table are close to those of the [IB Diploma](https://www.ibo.
 | Powers and ratios | [Light and paint](../exercises/docs/color/1_light_and_paint/light_and_paint.md), [Can you read this?](../exercises/docs/color/2_can_you_read_this/can_you_read_this.md) | `Rgb`, `Luminance`, `ContrastRatio` |
 | Matrices | [One in twelve](../exercises/docs/color/3_one_in_twelve/one_in_twelve.md), [A smaller photo](../exercises/docs/color/7_a_smaller_photo/a_smaller_photo.md) | `LinearRgb`, `YCbCr` |
 | Networks and proofs | [The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md) |  |
+| Voting, and what is fair | [Who won the vote?](../exercises/docs/level-2/8_who_won_the_vote/who_won_the_vote.md), [The best room](../exercises/docs/level-2/9_the_best_room/the_best_room.md) | `Tally`, `Seats`, `Ballots`, `SingleWinner`, `Condorcet`, `WeightedVote`, `RentDivision`, `AdjustedWinner` |
 | **Not yet** | Graphs of functions, quadratic equations, sequences, rules for derivatives and integrals, complex numbers |  |
 
 ## Choose an exercise
@@ -61,6 +62,8 @@ Short on time? After the step in the last column, students have the answer to th
 | [5. Shuffle the cards](../exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.md) | Counting orders, what random means | `enum`, very large numbers | Step 5 |
 | [6. How many teeth?](../exercises/docs/level-2/6_how_many_teeth/how_many_teeth.md) | Ratios, continued fractions | Two types that look the same, loops, lists | Step 4 |
 | [7. Rabbits and foxes](../exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md) | Rates of change, small steps in time, how mistakes grow | Your own type, loops, lists, charts | Step 4 |
+| [8. Who won the vote?](../exercises/docs/level-2/8_who_won_the_vote/who_won_the_vote.md) | Counting in five ways, a paradox | `enum`, loops in loops, `Optional`, a simulation | Step 5 |
+| [9. The best room](../exercises/docs/level-2/9_the_best_room/the_best_room.md) | Inequalities, trying all possibilities, fractions | Types that refuse mistakes, loops in loops | Step 4 |
 
 ### Level 3: from about 17 years old
 
@@ -121,6 +124,8 @@ These six also fit in a lesson about society, health or the news. Every number i
 | Shuffle the cards | Shuffle new cards three times, and look for the old order | A pack of cards |
 | How many teeth? | Count the teeth at the pedals and at the back wheel, and predict how often the wheel turns | A bicycle |
 | Rabbits and foxes | Find the tops in the real chart of hare and lynx furs, and count the years between them | The chart on the page about the Hudson Bay furs (see the sources) |
+| Who won the vote? | Vote about something real with five options, and count in all five ways. Decide first which one is the real one | Paper |
+| The best room | Three students divide 12 counters over three seats in the classroom: near the window, in the middle, at the door. Who sits where, and for how many counters? | Counters |
 | The bridges of Königsberg | Walk over the bridges | Chalk |
 | A secret that everybody may see | Send something in a box with an open padlock that only the other one can unlock | A box, a padlock with a key |
 | Light and paint | Shine two lamps with colored plastic on one white wall. Then mix the same two colors of paint | Two lamps, colored plastic, paint |
@@ -154,6 +159,7 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 
 - **The average income, step 3:** nine out of ten people are below average. Is the average wrong?
 - **Ask a thousand people, step 2:** why doesn't it matter how large the country is?
+- **Who won the vote?, step 5:** all five teachers counted without a mistake. So what did the students want?
 
 **Can you trust the computer?**
 
@@ -166,6 +172,7 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 
 - **The planes that came back, step 6:** which news did you see this week, where somebody is missing?
 - **Better or worse?, step 6:** the numbers can't tell you if you must split. What else do you need?
+- **The best room, step 6:** the library believes everything that Ann says. Can a computer be fair if people don't tell the truth?
 
 **When are you really sure?**
 
@@ -177,6 +184,7 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **The same orange, step 2:** two formulas choose a different winner. Which one is right, and how could you find out?
 - **Does the camera work?, step 4:** half of the dangerous roads get no camera, so that you can compare. Is that fair to the people who live there?
 - **Twenty tries, step 5:** a food has a p-value of 0.2%. Would you eat it? What would you want to know first?
+- **Who won the vote?, step 6:** why must you choose the way of counting *before* the vote?
 - **The bridges of Königsberg, step 4:** hundreds of random cities agree with the rule. What does a proof give you that this doesn't?
 
 ## Solutions and tests
