@@ -193,4 +193,4 @@ Only 6 has no star that you can draw in one go. You know the star with six point
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [Dice that beat each other](../../level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.md), the first exercise of level 2.
+**Next:** [When do you stop looking?](../6_when_do_you_stop_looking/when_do_you_stop_looking.md)
