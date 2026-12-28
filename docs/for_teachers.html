@@ -96,7 +96,7 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 <nav><a class="home" href="../index.html">← JQuanta Maths</a></nav>
 <h1 id="for-teachers-choose-a-maths-exercise">For teachers: choose a
 maths exercise</h1>
-<p><strong>Thirty-five exercises in which students discover maths by
+<p><strong>Forty-one exercises in which students discover maths by
 programming it. This page helps you choose one, prepare it and discuss
 it.</strong></p>
 <p><strong>Read first:</strong> <a href="https://jquanta.dev/docs/for_teachers.html">For teachers and
@@ -113,8 +113,8 @@ race</a> in JQuanta Physics. After that, do Three doors: it starts with
 an empty file, but the page helps with every step. In The same birthday,
 the methods are there already, and students only fill them in.</li>
 <li><strong>They know some Java:</strong> choose what fits your lesson.
-The exercises about color, statistics and networks can start
-anywhere.</li>
+The exercises about color, statistics, networks and information can
+start anywhere.</li>
 </ul>
 <h2 id="what-is-different-in-maths">What is different in maths</h2>
 <p>In the other subjects, Java checks the units. Maths mostly has no
@@ -131,8 +131,8 @@ an answer that is probably right, and one that you can prove.</p>
 <p>The topics in this table are close to those of the <a href="https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf">IB
 Diploma</a>, because schools in many countries use it. Your own
 curriculum may put them in another order. An exercise shows one part of
-a topic, and doesn&#39;t replace a chapter. Networks, voting, secret codes
-and color are extra: many schools don&#39;t teach them.</p>
+a topic, and doesn&#39;t replace a chapter. Networks, information, voting,
+secret codes and color are extra: many schools don&#39;t teach them.</p>
 <table>
 <thead>
 <tr>
@@ -225,6 +225,19 @@ cheapest cable</a></td>
 <code>PageRank</code>, <code>Centrality</code></td>
 </tr>
 <tr>
+<td>Information: logarithms, codes and mistakes</td>
+<td><a href="../exercises/docs/information/1_one_wrong_digit/one_wrong_digit.html">One
+wrong digit</a>, <a href="../exercises/docs/information/2_how_strong_is_a_password/how_strong_is_a_password.html">How
+strong is a password?</a>, <a href="../exercises/docs/information/3_twenty_questions/twenty_questions.html">Twenty
+questions</a>, <a href="../exercises/docs/information/4_one_dot_for_e/one_dot_for_e.html">One
+dot for E</a>, <a href="../exercises/docs/information/5_a_message_that_repairs_itself/a_message_that_repairs_itself.html">A
+message that repairs itself</a>, <a href="../exercises/docs/information/6_whispers_from_voyager/whispers_from_voyager.html">Whispers
+from Voyager</a></td>
+<td><code>Information</code>, <code>Distribution</code>,
+<code>Bits</code>, <code>HuffmanCode</code>, <code>NoisyChannel</code>,
+<code>RepetitionCode</code>, <code>HammingCode</code></td>
+</tr>
+<tr>
 <td>Voting, and what is fair</td>
 <td><a href="../exercises/docs/level-2/8_who_won_the_vote/who_won_the_vote.html">Who
 won the vote?</a>, <a href="../exercises/docs/level-2/9_the_best_room/the_best_room.html">The
@@ -246,9 +259,10 @@ derivatives and integrals, complex numbers</td>
 <p>Short on time? After the step in the last column, students have the
 answer to the main question. Some of the Java in the table comes later,
 such as the recursion in The game that stopped and the interface in Find
-pi. Seven exercises about <a href="#color-one-subject-for-all-ages">color</a>, six about <a href="#statistics-right-numbers-that-fool-you">statistics</a> and six
-about <a href="#networks-everything-is-connected">networks</a> have
-their own tables.</p>
+pi. Seven exercises about <a href="#color-one-subject-for-all-ages">color</a>, six about <a href="#statistics-right-numbers-that-fool-you">statistics</a>, six about
+<a href="#networks-everything-is-connected">networks</a> and six about
+<a href="#information-messages-that-arrive">information</a> have their
+own tables.</p>
 <h3 id="level-1-from-about-13-years-old">Level 1: from about 13 years
 old</h3>
 <table>
@@ -616,6 +630,77 @@ The cheapest cable</a></td>
 </tr>
 </tbody>
 </table>
+<h3 id="information-messages-that-arrive">Information: messages that
+arrive</h3>
+<p>These six also fit in a lesson about computer science, languages or
+biology. They are about three questions: how much is in a message, how
+small can you make it, and how do you protect it against mistakes? The
+bit is the unit in all of them. Students meet the logarithm as &quot;how
+often do you double?&quot;, so they don&#39;t need to know it before.</p>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Level</th>
+<th>Maths</th>
+<th>Java</th>
+<th>Stop after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../exercises/docs/information/1_one_wrong_digit/one_wrong_digit.html">1.
+One wrong digit</a></td>
+<td>1</td>
+<td>Remainders, prime numbers</td>
+<td>A loop over a <code>String</code>, a <code>record</code> that
+refuses mistakes, a <code>Set</code></td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/information/2_how_strong_is_a_password/how_strong_is_a_password.html">2.
+How strong is a password?</a></td>
+<td>1</td>
+<td>Counting possibilities, doubling, powers</td>
+<td>Methods, types with units</td>
+<td>Step 5</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/information/3_twenty_questions/twenty_questions.html">3.
+Twenty questions</a></td>
+<td>2</td>
+<td>Logarithms, chance, the mean</td>
+<td>A <code>Map</code> with lists, a chart</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/information/4_one_dot_for_e/one_dot_for_e.html">4.
+One dot for E</a></td>
+<td>2</td>
+<td>Trees, always taking the smallest</td>
+<td>A <code>sealed interface</code>, a <code>PriorityQueue</code>,
+recursion</td>
+<td>Step 5</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/information/5_a_message_that_repairs_itself/a_message_that_repairs_itself.html">5.
+A message that repairs itself</a></td>
+<td>3</td>
+<td>The binary system, a proof by trying everything</td>
+<td>Methods that get a method, a picture</td>
+<td>Step 5</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/information/6_whispers_from_voyager/whispers_from_voyager.html">6.
+Whispers from Voyager</a></td>
+<td>3</td>
+<td>Chance, what reliability costs</td>
+<td>An <code>interface</code> with several codes behind it, a
+simulation</td>
+<td>Step 5</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Do these first:</strong> it helps to do</p>
 <ul>
 <li>Three doors before The same birthday, and The same birthday before
@@ -630,6 +715,8 @@ the median is new</li>
 <li>Is the test right? before Twenty tries</li>
 <li>More friends than you before The airport that closes, because its
 popular students are the hubs</li>
+<li>Twenty questions before One dot for E, for the entropy, and A
+message that repairs itself before Whispers from Voyager</li>
 <li>One in twelve before The map that lies, and The map that lies before
 the three of level 3</li>
 </ul>
@@ -835,6 +922,42 @@ Then let some of them let go</td>
 possible. Which group needs the least?</td>
 <td>A map, pins, thread</td>
 </tr>
+<tr>
+<td>One wrong digit</td>
+<td>Everybody copies the ISBN of a book, and makes one mistake or none.
+Can the others find out, with only a pen?</td>
+<td>Books</td>
+</tr>
+<tr>
+<td>How strong is a password?</td>
+<td>Choose six words with dice, and invent a story to remember them. Who
+still knows them next week?</td>
+<td>Dice, a printed list of words</td>
+</tr>
+<tr>
+<td>Twenty questions</td>
+<td>Let the class guess a sentence letter by letter, and write the
+number of tries under every letter</td>
+<td>A board</td>
+</tr>
+<tr>
+<td>One dot for E</td>
+<td>Build the tree of the first names in your class with cards, from the
+bottom up</td>
+<td>Cards</td>
+</tr>
+<tr>
+<td>A message that repairs itself</td>
+<td>Draw the three circles. One student turns over a card while the
+others look away, and they find out which one</td>
+<td>Chalk, cards with 0 and 1</td>
+</tr>
+<tr>
+<td>Whispers from Voyager</td>
+<td>Whisper a row of zeros and ones across a noisy hall. Then do it
+again, and say everything three times</td>
+<td>A noisy hall</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Take care:</strong> a birthday is personal, so let students
@@ -842,8 +965,11 @@ decide if they want to share theirs. The illness in Is the test right?
 is invented, but somebody in your class may be waiting for a real
 result. And play for counters, not for money. In More friends than you,
 use invented friendships: never let a class count its own friends,
-because somebody may have none. In The average income, use invented
-incomes, and never ask what somebody has at home.</p>
+because somebody may have none. In How strong is a password?, nobody
+says or types a password that they really use, not even an old one. In
+One wrong digit, nobody uses a real card or bank account. In The average
+income, use invented incomes, and never ask what somebody has at
+home.</p>
 <p>In a class of 25, there is probably somebody who is color-blind, and
 they may not know it. So never test anybody in front of the others, and
 tell that One in twelve is not a medical test. If a student has
@@ -875,6 +1001,9 @@ fewer friends than their friends have. Is something wrong with
 them?</p></li>
 <li><p><strong>Close a road, step 3:</strong> everybody makes the best
 choice, and everybody is late. Who should solve that?</p></li>
+<li><p><strong>How strong is a password?, step 5:</strong> a website
+says that Summer2026! is strong. What does it look at, and what can it
+never see?</p></li>
 <li><p><strong>Ask a thousand people, step 2:</strong> why doesn&#39;t it
 matter how large the country is?</p></li>
 <li><p><strong>Who won the vote?, step 5:</strong> all five teachers
@@ -908,6 +1037,12 @@ search engine. Should it be secret how it chooses?</p></li>
 <li><p><strong>The best room, step 6:</strong> the library believes
 everything that Ann says. Can a computer be fair if people don&#39;t tell
 the truth?</p></li>
+<li><p><strong>Twenty questions, step 5:</strong> the program predicts
+letters that are completely random. How can you find out if a computer
+really learned something?</p></li>
+<li><p><strong>A message that repairs itself, step 4:</strong>
+sometimes, the receiver &quot;repairs&quot; something that was fine. Is that worse
+than doing nothing?</p></li>
 </ul>
 <p><strong>When are you really sure?</strong></p>
 <ul>
@@ -936,6 +1071,11 @@ grid, and nothing happened. Is it safe now?</li>
 <li><strong>The cheapest cable, step 6:</strong> a backup looks like a
 waste of money, until the day that you need it. Who should pay for
 it?</li>
+<li><strong>One wrong digit, step 6:</strong> the check says that the
+account is good. What do you know now, and what not?</li>
+<li><strong>Whispers from Voyager, step 5:</strong> Shannon proved that
+a code exists, and nobody knew one. What is a proof like that good
+for?</li>
 <li><strong>Who won the vote?, step 6:</strong> why must you choose the
 way of counting <em>before</em> the vote?</li>
 <li><strong>The bridges of Königsberg, step 4:</strong> hundreds of
@@ -945,7 +1085,7 @@ doesn&#39;t?</li>
 <h2 id="solutions-and-tests">Solutions and tests</h2>
 <p>The complete programs are on the branch <code>solutions</code>: <a href="https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises">see
 the solutions</a>, in a folder for each level, one for color, one for
-statistics and one for networks, <a href="https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises">see
+statistics, one for networks and one for information, <a href="https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises">see
 their tests</a>, or <a href="https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip">download
 everything</a> to run them yourself.</p>
 <p>There are no tests for students, because they choose their own names

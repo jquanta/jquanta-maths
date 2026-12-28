@@ -1,0 +1,4 @@
+# Where these texts come from
+
+- **`declaration_english.txt`, `declaration_dutch.txt` and `declaration_danish.txt`:** the [Universal Declaration of Human Rights](https://www.un.org/en/about-us/universal-declaration-of-human-rights) of the United Nations, from 1948. The United Nations asks everybody to [read and share it](https://www.un.org/en/node/46629), in more than 500 languages. We took the three texts from the package [udhr](https://www.npmjs.com/package/udhr) by Titus Wormer, version 6.0.0, which has them from the project UDHR in Unicode. We removed the HTML, and wrote every hyphen as a normal `-`.
+- **`plague.txt`:** the DNA of a small ring in the bacterium that causes the plague, *Yersinia pestis*. It is the plasmid pPCP1 of strain 91001, with number [NC_005816](https://www.ncbi.nlm.nih.gov/nuccore/NC_005816) in the database of the NCBI. We took it from the examples of [Biopython](https://biopython.org) 1.89, and only changed the length of the lines.
