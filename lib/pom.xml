@@ -11,5 +11,30 @@
 
     <artifactId>jquanta-maths</artifactId>
     <name>JQuanta Maths - library</name>
-    <description>Types that only maths needs, such as colors that you cannot mix up. Needs no other libraries.</description>
+    <description>Types that only maths needs, such as colors that you cannot mix up, and samples that know their unit.</description>
+
+    <!-- Only the package jquanta.maths.stats needs these. The colors need nothing -->
+    <dependencies>
+        <dependency>
+            <groupId>dev.jquanta</groupId>
+            <artifactId>jquanta-common</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.djunits</groupId>
+            <artifactId>djunits</artifactId>
+        </dependency>
+        <!-- They calculate, but you don't see them: no public method has one of their types -->
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-statistics-descriptive</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-statistics-distribution</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.apache.commons</groupId>
+            <artifactId>commons-statistics-inference</artifactId>
+        </dependency>
+    </dependencies>
 </project>
