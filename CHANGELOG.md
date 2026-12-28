@@ -6,7 +6,7 @@ Every version of JQuanta Maths, newest first. The version on top, with "Not rele
 
 Not released yet.
 
-Seven exercises about color, six about statistics, six about networks, six about information, two about voting and fair shares, and the first types that only maths needs.
+Seven exercises about color, six about statistics, six about networks, six about information, two about voting and fair shares, three about queues and the best choice, and the first types that only maths needs.
 
 ### The exercises
 
@@ -14,7 +14,8 @@ Seven exercises about color, six about statistics, six about networks, six about
 - Six new exercises about statistics: the mean and the median, polls, Simpson's paradox, survivorship bias, regression to the mean, and testing too many things. One is for level 1, four are for level 2 and one is for level 3.
 - Two new exercises for level 2: Who won the vote?, in which five ways to count the same votes give five winners, and The best room, about sharing the rent so that nobody is jealous.
 - Six new exercises about networks: why your friends have more friends than you, small worlds, a road that makes everybody late, PageRank, airports that close, and the cheapest cable. Two are for each level.
-- Six new exercises about information: check digits, the strength of a password, twenty questions, Huffman codes, messages that repair themselves, and the radio of Voyager. Two are for each level. There are 41 exercises now.
+- Six new exercises about information: check digits, the strength of a password, twenty questions, Huffman codes, messages that repair themselves, and the radio of Voyager. Two are for each level.
+- Three new exercises about queues and the best choice, one for each level: When do you stop looking?, about the moment to say yes, The best load, about a van with two limits and parcels on bikes, and The queue that explodes, about why a little busier can mean waiting twice as long. There are 44 exercises now.
 - The page about charts and drawings also explains `SimplePicture`.
 
 ### The website
@@ -30,6 +31,8 @@ Seven exercises about color, six about statistics, six about networks, six about
 - Elections and fair shares, in `jquanta.maths.voting`. `DivisorMethod` and `QuotaMethod` turn a `Tally` of votes into `Seats`, with the methods of D'Hondt, Sainte-Laguë, Hare, Droop, Huntington and Hill, and the one of Denmark. `SingleWinner`, `Condorcet` and `SingleTransferableVote` count `Ballots`. `WeightedVote` tells how much power each member has. `RentDivision` and `AdjustedWinner` share things without envy. If there is a tie, you get a `TieException`, and never a silent choice.
 - Networks, in `jquanta.maths.graphs`. A `Graph` tells how many steps it takes to get somewhere, and what falls apart if you take something away. In a `WeightedGraph`, every link has a `Length`, a `Duration` or another quantity, and it finds the shortest `Path` and the cheapest way to connect everything. `PageRank` and `Centrality` tell who is important.
 - Messages, in `jquanta.maths.information`. `Information` is an amount in bits, and a `Distribution` tells how much every symbol surprises you. A `HuffmanCode` makes `Bits` shorter. A `NoisyChannel` makes mistakes in them, and a `RepetitionCode` or a `HammingCode` repairs those.
+- Queues, in `jquanta.maths.queues`. A `WaitingLine` tells how long people wait, for one server or for hundreds. How often they come is a `Frequency`, and how long it takes to help them is a `Duration`.
+- The best choice, in `jquanta.maths.optimization`. A `LinearProgram` finds the most or the least, if there are limits. Every limit has its own unit, so you can't mix up kilograms and cubic meters.
 
 ### Uses
 

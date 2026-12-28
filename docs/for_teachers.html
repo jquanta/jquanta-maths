@@ -96,7 +96,7 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 <nav><a class="home" href="../index.html">← JQuanta Maths</a></nav>
 <h1 id="for-teachers-choose-a-maths-exercise">For teachers: choose a
 maths exercise</h1>
-<p><strong>Forty-one exercises in which students discover maths by
+<p><strong>Forty-four exercises in which students discover maths by
 programming it. This page helps you choose one, prepare it and discuss
 it.</strong></p>
 <p><strong>Read first:</strong> <a href="https://jquanta.dev/docs/for_teachers.html">For teachers and
@@ -131,8 +131,9 @@ an answer that is probably right, and one that you can prove.</p>
 <p>The topics in this table are close to those of the <a href="https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf">IB
 Diploma</a>, because schools in many countries use it. Your own
 curriculum may put them in another order. An exercise shows one part of
-a topic, and doesn&#39;t replace a chapter. Networks, information, voting,
-secret codes and color are extra: many schools don&#39;t teach them.</p>
+a topic, and doesn&#39;t replace a chapter. Networks, information, queues,
+voting, secret codes and color are extra: many schools don&#39;t teach
+them.</p>
 <table>
 <thead>
 <tr>
@@ -172,7 +173,8 @@ same birthday</a>, <a href="../exercises/docs/level-2/1_dice_that_beat_each_othe
 that beat each other</a>, <a href="../exercises/docs/level-2/2_the_game_that_stopped/the_game_that_stopped.html">The
 game that stopped</a>, <a href="../exercises/docs/level-2/3_is_the_test_right/is_the_test_right.html">Is
 the test right?</a>, <a href="../exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.html">Shuffle
-the cards</a></td>
+the cards</a>, <a href="../exercises/docs/level-1/6_when_do_you_stop_looking/when_do_you_stop_looking.html">When
+do you stop looking?</a></td>
 <td><code>Probability</code>, from JQuanta Common</td>
 </tr>
 <tr>
@@ -236,6 +238,18 @@ from Voyager</a></td>
 <td><code>Information</code>, <code>Distribution</code>,
 <code>Bits</code>, <code>HuffmanCode</code>, <code>NoisyChannel</code>,
 <code>RepetitionCode</code>, <code>HammingCode</code></td>
+</tr>
+<tr>
+<td>Inequalities, and the best choice</td>
+<td><a href="../exercises/docs/level-2/10_the_best_load/the_best_load.html">The
+best load</a></td>
+<td><code>LinearProgram</code></td>
+</tr>
+<tr>
+<td>Queues</td>
+<td><a href="../exercises/docs/level-3/3_the_queue_that_explodes/the_queue_that_explodes.html">The
+queue that explodes</a></td>
+<td><code>WaitingLine</code></td>
 </tr>
 <tr>
 <td>Voting, and what is fair</td>
@@ -308,6 +322,13 @@ Secret messages</a></td>
 a star</a></td>
 <td>Angles, simplifying fractions. Sine and cosine are given</td>
 <td>A loop, a type with methods that give back a new one</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-1/6_when_do_you_stop_looking/when_do_you_stop_looking.html">6.
+When do you stop looking?</a></td>
+<td>Chance, choosing between two goals</td>
+<td>A type that keeps a secret, a list, a simulation</td>
 <td>Step 4</td>
 </tr>
 </tbody>
@@ -388,6 +409,13 @@ The best room</a></td>
 <td>Types that refuse mistakes, loops in loops</td>
 <td>Step 4</td>
 </tr>
+<tr>
+<td><a href="../exercises/docs/level-2/10_the_best_load/the_best_load.html">10.
+The best load</a></td>
+<td>Inequalities, straight lines, corners</td>
+<td>Types with units, loops in loops, a list of lists</td>
+<td>Step 4</td>
+</tr>
 </tbody>
 </table>
 <h3 id="level-3-from-about-17-years-old">Level 3: from about 17 years
@@ -415,6 +443,13 @@ A secret that everybody may see</a></td>
 <td>Prime numbers, powers, modular arithmetic</td>
 <td>Very large numbers, two types that you can&#39;t mix up</td>
 <td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/level-3/3_the_queue_that_explodes/the_queue_that_explodes.html">3.
+The queue that explodes</a></td>
+<td>Exponential distribution, a balance, a geometric series</td>
+<td>A simulation, types with units</td>
+<td>Step 3</td>
 </tr>
 </tbody>
 </table>
@@ -705,7 +740,11 @@ simulation</td>
 <ul>
 <li>Three doors before The same birthday, and The same birthday before
 Is the test right?</li>
+<li>The same birthday before When do you stop looking?, because its page
+helps more with the first simulation</li>
 <li>A computer that can&#39;t add before The game that stopped</li>
+<li>When do you stop looking? before The queue that explodes, if a
+simulation is new</li>
 <li>The game that stopped before The bridges of Königsberg, if recursion
 is new</li>
 <li>Secret messages before A secret that everybody may see</li>
@@ -750,6 +789,13 @@ up the results of the whole class</td>
 <td>Draw a star</td>
 <td>Be the turtle: somebody calls out the steps and the turns</td>
 <td>Chalk, a large floor</td>
+</tr>
+<tr>
+<td>When do you stop looking?</td>
+<td>Let one student write twenty different numbers on cards, as strange
+and as large as they like. Turn them over one by one. Another student
+says stop, and wants the highest one</td>
+<td>Cards</td>
 </tr>
 <tr>
 <td>Dice that beat each other</td>
@@ -799,6 +845,12 @@ many counters?</td>
 <td>Counters</td>
 </tr>
 <tr>
+<td>The best load</td>
+<td>Give each group the same box, and things that are heavy or large.
+Which group brings the most points, without breaking a limit?</td>
+<td>A box, a kitchen scale</td>
+</tr>
+<tr>
 <td>The bridges of Königsberg</td>
 <td>Walk over the bridges</td>
 <td>Chalk</td>
@@ -808,6 +860,12 @@ many counters?</td>
 <td>Send something in a box with an open padlock that only the other one
 can unlock</td>
 <td>A box, a padlock with a key</td>
+</tr>
+<tr>
+<td>The queue that explodes</td>
+<td>Count for a quarter of an hour how many people come to the canteen,
+and how many are waiting. Is Little&#39;s law right?</td>
+<td>A stopwatch</td>
 </tr>
 <tr>
 <td>Light and paint</td>
@@ -989,6 +1047,11 @@ birthday?</p></li>
 of the ill people. Why is the answer only 7.5%?</p></li>
 <li><p><strong>The game that stopped, step 1:</strong> Pacioli&#39;s rule
 sounds fair. When does it go wrong?</p></li>
+<li><p><strong>When do you stop looking?, step 6:</strong> you can go
+for the very best, or for a good one. Which of the two would you choose
+for a room? And for a friend?</p></li>
+<li><p><strong>The queue that explodes, step 3:</strong> the cashier has
+nothing to do for 20% of the time. Is that a waste?</p></li>
 <li><p><strong>Light and paint, step 5:</strong> is brown a color of the
 light, or something that your brain makes?</p></li>
 <li><p><strong>A cozy lamp, step 6:</strong> two lamps look exactly the
@@ -1037,6 +1100,8 @@ search engine. Should it be secret how it chooses?</p></li>
 <li><p><strong>The best room, step 6:</strong> the library believes
 everything that Ann says. Can a computer be fair if people don&#39;t tell
 the truth?</p></li>
+<li><p><strong>The best load, step 5:</strong> the computer found the
+most meals. What did nobody tell it?</p></li>
 <li><p><strong>Twenty questions, step 5:</strong> the program predicts
 letters that are completely random. How can you find out if a computer
 really learned something?</p></li>
@@ -1076,6 +1141,9 @@ account is good. What do you know now, and what not?</li>
 <li><strong>Whispers from Voyager, step 5:</strong> Shannon proved that
 a code exists, and nobody knew one. What is a proof like that good
 for?</li>
+<li><strong>The best load, step 7:</strong> the parcels fit on four
+bikes, and you can prove that three are not enough. How would you prove
+that for a hundred parcels?</li>
 <li><strong>Who won the vote?, step 6:</strong> why must you choose the
 way of counting <em>before</em> the vote?</li>
 <li><strong>The bridges of Königsberg, step 4:</strong> hundreds of
