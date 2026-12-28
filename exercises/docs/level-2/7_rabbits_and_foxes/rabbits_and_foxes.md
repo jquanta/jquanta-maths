@@ -235,4 +235,4 @@ The numbers from Canada are not counts of animals, but furs that hunters sold. W
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-**Next:** [The bridges of Königsberg](../../level-3/1_the_bridges/the_bridges.md), the first exercise of level 3.
+**Next:** [Who won the vote?](../8_who_won_the_vote/who_won_the_vote.md)
