@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Four places: home, north, south and work. Two narrow roads and two wide roads between them, and a new road from north to south that takes 1 minute">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Should this road be here?</text>
+<path d="M100.0 225.0L400.0 110.0" stroke="#59616d" stroke-width="9" stroke-linecap="round"/>
+<path d="M400.0 340.0L700.0 225.0" stroke="#59616d" stroke-width="9" stroke-linecap="round"/>
+<path d="M400.0 110.0L700.0 225.0" stroke="#59616d" stroke-width="28" stroke-linecap="round"/>
+<path d="M100.0 225.0L400.0 340.0" stroke="#59616d" stroke-width="28" stroke-linecap="round"/>
+<path d="M400.0 110.0L700.0 225.0" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 12"/>
+<path d="M100.0 225.0L400.0 340.0" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-dasharray="12 12"/>
+<path d="M400.0 110.0L400.0 340.0" stroke="#c8452f" stroke-width="12" stroke-linecap="round"/>
+<circle cx="100.0" cy="225.0" r="44.0" fill="#1f5fa8"/>
+<text x="100.0" y="232.0" text-anchor="middle" fill="#fff" font-weight="bold">Home</text>
+<circle cx="400.0" cy="110.0" r="44.0" fill="#1f5fa8"/>
+<text x="400.0" y="117.0" text-anchor="middle" fill="#fff" font-weight="bold">North</text>
+<circle cx="400.0" cy="340.0" r="44.0" fill="#1f5fa8"/>
+<text x="400.0" y="347.0" text-anchor="middle" fill="#fff" font-weight="bold">South</text>
+<circle cx="700.0" cy="225.0" r="44.0" fill="#1f5fa8"/>
+<text x="700.0" y="232.0" text-anchor="middle" fill="#fff" font-weight="bold">Work</text>
+<text x="215.0" y="135.0" text-anchor="middle">cars ÷ 100</text>
+<text x="585.0" y="325.0" text-anchor="middle">cars ÷ 100</text>
+<text x="590.0" y="135.0" text-anchor="middle">45 minutes</text>
+<text x="205.0" y="325.0" text-anchor="middle">45 minutes</text>
+<text x="422.0" y="231.0" text-anchor="start" fill="#c8452f" font-weight="bold">1 minute</text>
+</svg>

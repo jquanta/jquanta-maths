@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Nine pages with arrows between them. ">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Who comes first?</text>
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#8b949e"/></marker></defs>
+<path d="M363.9 196.5L233.1 156.0" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M362.6 230.9L247.3 305.7" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M226.1 168.5L356.9 209.0" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M155.7 171.8L102.0 220.8" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M230.0 151.5L557.0 163.4" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M109.3 233.2L163.0 184.2" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M622.6 198.7L680.2 258.8" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M561.2 174.7L441.7 204.6" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M692.4 251.3L634.8 191.2" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M252.4 319.1L367.7 244.3" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M180.3 315.2L112.3 276.3" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M566.8 327.6L435.6 239.1" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M634.8 330.3L677.6 306.2" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M600.0 310.0L600.0 208.0" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M406.7 134.9L403.6 172.1" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M447.5 108.8L559.7 150.1" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M407.5 335.1L402.7 257.9" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<path d="M436.8 345.3L571.2 196.9" stroke="#8b949e" stroke-width="3" stroke-linecap="round" marker-end="url(#a)"/>
+<circle cx="400.0" cy="215.0" r="40.0" fill="#1f5fa8"/>
+<text x="400.0" y="220.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="12">Encyclopedia</text>
+<circle cx="190.0" cy="150.0" r="40.0" fill="#1f5fa8"/>
+<text x="190.0" y="156.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">News</text>
+<circle cx="215.0" cy="335.0" r="40.0" fill="#1f5fa8"/>
+<text x="215.0" y="341.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">School</text>
+<circle cx="75.0" cy="255.0" r="40.0" fill="#1f5fa8"/>
+<text x="75.0" y="261.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">Weather</text>
+<circle cx="600.0" cy="165.0" r="40.0" fill="#1f5fa8"/>
+<text x="600.0" y="171.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">Videos</text>
+<circle cx="715.0" cy="285.0" r="40.0" fill="#1f5fa8"/>
+<text x="715.0" y="291.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">Shop</text>
+<circle cx="600.0" cy="350.0" r="40.0" fill="#1f5fa8"/>
+<text x="600.0" y="356.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">Recipes</text>
+<circle cx="410.0" cy="95.0" r="40.0" fill="#c8452f"/>
+<text x="410.0" y="101.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">Cats</text>
+<circle cx="410.0" cy="375.0" r="40.0" fill="#c8452f"/>
+<text x="410.0" y="381.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="16">Dogs</text>
+</svg>
