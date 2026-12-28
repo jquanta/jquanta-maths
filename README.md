@@ -16,6 +16,8 @@
 | [Shuffle the cards](exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.md) | 2 | How often must you shuffle, until the cards are really mixed? |
 | [How many teeth?](exercises/docs/level-2/6_how_many_teeth/how_many_teeth.md) | 2 | Which wheels did Huygens need for his planets? |
 | [Rabbits and foxes](exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md) | 2 | Foxes eat rabbits. Why do both go up and down in waves? |
+| [Who won the vote?](exercises/docs/level-2/8_who_won_the_vote/who_won_the_vote.md) | 2 | Five teachers count the same 55 votes, and find five winners. Who made a mistake? |
+| [The best room](exercises/docs/level-2/9_the_best_room/the_best_room.md) | 2 | Three friends share a house and the rent. Which prices make nobody jealous? |
 | [The bridges of Königsberg](exercises/docs/level-3/1_the_bridges/the_bridges.md) | 3 | Can you cross every bridge exactly once? |
 | [A secret that everybody may see](exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | 3 | How can everybody send you a secret, if they all know your key? |
 | [Light and paint](exercises/docs/color/1_light_and_paint/light_and_paint.md) | Color, 1 | Red and green light make yellow, but red and green paint make brown. Why? |
@@ -35,7 +37,7 @@
 - **Pages:** the homepage is `index.html`. There is also a page [for teachers](docs/for_teachers.md), and one about [charts and drawings](exercises/docs/charts_and_drawings.md).
 - **Start:** open `exercises/src/main/java/jquanta/maths/exercises/level1/ThreeDoors.java`. You need Java 25 or newer.
 - **To check that everything works:** `./mvnw test` in a terminal, or `.\mvnw test` on Windows. You need only Java: it gets Maven for you.
-- **Library:** [JQuanta Common](https://github.com/jquanta/jquanta-common) has the types that more than one exercise needs, such as `Probability` and `Fraction`. The rule is: you make a type yourself once, and after that you get it from the library. The folder `lib` has the types that only maths needs: the ones for color, such as `Rgb`, `Oklab` and `ContrastRatio`, and `SimplePicture` to draw them, and the ones for statistics, such as `Sample`, `ConfidenceInterval` and `LinearFit`. A `Sample` knows its unit: the mean of lengths is a length. The statistics use JQuanta Common, DJUnits and [Apache Commons Statistics](https://commons.apache.org/proper/commons-statistics/).
+- **Library:** [JQuanta Common](https://github.com/jquanta/jquanta-common) has the types that more than one exercise needs, such as `Probability` and `Fraction`. The rule is: you make a type yourself once, and after that you get it from the library. The folder `lib` has the types that only maths needs: the ones for color, such as `Rgb`, `Oklab` and `ContrastRatio`, and `SimplePicture` to draw them, the ones for statistics, such as `Sample`, `ConfidenceInterval` and `LinearFit`, and the ones for elections and fair shares, such as `Tally`, `Ballots` and `RentDivision`. A `Sample` knows its unit: the mean of lengths is a length. The statistics use JQuanta Common, DJUnits and [Apache Commons Statistics](https://commons.apache.org/proper/commons-statistics/).
 - **Solution:** on the branch `solutions`, with its tests.
 - **Photo:** the bird in A smaller photo is from [NASA](https://images.nasa.gov/details/KSC-00pp0154). We cut out a part and made it smaller. NASA has nothing to do with this project.
 - **After changing the text:** `sh exercises/docs/make-html.sh` makes the pages again. The homepage has no `.md` version, so change that one directly.
