@@ -96,7 +96,7 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 <nav><a class="home" href="../index.html">← JQuanta Maths</a></nav>
 <h1 id="for-teachers-choose-a-maths-exercise">For teachers: choose a
 maths exercise</h1>
-<p><strong>Twenty-one exercises in which students discover maths by
+<p><strong>Twenty-seven exercises in which students discover maths by
 programming it. This page helps you choose one, prepare it and discuss
 it.</strong></p>
 <p><strong>Read first:</strong> <a href="https://jquanta.dev/docs/for_teachers.html">For teachers</a> tells
@@ -118,7 +118,8 @@ an answer that is probably right, and one that you can prove.</p>
 <p>Short on time? After the step in the last column, students have the
 answer to the main question. Some of the Java in the table comes later,
 such as the recursion in The game that stopped and the interface in Find
-pi. Seven exercises about color have <a href="#color-one-subject-for-all-ages">their own table</a>.</p>
+pi. Seven exercises about <a href="#color-one-subject-for-all-ages">color</a> and six about <a href="#statistics-right-numbers-that-fool-you">statistics</a> have their
+own tables.</p>
 <h3 id="level-1-from-about-13-years-old">Level 1: from about 13 years
 old</h3>
 <table>
@@ -335,6 +336,74 @@ A smaller photo</a></td>
 </tr>
 </tbody>
 </table>
+<h3 id="statistics-right-numbers-that-fool-you">Statistics: right
+numbers that fool you</h3>
+<p>These six also fit in a lesson about society, health or the news.
+Every number in them is right, and still it is easy to draw the wrong
+conclusion. Students can start anywhere. The library has a
+<code>Sample</code>, that calculates a mean or a median with its
+unit.</p>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Level</th>
+<th>Maths</th>
+<th>Java</th>
+<th>Stop after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../exercises/docs/statistics/1_the_average_income/the_average_income.html">1.
+The average income</a></td>
+<td>1</td>
+<td>The mean and the median</td>
+<td>A type that you can sort, a list</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/statistics/2_ask_a_thousand/ask_a_thousand.html">2.
+Ask a thousand people</a></td>
+<td>2</td>
+<td>Chance, the margin of error</td>
+<td>A simulation, a histogram</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/statistics/3_better_or_worse/better_or_worse.html">3.
+Better or worse?</a></td>
+<td>2</td>
+<td>Percentages, weighted averages</td>
+<td>A type in a type</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/statistics/4_the_planes_that_came_back/the_planes_that_came_back.html">4.
+The planes that came back</a></td>
+<td>2</td>
+<td>Parts of a whole, what is missing</td>
+<td><code>enum</code>, lists, a simulation</td>
+<td>Step 3</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/statistics/5_does_the_camera_work/does_the_camera_work.html">5.
+Does the camera work?</a></td>
+<td>2</td>
+<td>Averages, luck, a line through points</td>
+<td>A simulation, sorting</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/statistics/6_twenty_tries/twenty_tries.html">6.
+Twenty tries</a></td>
+<td>3</td>
+<td>The p-value, testing many things</td>
+<td>Types with units, shuffling</td>
+<td>Step 4</td>
+</tr>
+</tbody>
+</table>
 <p><strong>They are new to Java:</strong> no exercise here starts with a
 program that is almost finished. Begin with <a href="https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html">The
 race</a> in JQuanta Physics. After that, do Three doors: it starts with
@@ -349,6 +418,9 @@ Is the test right?</li>
 is new</li>
 <li>Secret messages before A secret that everybody may see</li>
 <li>Light and paint before Can you read this?</li>
+<li>The average income before the other exercises about statistics, if
+the median is new</li>
+<li>Is the test right? before Twenty tries</li>
 <li>One in twelve before The map that lies, and The map that lies before
 the three of level 3</li>
 </ul>
@@ -468,12 +540,49 @@ Compare the first and the last</td>
 order</td>
 <td>A computer</td>
 </tr>
+<tr>
+<td>The average income</td>
+<td>Give everybody a card with an invented income, and stand in a row.
+Who is in the middle? Then give one student a card with 5 million</td>
+<td>Cards</td>
+</tr>
+<tr>
+<td>Ask a thousand people</td>
+<td>Take 20 beads from a bag, count the red ones, and put them back.
+Compare the answers of the whole class</td>
+<td>A bag, beads in two colors</td>
+</tr>
+<tr>
+<td>Better or worse?</td>
+<td>Throw paper balls at a bin, from near and from far. Some students
+choose mostly near, others mostly far</td>
+<td>Paper, a bin</td>
+</tr>
+<tr>
+<td>The planes that came back</td>
+<td>Ask who took the bus today. Then ask who is not here because they
+missed it</td>
+<td>Nothing</td>
+</tr>
+<tr>
+<td>Does the camera work?</td>
+<td>Everybody rolls two dice. Give the lowest five a &quot;lucky&quot; pen, and
+roll again</td>
+<td>Dice, pens</td>
+</tr>
+<tr>
+<td>Twenty tries</td>
+<td>Everybody tosses a coin five times. Who has five the same has a
+&quot;special talent&quot;. Test it again</td>
+<td>Coins</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Take care:</strong> a birthday is personal, so let students
 decide if they want to share theirs. The illness in Is the test right?
 is invented, but somebody in your class may be waiting for a real
-result. And play for counters, not for money.</p>
+result. And play for counters, not for money. In The average income, use
+invented incomes, and never ask what somebody has at home.</p>
 <p>In a class of 25, there is probably somebody who is color-blind, and
 they may not know it. So never test anybody in front of the others, and
 tell that One in twelve is not a medical test. If a student has
@@ -483,37 +592,49 @@ color still work, because the program gives the numbers as well.</p>
 <h2 id="questions-to-discuss">Questions to discuss</h2>
 <p><strong>Guess, and then be surprised</strong></p>
 <ul>
-<li><strong>Three doors, step 7:</strong> you see exactly the same as
-before: your door and a goat. Why is the chance still different?</li>
-<li><strong>The same birthday, step 6:</strong> why do you need 23
+<li><p><strong>Three doors, step 7:</strong> you see exactly the same as
+before: your door and a goat. Why is the chance still
+different?</p></li>
+<li><p><strong>The same birthday, step 6:</strong> why do you need 23
 people for <em>any</em> two, but 253 others for <em>your</em>
-birthday?</li>
-<li><strong>Is the test right?, step 3:</strong> the test finds 80% of
-the ill people. Why is the answer only 7.5%?</li>
-<li><strong>The game that stopped, step 1:</strong> Pacioli&#39;s rule
-sounds fair. When does it go wrong?</li>
-<li><strong>Light and paint, step 5:</strong> is brown a color of the
-light, or something that your brain makes?</li>
-<li><strong>A cozy lamp, step 6:</strong> two lamps look exactly the
+birthday?</p></li>
+<li><p><strong>Is the test right?, step 3:</strong> the test finds 80%
+of the ill people. Why is the answer only 7.5%?</p></li>
+<li><p><strong>The game that stopped, step 1:</strong> Pacioli&#39;s rule
+sounds fair. When does it go wrong?</p></li>
+<li><p><strong>Light and paint, step 5:</strong> is brown a color of the
+light, or something that your brain makes?</p></li>
+<li><p><strong>A cozy lamp, step 6:</strong> two lamps look exactly the
 same, and still they are different. What does that tell you about your
-eyes?</li>
+eyes?</p></li>
+<li><p><strong>The average income, step 3:</strong> nine out of ten
+people are below average. Is the average wrong?</p></li>
+<li><p><strong>Ask a thousand people, step 2:</strong> why doesn&#39;t it
+matter how large the country is?</p></li>
 </ul>
 <p><strong>Can you trust the computer?</strong></p>
 <ul>
-<li><strong>A computer that can&#39;t add, step 6:</strong> what is worse, a
-program that stops, or one that goes on with a wrong answer?</li>
-<li><strong>Dice that beat each other, step 4:</strong> Java tells you
-which die is the best. Who made the mistake, Java or you? What else
-can&#39;t you put in order?</li>
-<li><strong>Rabbits and foxes, step 4:</strong> with big steps, the
+<li><p><strong>A computer that can&#39;t add, step 6:</strong> what is
+worse, a program that stops, or one that goes on with a wrong
+answer?</p></li>
+<li><p><strong>Dice that beat each other, step 4:</strong> Java tells
+you which die is the best. Who made the mistake, Java or you? What else
+can&#39;t you put in order?</p></li>
+<li><p><strong>Rabbits and foxes, step 4:</strong> with big steps, the
 waves grow. How could you find out that this is a mistake, if nobody
-told you?</li>
-<li><strong>The map that lies, step 5:</strong> every number on the
-rainbow map is right. Can a map with only right numbers still lie?</li>
-<li><strong>A smaller photo, step 5:</strong> the program throws away
-most of the photo. When is that a bad idea?</li>
-<li><strong>A secret that everybody may see, step 7:</strong> the
-program works. Why should you still not use it for a real secret?</li>
+told you?</p></li>
+<li><p><strong>The map that lies, step 5:</strong> every number on the
+rainbow map is right. Can a map with only right numbers still
+lie?</p></li>
+<li><p><strong>A smaller photo, step 5:</strong> the program throws away
+most of the photo. When is that a bad idea?</p></li>
+<li><p><strong>A secret that everybody may see, step 7:</strong> the
+program works. Why should you still not use it for a real
+secret?</p></li>
+<li><p><strong>The planes that came back, step 6:</strong> which news
+did you see this week, where somebody is missing?</p></li>
+<li><p><strong>Better or worse?, step 6:</strong> the numbers can&#39;t tell
+you if you must split. What else do you need?</p></li>
 </ul>
 <p><strong>When are you really sure?</strong></p>
 <ul>
@@ -532,6 +653,11 @@ isn&#39;t allowed, and 4.50 is. Is a rule like that fair? What would you do
 instead?</li>
 <li><strong>The same orange, step 2:</strong> two formulas choose a
 different winner. Which one is right, and how could you find out?</li>
+<li><strong>Does the camera work?, step 4:</strong> half of the
+dangerous roads get no camera, so that you can compare. Is that fair to
+the people who live there?</li>
+<li><strong>Twenty tries, step 5:</strong> a food has a p-value of 0.2%.
+Would you eat it? What would you want to know first?</li>
 <li><strong>The bridges of Königsberg, step 4:</strong> hundreds of
 random cities agree with the rule. What does a proof give you that this
 doesn&#39;t?</li>
@@ -541,7 +667,8 @@ doesn&#39;t?</li>
 name <code>solutions</code>.</p>
 <ul>
 <li><a href="https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises">See
-the solutions</a>, in a folder for each level, and one for color</li>
+the solutions</a>, in a folder for each level, one for color and one for
+statistics</li>
 <li><a href="https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises">See
 their tests</a></li>
 <li><a href="https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip">Download
