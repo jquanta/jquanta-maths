@@ -17,6 +17,7 @@ Seven exercises about color, six about statistics, two about voting and fair sha
 
 ### The website
 
+- Each level on the homepage also has links to the exercises about color and statistics for that age.
 - [For teachers](https://jquanta.dev/maths/docs/for_teachers.html) shows which topics the exercises cover, and which ones are not there yet. What is the same for every subject moved to [For teachers and parents](https://jquanta.dev/docs/for_teachers.html).
 
 ### The library
