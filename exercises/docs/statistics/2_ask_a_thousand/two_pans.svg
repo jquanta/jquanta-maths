@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="A small pan and a very large pan of soup, each with the same spoon">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Is one spoon enough?</text>
+<rect x="91.0" y="272" width="198" height="16" rx="8" fill="#59616d"/><path d="M125.0 250V312Q125.0 336 149.0 336H231.0Q255.0 336 255.0 312V250Z" fill="#8b949e"/><ellipse cx="190" cy="250" rx="65.0" ry="12" fill="#d98200" stroke="#59616d" stroke-width="5"/><path d="M210 246L248 158" stroke="#222" stroke-width="8" stroke-linecap="round"/><ellipse cx="204" cy="252" rx="20" ry="9" fill="#222"/>
+<text x="190" y="372" text-anchor="middle" font-weight="bold">Denmark</text>
+<text x="190" y="398" text-anchor="middle">6 million people</text>
+<rect x="336.0" y="202" width="408" height="16" rx="8" fill="#59616d"/><path d="M370.0 180V312Q370.0 336 394.0 336H686.0Q710.0 336 710.0 312V180Z" fill="#8b949e"/><ellipse cx="540" cy="180" rx="170.0" ry="31" fill="#d98200" stroke="#59616d" stroke-width="5"/><path d="M560 176L598 88" stroke="#222" stroke-width="8" stroke-linecap="round"/><ellipse cx="554" cy="182" rx="20" ry="9" fill="#222"/>
+<text x="540" y="372" text-anchor="middle" font-weight="bold">United States</text>
+<text x="540" y="398" text-anchor="middle">340 million people</text>
+
+</svg>

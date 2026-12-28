@@ -1,6 +1,6 @@
 # For teachers: choose a maths exercise
 
-**Twenty-one exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
+**Twenty-seven exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
 
@@ -16,7 +16,7 @@ Several exercises first try something many thousands of times, and then ask for 
 
 ## Choose an exercise
 
-Short on time? After the step in the last column, students have the answer to the main question. Some of the Java in the table comes later, such as the recursion in The game that stopped and the interface in Find pi. Seven exercises about color have [their own table](#color-one-subject-for-all-ages).
+Short on time? After the step in the last column, students have the answer to the main question. Some of the Java in the table comes later, such as the recursion in The game that stopped and the interface in Find pi. Seven exercises about [color](#color-one-subject-for-all-ages) and six about [statistics](#statistics-right-numbers-that-fool-you) have their own tables.
 
 ### Level 1: from about 13 years old
 
@@ -61,6 +61,19 @@ These seven belong together, and also fit in a lesson about art, physics or comp
 | [6. The same orange](../exercises/docs/color/6_the_same_orange/the_same_orange.md) | 3 | Distances, chance, why "looks the same" isn't transitive | Simulation, `equals` and its promise | Step 4 |
 | [7. A smaller photo](../exercises/docs/color/7_a_smaller_photo/a_smaller_photo.md) | 3 | A matrix, averages, cosines, rounding | Bytes, arrays in arrays | Step 3 |
 
+### Statistics: right numbers that fool you
+
+These six also fit in a lesson about society, health or the news. Every number in them is right, and still it is easy to draw the wrong conclusion. Students can start anywhere. The library has a `Sample`, that calculates a mean or a median with its unit.
+
+| Exercise | Level | Maths | Java | Stop after |
+|---|---|---|---|---|
+| [1. The average income](../exercises/docs/statistics/1_the_average_income/the_average_income.md) | 1 | The mean and the median | A type that you can sort, a list | Step 4 |
+| [2. Ask a thousand people](../exercises/docs/statistics/2_ask_a_thousand/ask_a_thousand.md) | 2 | Chance, the margin of error | A simulation, a histogram | Step 4 |
+| [3. Better or worse?](../exercises/docs/statistics/3_better_or_worse/better_or_worse.md) | 2 | Percentages, weighted averages | A type in a type | Step 4 |
+| [4. The planes that came back](../exercises/docs/statistics/4_the_planes_that_came_back/the_planes_that_came_back.md) | 2 | Parts of a whole, what is missing | `enum`, lists, a simulation | Step 3 |
+| [5. Does the camera work?](../exercises/docs/statistics/5_does_the_camera_work/does_the_camera_work.md) | 2 | Averages, luck, a line through points | A simulation, sorting | Step 4 |
+| [6. Twenty tries](../exercises/docs/statistics/6_twenty_tries/twenty_tries.md) | 3 | The p-value, testing many things | Types with units, shuffling | Step 4 |
+
 **They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Three doors: it starts with an empty file, but the page helps with every step. In The same birthday, the methods are there already, and students only fill them in.
 
 **Do these first:** it helps to do
@@ -70,6 +83,8 @@ These seven belong together, and also fit in a lesson about art, physics or comp
 - The game that stopped before The bridges of Königsberg, if recursion is new
 - Secret messages before A secret that everybody may see
 - Light and paint before Can you read this?
+- The average income before the other exercises about statistics, if the median is new
+- Is the test right? before Twenty tries
 - One in twelve before The map that lies, and The map that lies before the three of level 3
 
 ## Do it for real
@@ -95,8 +110,14 @@ These seven belong together, and also fit in a lesson about art, physics or comp
 | A cozy lamp | Look at the same tomato under different lamps | Lamps, tomatoes |
 | The same orange | One student mixes a color, the next one copies it, and so on. Compare the first and the last | Paint, paper |
 | A smaller photo | Save one photo with three qualities, and let others put them in order | A computer |
+| The average income | Give everybody a card with an invented income, and stand in a row. Who is in the middle? Then give one student a card with 5 million | Cards |
+| Ask a thousand people | Take 20 beads from a bag, count the red ones, and put them back. Compare the answers of the whole class | A bag, beads in two colors |
+| Better or worse? | Throw paper balls at a bin, from near and from far. Some students choose mostly near, others mostly far | Paper, a bin |
+| The planes that came back | Ask who took the bus today. Then ask who is not here because they missed it | Nothing |
+| Does the camera work? | Everybody rolls two dice. Give the lowest five a "lucky" pen, and roll again | Dice, pens |
+| Twenty tries | Everybody tosses a coin five times. Who has five the same has a "special talent". Test it again | Coins |
 
-**Take care:** a birthday is personal, so let students decide if they want to share theirs. The illness in Is the test right? is invented, but somebody in your class may be waiting for a real result. And play for counters, not for money.
+**Take care:** a birthday is personal, so let students decide if they want to share theirs. The illness in Is the test right? is invented, but somebody in your class may be waiting for a real result. And play for counters, not for money. In The average income, use invented incomes, and never ask what somebody has at home.
 
 In a class of 25, there is probably somebody who is color-blind, and they may not know it. So never test anybody in front of the others, and tell that One in twelve is not a medical test. If a student has questions about their own eyes, an optician can test them. For somebody who sees little difference between red and green, the exercises about color still work, because the program gives the numbers as well.
 
@@ -111,6 +132,9 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **Light and paint, step 5:** is brown a color of the light, or something that your brain makes?
 - **A cozy lamp, step 6:** two lamps look exactly the same, and still they are different. What does that tell you about your eyes?
 
+- **The average income, step 3:** nine out of ten people are below average. Is the average wrong?
+- **Ask a thousand people, step 2:** why doesn't it matter how large the country is?
+
 **Can you trust the computer?**
 
 - **A computer that can't add, step 6:** what is worse, a program that stops, or one that goes on with a wrong answer?
@@ -120,6 +144,9 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **A smaller photo, step 5:** the program throws away most of the photo. When is that a bad idea?
 - **A secret that everybody may see, step 7:** the program works. Why should you still not use it for a real secret?
 
+- **The planes that came back, step 6:** which news did you see this week, where somebody is missing?
+- **Better or worse?, step 6:** the numbers can't tell you if you must split. What else do you need?
+
 **When are you really sure?**
 
 - **How many teeth?, step 5:** you can make better wheels than Huygens. But does that help, if you don't know the year of Mercury just as precisely?
@@ -128,13 +155,15 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **Shuffle the cards, step 5:** after seven times, the cards look mixed. Does that prove it?
 - **Can you read this?, step 5:** a contrast of 4.49 isn't allowed, and 4.50 is. Is a rule like that fair? What would you do instead?
 - **The same orange, step 2:** two formulas choose a different winner. Which one is right, and how could you find out?
+- **Does the camera work?, step 4:** half of the dangerous roads get no camera, so that you can compare. Is that fair to the people who live there?
+- **Twenty tries, step 5:** a food has a p-value of 0.2%. Would you eat it? What would you want to know first?
 - **The bridges of Königsberg, step 4:** hundreds of random cities agree with the rule. What does a proof give you that this doesn't?
 
 ## Solutions and tests
 
 The complete programs are on a separate branch on GitHub, with the name `solutions`.
 
-- [See the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level, and one for color
+- [See the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level, one for color and one for statistics
 - [See their tests](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises)
 - [Download everything with the solutions](https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip), to run them yourself
 

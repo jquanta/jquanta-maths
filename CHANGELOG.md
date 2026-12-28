@@ -6,20 +6,23 @@ Every version of JQuanta Maths, newest first. The version on top, with "Not rele
 
 Not released yet.
 
-Seven exercises about color, and the first types that only maths needs.
+Seven exercises about color, six about statistics, and the first types that only maths needs.
 
 ### The exercises
 
-- Seven new exercises about color, on their own tab: light and paint, contrast, color blindness, rainbow maps, warm and cold light, the same orange in every factory, and how JPEG makes a photo smaller. One is for level 1, three are for level 2 and three are for level 3. There are 21 exercises now.
+- Seven new exercises about color, on their own tab: light and paint, contrast, color blindness, rainbow maps, warm and cold light, the same orange in every factory, and how JPEG makes a photo smaller. One is for level 1, three are for level 2 and three are for level 3.
+- Six new exercises about statistics, also on their own tab: the mean and the median, polls, Simpson's paradox, survivorship bias, regression to the mean, and testing too many things. One is for level 1, four are for level 2 and one is for level 3. There are 27 exercises now.
 - The page about charts and drawings also explains `SimplePicture`.
 
 ### The library
 
 - The first types in `lib`, for color: `Rgb`, `LinearRgb`, `Hsl`, `Cmyk`, `YCbCr`, `Oklab`, `Lab`, `Luminance`, `ContrastRatio`, `DeltaE` and `Kelvin`. Each way to write a color has its own type, so you can't mix them up.
 - `SimplePicture` shows colors, words and pictures made of pixels in a window.
+- Statistics that knows its units, in `jquanta.maths.stats`. A `Sample` of lengths has a mean, a median and a standard deviation that are lengths too. `ConfidenceInterval` and `Bootstrap` tell how sure you can be, `Correlation` and `LinearFit` compare two samples, and `WelchTest` tells if a difference can be luck. Every chance is a `Probability`.
 
 ### Uses
 
+- JQuanta Common 0.6.1, so you can also use `HistogramAnimation` and the other new animations. The library uses it as well now, for the statistics, together with DJUnits and Apache Commons Statistics.
 - You no longer need to install Maven. `./mvnw test`, or `.\mvnw test` on Windows, gets it for you and checks that everything works.
 
 ## 0.1.0 (23 December 2026)
