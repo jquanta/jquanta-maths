@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="A row of nine small houses and one very large villa. A dashed line for the mean is far above all the small houses">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Who earns the average?</text>
+<path d="M30 372H770" stroke="#57606a" stroke-width="3"/>
+<rect x="36" y="346" width="42" height="26" fill="#1f5fa8"/><path d="M32 346L57 326L82 346Z" fill="#59616d"/><rect x="52" y="352" width="10" height="20" fill="#f4f7fb"/>
+<rect x="90" y="341" width="42" height="31" fill="#1f5fa8"/><path d="M86 341L111 321L136 341Z" fill="#59616d"/><rect x="106" y="352" width="10" height="20" fill="#f4f7fb"/>
+<rect x="144" y="338" width="42" height="34" fill="#1f5fa8"/><path d="M140 338L165 318L190 338Z" fill="#59616d"/><rect x="160" y="352" width="10" height="20" fill="#f4f7fb"/>
+<rect x="198" y="336" width="42" height="36" fill="#1f5fa8"/><path d="M194 336L219 316L244 336Z" fill="#59616d"/><rect x="214" y="352" width="10" height="20" fill="#f4f7fb"/>
+<rect x="252" y="332" width="42" height="40" fill="#1f5fa8"/><path d="M248 332L273 312L298 332Z" fill="#59616d"/><rect x="268" y="352" width="10" height="20" fill="#f4f7fb"/>
+<rect x="306" y="329" width="42" height="43" fill="#1f5fa8"/><path d="M302 329L327 309L352 329Z" fill="#59616d"/><rect x="322" y="352" width="10" height="20" fill="#f4f7fb"/>
+<rect x="360" y="326" width="42" height="46" fill="#1f5fa8"/><path d="M356 326L381 306L406 326Z" fill="#59616d"/><rect x="376" y="352" width="10" height="20" fill="#f4f7fb"/>
+<rect x="414" y="320" width="42" height="52" fill="#1f5fa8"/><path d="M410 320L435 300L460 320Z" fill="#59616d"/><rect x="430" y="352" width="10" height="20" fill="#f4f7fb"/>
+<rect x="468" y="314" width="42" height="58" fill="#1f5fa8"/><path d="M464 314L489 294L514 314Z" fill="#59616d"/><rect x="484" y="352" width="10" height="20" fill="#f4f7fb"/>
+<rect x="570" y="130" width="180" height="242" fill="#d98200"/><path d="M556 130L660 76L764 130Z" fill="#59616d"/>
+<rect x="590" y="156" width="34" height="38" fill="#f4f7fb"/><rect x="642" y="156" width="34" height="38" fill="#f4f7fb"/><rect x="694" y="156" width="34" height="38" fill="#f4f7fb"/><rect x="590" y="216" width="34" height="38" fill="#f4f7fb"/><rect x="642" y="216" width="34" height="38" fill="#f4f7fb"/><rect x="694" y="216" width="34" height="38" fill="#f4f7fb"/><rect x="590" y="276" width="34" height="38" fill="#f4f7fb"/><rect x="642" y="276" width="34" height="38" fill="#f4f7fb"/><rect x="694" y="276" width="34" height="38" fill="#f4f7fb"/><rect x="642" y="332" width="34" height="40" fill="#f4f7fb"/>
+<path d="M30 200H556" stroke="#c8452f" stroke-width="4" stroke-dasharray="10 7"/><text x="36" y="186" text-anchor="start" fill="#c8452f" font-weight="bold">Mean: 533,300 euros</text>
+<text x="281" y="402" text-anchor="middle" fill="#1f5fa8">36,000 euros is in the middle</text>
+<text x="660" y="402" text-anchor="middle">5,000,000 euros</text>
+
+</svg>
