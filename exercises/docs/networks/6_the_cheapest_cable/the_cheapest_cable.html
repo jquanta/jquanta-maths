@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The cheapest cable</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
+<h1 id="the-cheapest-cable">The cheapest cable</h1>
+<p><strong>You have to connect eleven cities, with as little cable as
+possible. There are more than two billion ways. How do you find the best
+one in a moment? And is the cheapest one really the best?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFbGV2ZW4gY2l0aWVzIGluIEZyaWVzbGFuZCBhcyBkb3RzLCB3aXRoIGEgY2FibGUgZnJvbSBMZWV1d2FyZGVuIHRvIGVhY2ggb2YgdGhlIG90aGVyIHRlbiI+CjxyZWN0IHdpZHRoPSI4MDAiIGhlaWdodD0iNDIwIiByeD0iMTIiIGZpbGw9IiNmNGY3ZmIiLz4KPHRleHQgeD0iNDAwIiB5PSI0NiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyNCIgZm9udC13ZWlnaHQ9ImJvbGQiPkNhbiBpdCBiZSBzaG9ydGVyPzwvdGV4dD4KPHBhdGggZD0iTTQ0OS42IDE2OS42TDM5MS43IDI4Ni43IiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik00NDkuNiAxNjkuNkwzNzUuMiAzMDAuNCIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNDQ5LjYgMTY5LjZMMzg3LjYgMzgzLjEiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ0OS42IDE2OS42TDI2Ny43IDM5MC4wIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik00NDkuNiAxNjkuNkwyODQuMyAzNDguNyIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNDQ5LjYgMTY5LjZMMzA0LjkgMzIxLjEiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ0OS42IDE2OS42TDMzOC4wIDI1OS4xIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik00NDkuNiAxNjkuNkwyOTIuNSAxOTAuMiIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNNDQ5LjYgMTY5LjZMMzQyLjEgMTc2LjQiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ0OS42IDE2OS42TDUzMi4zIDgwLjAiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPGNpcmNsZSBjeD0iNDQ5LjYiIGN5PSIxNjkuNiIgcj0iOS4wIiBmaWxsPSIjMWY1ZmE4Ii8+CjxjaXJjbGUgY3g9IjM5MS43IiBjeT0iMjg2LjciIHI9IjkuMCIgZmlsbD0iIzFmNWZhOCIvPgo8Y2lyY2xlIGN4PSIzNzUuMiIgY3k9IjMwMC40IiByPSI5LjAiIGZpbGw9IiMxZjVmYTgiLz4KPGNpcmNsZSBjeD0iMzg3LjYiIGN5PSIzODMuMSIgcj0iOS4wIiBmaWxsPSIjMWY1ZmE4Ii8+CjxjaXJjbGUgY3g9IjI2Ny43IiBjeT0iMzkwLjAiIHI9IjkuMCIgZmlsbD0iIzFmNWZhOCIvPgo8Y2lyY2xlIGN4PSIyODQuMyIgY3k9IjM0OC43IiByPSI5LjAiIGZpbGw9IiMxZjVmYTgiLz4KPGNpcmNsZSBjeD0iMzA0LjkiIGN5PSIzMjEuMSIgcj0iOS4wIiBmaWxsPSIjMWY1ZmE4Ii8+CjxjaXJjbGUgY3g9IjMzOC4wIiBjeT0iMjU5LjEiIHI9IjkuMCIgZmlsbD0iIzFmNWZhOCIvPgo8Y2lyY2xlIGN4PSIyOTIuNSIgY3k9IjE5MC4yIiByPSI5LjAiIGZpbGw9IiMxZjVmYTgiLz4KPGNpcmNsZSBjeD0iMzQyLjEiIGN5PSIxNzYuNCIgcj0iOS4wIiBmaWxsPSIjMWY1ZmE4Ii8+CjxjaXJjbGUgY3g9IjUzMi4zIiBjeT0iODAuMCIgcj0iOS4wIiBmaWxsPSIjMWY1ZmE4Ii8+Cjx0ZXh0IHg9IjQ2My42IiB5PSIxODUuNiIgdGV4dC1hbmNob3I9InN0YXJ0Ij5MZWV1d2FyZGVuPC90ZXh0Pgo8dGV4dCB4PSI0MjUuNyIgeT0iMjkwLjciIHRleHQtYW5jaG9yPSJzdGFydCI+U25lZWs8L3RleHQ+Cjx0ZXh0IHg9IjM3Ny4yIiB5PSIzMjguNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+SUpsc3Q8L3RleHQ+Cjx0ZXh0IHg9IjQwMS42IiB5PSIzODkuMSIgdGV4dC1hbmNob3I9InN0YXJ0Ij5TbG90ZW48L3RleHQ+Cjx0ZXh0IHg9IjI1My43IiB5PSIzOTYuMCIgdGV4dC1hbmNob3I9ImVuZCI+U3Rhdm9yZW48L3RleHQ+Cjx0ZXh0IHg9IjI3MC4zIiB5PSIzNTQuNyIgdGV4dC1hbmNob3I9ImVuZCI+SGluZGVsb29wZW48L3RleHQ+Cjx0ZXh0IHg9IjI5MC45IiB5PSIzMjUuMSIgdGV4dC1hbmNob3I9ImVuZCI+V29ya3VtPC90ZXh0Pgo8dGV4dCB4PSIzMjQuMCIgeT0iMjYxLjEiIHRleHQtYW5jaG9yPSJlbmQiPkJvbHN3YXJkPC90ZXh0Pgo8dGV4dCB4PSIyNzguNSIgeT0iMTk2LjIiIHRleHQtYW5jaG9yPSJlbmQiPkhhcmxpbmdlbjwvdGV4dD4KPHRleHQgeD0iMzQyLjEiIHk9IjE2MC40IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIj5GcmFuZWtlcjwvdGV4dD4KPHRleHQgeD0iNTQ2LjMiIHk9Ijg2LjAiIHRleHQtYW5jaG9yPSJzdGFydCI+RG9ra3VtPC90ZXh0Pgo8L3N2Zz4K" alt="Eleven cities in Friesland as dots, with a cable from Leeuwarden to each of the other ten" /></p>
+<ul>
+<li><strong>Level:</strong> 3, from about 17 years old</li>
+<li><strong>Maths:</strong> trees in a network, and why always taking
+the cheapest works here</li>
+<li><strong>Java:</strong> <code>enum</code> with data, sorting, types
+with units, a search</li>
+<li><strong>You get:</strong> an empty file, and fewer hints</li>
+</ul>
+<p>Friesland, in the north of the Netherlands, has eleven old cities. In
+a very cold winter, people skate past all of them in one day: the
+<em>Elfstedentocht</em>, almost 200 km. Now all eleven get a new cable
+for fast internet. Cable is expensive, so you want as few kilometers as
+possible.</p>
+<table>
+<thead>
+<tr>
+<th>City</th>
+<th>North</th>
+<th>East</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Leeuwarden</td>
+<td>53.20</td>
+<td>5.80</td>
+</tr>
+<tr>
+<td>Sneek</td>
+<td>53.03</td>
+<td>5.66</td>
+</tr>
+<tr>
+<td>IJlst</td>
+<td>53.01</td>
+<td>5.62</td>
+</tr>
+<tr>
+<td>Sloten</td>
+<td>52.89</td>
+<td>5.65</td>
+</tr>
+<tr>
+<td>Stavoren</td>
+<td>52.88</td>
+<td>5.36</td>
+</tr>
+<tr>
+<td>Hindeloopen</td>
+<td>52.94</td>
+<td>5.40</td>
+</tr>
+<tr>
+<td>Workum</td>
+<td>52.98</td>
+<td>5.45</td>
+</tr>
+<tr>
+<td>Bolsward</td>
+<td>53.07</td>
+<td>5.53</td>
+</tr>
+<tr>
+<td>Harlingen</td>
+<td>53.17</td>
+<td>5.42</td>
+</tr>
+<tr>
+<td>Franeker</td>
+<td>53.19</td>
+<td>5.54</td>
+</tr>
+<tr>
+<td>Dokkum</td>
+<td>53.33</td>
+<td>6.00</td>
+</tr>
+</tbody>
+</table>
+<h2 id="step-1-all-possible-cables">Step 1: all possible cables</h2>
+<p>Make an <code>enum City</code>, in which each city has a
+<code>GeoPlace</code>. That&#39;s a type from JQuanta Common, in
+<code>jquanta.common.maps</code>. Its method <code>distanceTo</code>
+gives you a <code>Length</code>.</p>
+<p>Then make a list with a <code>WeightedLink&lt;City, Length&gt;</code>
+for every two cities. We dig in a straight line. How many cables are in
+your list?</p>
+<p>Work in
+<code>exercises/src/main/java/jquanta/maths/exercises/networks/TheCheapestCable.java</code>.</p>
+<details>
+<summary>The answer</summary>
+
+<p><strong>55</strong>: each of the 11 cities with 10 others, and then
+divided by 2, because every cable has two ends.</p>
+</details>
+
+<h2 id="step-2-how-many-do-you-need">Step 2: how many do you need?</h2>
+<p>How many cables do you need at least, to connect eleven cities? And
+why is there never a circle in the cheapest network?</p>
+<details>
+<summary>The answer</summary>
+
+<p><strong>10</strong>. You start with eleven separate cities. Every
+cable makes at most one group less, and you want to end with one.</p>
+<p>If there is a circle, you can take away one of its cables, and
+everybody is still connected. So it wasn&#39;t the cheapest yet. A network
+without a circle, in which everything is connected, is called a
+<strong>tree</strong>.</p>
+</details>
+
+<p>You could try all trees. For <em>n</em> cities, there are
+<em>n</em><sup><em>n</em> − 2</sup> of them, says the formula of Cayley.
+So for eleven cities, that is 11<sup>9</sup>, or 2,357,947,691. For 30
+cities, no computer on Earth would ever finish.</p>
+<h2 id="step-3-be-greedy">Step 3: be greedy</h2>
+<p>Try something simple. Always take the shortest cable that is left.
+Skip it if its two cities are connected already. Stop when everything is
+connected.</p>
+<p>Write a method <code>cheapest</code>. How many kilometers do you
+need?</p>
+<details>
+<summary>Hint: connected already?</summary>
+
+<p>Give every city its own group number. If you add a cable between two
+groups, they become one: give everybody in the second group the number
+of the first one. Two cities with the same number are connected.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Cable</th>
+<th>Length</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sneek – IJlst</td>
+<td>3.5 km</td>
+</tr>
+<tr>
+<td>Hindeloopen – Workum</td>
+<td>5.6 km</td>
+</tr>
+<tr>
+<td>Stavoren – Hindeloopen</td>
+<td>7.2 km</td>
+</tr>
+<tr>
+<td>Harlingen – Franeker</td>
+<td>8.3 km</td>
+</tr>
+<tr>
+<td>IJlst – Bolsward</td>
+<td>9.0 km</td>
+</tr>
+<tr>
+<td>Workum – Bolsward</td>
+<td>11.3 km</td>
+</tr>
+<tr>
+<td>Bolsward – Harlingen</td>
+<td>13.3 km</td>
+</tr>
+<tr>
+<td>IJlst – Sloten</td>
+<td>13.5 km</td>
+</tr>
+<tr>
+<td>Leeuwarden – Franeker</td>
+<td>17.4 km</td>
+</tr>
+<tr>
+<td>Leeuwarden – Dokkum</td>
+<td>19.6 km</td>
+</tr>
+</tbody>
+</table>
+<p>Together <strong>108.7 km</strong>. If you dig a cable from
+Leeuwarden to every other city, as in the picture at the top, you need
+286 km.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJFbGV2ZW4gY2l0aWVzIGluIEZyaWVzbGFuZCBhcyBkb3RzLCBjb25uZWN0ZWQgYnkgdGhlIHRlbiBjYWJsZXMgb2YgdGhlIGNoZWFwZXN0IG5ldHdvcmsiPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQyMCIgcng9IjEyIiBmaWxsPSIjZjRmN2ZiIi8+Cjx0ZXh0IHg9IjQwMCIgeT0iNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiIGZvbnQtd2VpZ2h0PSJib2xkIj5UaGUgY2hlYXBlc3QgbmV0d29yazogMTA4Ljcga208L3RleHQ+CjxwYXRoIGQ9Ik0zOTEuNyAyODYuN0wzNzUuMiAzMDAuNCIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjg0LjMgMzQ4LjdMMzA0LjkgMzIxLjEiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTI2Ny43IDM5MC4wTDI4NC4zIDM0OC43IiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0yOTIuNSAxOTAuMkwzNDIuMSAxNzYuNCIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzc1LjIgMzAwLjRMMzM4LjAgMjU5LjEiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTMwNC45IDMyMS4xTDMzOC4wIDI1OS4xIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik0zMzguMCAyNTkuMUwyOTIuNSAxOTAuMiIgc3Ryb2tlPSIjYzg0NTJmIiBzdHJva2Utd2lkdGg9IjUiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPgo8cGF0aCBkPSJNMzc1LjIgMzAwLjRMMzg3LjYgMzgzLjEiIHN0cm9rZT0iI2M4NDUyZiIgc3Ryb2tlLXdpZHRoPSI1IiBzdHJva2UtbGluZWNhcD0icm91bmQiLz4KPHBhdGggZD0iTTQ0OS42IDE2OS42TDM0Mi4xIDE3Ni40IiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik00NDkuNiAxNjkuNkw1MzIuMyA4MC4wIiBzdHJva2U9IiNjODQ1MmYiIHN0cm9rZS13aWR0aD0iNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxjaXJjbGUgY3g9IjQ0OS42IiBjeT0iMTY5LjYiIHI9IjkuMCIgZmlsbD0iIzFmNWZhOCIvPgo8Y2lyY2xlIGN4PSIzOTEuNyIgY3k9IjI4Ni43IiByPSI5LjAiIGZpbGw9IiMxZjVmYTgiLz4KPGNpcmNsZSBjeD0iMzc1LjIiIGN5PSIzMDAuNCIgcj0iOS4wIiBmaWxsPSIjMWY1ZmE4Ii8+CjxjaXJjbGUgY3g9IjM4Ny42IiBjeT0iMzgzLjEiIHI9IjkuMCIgZmlsbD0iIzFmNWZhOCIvPgo8Y2lyY2xlIGN4PSIyNjcuNyIgY3k9IjM5MC4wIiByPSI5LjAiIGZpbGw9IiMxZjVmYTgiLz4KPGNpcmNsZSBjeD0iMjg0LjMiIGN5PSIzNDguNyIgcj0iOS4wIiBmaWxsPSIjMWY1ZmE4Ii8+CjxjaXJjbGUgY3g9IjMwNC45IiBjeT0iMzIxLjEiIHI9IjkuMCIgZmlsbD0iIzFmNWZhOCIvPgo8Y2lyY2xlIGN4PSIzMzguMCIgY3k9IjI1OS4xIiByPSI5LjAiIGZpbGw9IiMxZjVmYTgiLz4KPGNpcmNsZSBjeD0iMjkyLjUiIGN5PSIxOTAuMiIgcj0iOS4wIiBmaWxsPSIjMWY1ZmE4Ii8+CjxjaXJjbGUgY3g9IjM0Mi4xIiBjeT0iMTc2LjQiIHI9IjkuMCIgZmlsbD0iIzFmNWZhOCIvPgo8Y2lyY2xlIGN4PSI1MzIuMyIgY3k9IjgwLjAiIHI9IjkuMCIgZmlsbD0iIzFmNWZhOCIvPgo8dGV4dCB4PSI0NjMuNiIgeT0iMTg1LjYiIHRleHQtYW5jaG9yPSJzdGFydCI+TGVldXdhcmRlbjwvdGV4dD4KPHRleHQgeD0iNDA1LjciIHk9IjI4Mi43IiB0ZXh0LWFuY2hvcj0ic3RhcnQiPlNuZWVrPC90ZXh0Pgo8dGV4dCB4PSIzNjEuMiIgeT0iMzE0LjQiIHRleHQtYW5jaG9yPSJlbmQiPklKbHN0PC90ZXh0Pgo8dGV4dCB4PSI0MDEuNiIgeT0iMzg5LjEiIHRleHQtYW5jaG9yPSJzdGFydCI+U2xvdGVuPC90ZXh0Pgo8dGV4dCB4PSIyNTMuNyIgeT0iMzk2LjAiIHRleHQtYW5jaG9yPSJlbmQiPlN0YXZvcmVuPC90ZXh0Pgo8dGV4dCB4PSIyNzAuMyIgeT0iMzU0LjciIHRleHQtYW5jaG9yPSJlbmQiPkhpbmRlbG9vcGVuPC90ZXh0Pgo8dGV4dCB4PSIyOTAuOSIgeT0iMzI1LjEiIHRleHQtYW5jaG9yPSJlbmQiPldvcmt1bTwvdGV4dD4KPHRleHQgeD0iMzI0LjAiIHk9IjI2MS4xIiB0ZXh0LWFuY2hvcj0iZW5kIj5Cb2xzd2FyZDwvdGV4dD4KPHRleHQgeD0iMjc4LjUiIHk9IjE5Ni4yIiB0ZXh0LWFuY2hvcj0iZW5kIj5IYXJsaW5nZW48L3RleHQ+Cjx0ZXh0IHg9IjM0Mi4xIiB5PSIxNjAuNCIgdGV4dC1hbmNob3I9Im1pZGRsZSI+RnJhbmVrZXI8L3RleHQ+Cjx0ZXh0IHg9IjU0Ni4zIiB5PSI4Ni4wIiB0ZXh0LWFuY2hvcj0ic3RhcnQiPkRva2t1bTwvdGV4dD4KPC9zdmc+Cg==" alt="The same cities, connected by the ten cables of the table" /></p>
+<p>The library can do it too:
+<code>WeightedGraph.undirected(cables).minimumSpanningTree()</code>. Its
+total is a <code>Length</code>, just like the cables.</p>
+</details>
+
+<h2 id="step-4-why-does-that-work">Step 4: why does that work?</h2>
+<p>Usually, being greedy is not smart. If you always eat the nicest
+thing first, dinner ends badly. So why can&#39;t you regret a cable here?
+Try to prove it.</p>
+<details>
+<summary>Hint</summary>
+
+<p>Suppose that somebody has a cheaper network, <em>without</em> your
+shortest cable. What happens if you add that cable to it?</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Then there is a circle in it. Take away another cable of that circle.
+Everybody is still connected, and the network didn&#39;t get longer, because
+your cable was the shortest one of all. So there is always a best
+network that has the shortest cable in it.</p>
+<p>You can repeat this for the next cable. Look at one of the two groups
+that it connects. Every network needs <em>some</em> cable from that
+group to the rest, and you took the shortest one there is.</p>
+</details>
+
+<p>In 1926, a mathematician in what is now the Czech Republic, Otakar
+Borůvka, was the first one to publish a solution. A friend who worked
+for a power company had asked him: how do you connect the towns of
+Moravia to electricity with as little cable as possible? That was long
+before the first computer.</p>
+<h2 id="step-5-a-digger-in-the-wrong-place">Step 5: a digger in the
+wrong place</h2>
+<p>One day, somebody digs a hole and cuts one cable. For each of the ten
+cables: which cities can&#39;t reach each other anymore? Is there a cable
+that you can miss?</p>
+<details>
+<summary>The answer</summary>
+
+<p>No, not one. In a tree, there is only one way from one city to
+another. So every cut splits the network into two. The worst one is
+between Bolsward and Harlingen: then four cities in the north lose the
+other seven.</p>
+<p><code>network.graph().bridges()</code> finds all links that you can&#39;t
+miss, and it finds ten.</p>
+<p>The cheapest network is also the weakest one. You saved on everything
+that you don&#39;t need on a normal day.</p>
+</details>
+
+<h2 id="step-6-a-backup">Step 6: a backup</h2>
+<p>Add cables, so that <em>one</em> cut never splits the network. Add as
+few kilometers as possible. How long is the network now?</p>
+<details>
+<summary>Hint: how many extra cables?</summary>
+
+<p>Some cities have only one cable, and each of them needs a second one.
+Which cities are they? So how many extra cables do you need at
+least?</p>
+<p>Then try all groups of two cables. If that doesn&#39;t work, try
+three.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Four cities have only one cable: Sneek, Sloten, Stavoren and Dokkum.
+A cable has two ends, so you need at least two. And two are enough:</p>
+<ul>
+<li>Sloten – Stavoren, 19.5 km</li>
+<li>Sneek – Dokkum, 40.3 km</li>
+</ul>
+<p>Now the network is <strong>168.5 km</strong>, so 55% longer than the
+cheapest one.</p>
+</details>
+
+<h2 id="step-7-ask-the-skaters">Step 7: ask the skaters</h2>
+<p>Is that the shortest <em>safe</em> network? Not at all! You kept all
+ten old cables, but nobody asked you to do that. A ring is safe too:
+after one cut, you can always go around the other way.</p>
+<p>Take the ring of the Elfstedentocht, in the order of the table, and
+back to Leeuwarden. How long is it, in straight lines? And can you find
+a shorter ring?</p>
+<details>
+<summary>The answer</summary>
+
+<p><strong>157.3 km</strong>, so 11 km shorter than the cheapest tree
+with a backup! Whoever knows from the start that it must be safe, builds
+something else than somebody who repairs it later.</p>
+<p>And there is no shorter ring. The skaters have been going around in
+the best possible order all the time. Finding that out is much harder
+than step 3, because being greedy doesn&#39;t work for a ring. Our solution
+tries all orders, but stops as soon as one gets too long.</p>
+</details>
+
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>Faster:</strong> in the tree, a message from Stavoren to
+Sloten goes a long way around. How long is it? And after the backup of
+step 6?</li>
+<li><strong>Your own country:</strong> take ten cities that you know.
+Look up where they are, and find the cheapest network.</li>
+<li><strong>Money:</strong> a cable costs less if you dig next to a road
+that is open anyway. Make a weight that isn&#39;t a <code>Length</code>.
+What has to change in your program?</li>
+</ul>
+<details>
+<summary>Some answers</summary>
+
+<ul>
+<li><strong>Faster:</strong> 46.6 km through the tree, and 19.5 km with
+the backup.</li>
+<li><strong>Money:</strong> almost nothing, if your methods work for
+every kind of weight, just like the library.</li>
+</ul>
+</details>
+
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<p>The places are rounded to 0.01 degree, so a distance can be up to a
+kilometer wrong. The straight lines go through lakes and houses, and the
+real tour is longer, because ice doesn&#39;t go in a straight line. Real
+internet cables usually do lie in rings, exactly because of the
+diggers.</p>
+<p>That the ring is the shortest <em>safe</em> network was not a
+question here. We only know that no other ring is shorter. Maybe there
+is a safe network of another shape that is better still.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>The first solution:</strong> <a href="https://en.wikipedia.org/wiki/Bor%C5%AFvka%27s_algorithm">Borůvka&#39;s
+algorithm</a> and <a href="https://en.wikipedia.org/wiki/Otakar_Bor%C5%AFvka">Otakar
+Borůvka</a> on Wikipedia. Our way in step 3 is the one of Joseph
+Kruskal, from 1956.</li>
+<li><strong>How many trees there are:</strong> <a href="https://en.wikipedia.org/wiki/Cayley%27s_formula">Cayley&#39;s
+formula</a> on Wikipedia.</li>
+<li><strong>The eleven cities:</strong> <a href="https://en.wikipedia.org/wiki/Elfstedentocht">Elfstedentocht</a>
+on Wikipedia. The places are from the pages of the cities and from <a href="https://www.geonames.org/">GeoNames</a>, which everybody may use
+under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY
+4.0</a>. We rounded them.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p>These were the exercises about networks. Did you know that they began
+with a walk through a city? Read about it in <a href="../../level-3/1_the_bridges/the_bridges.html">The bridges of
+Königsberg</a>.</p>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
+</body>
+</html>

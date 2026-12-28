@@ -1,6 +1,6 @@
 # For teachers: choose a maths exercise
 
-**Twenty-nine exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
+**Thirty-five exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
 
@@ -9,7 +9,7 @@
 ## Where to start
 
 - **They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Three doors: it starts with an empty file, but the page helps with every step. In The same birthday, the methods are there already, and students only fill them in.
-- **They know some Java:** choose what fits your lesson. The exercises about color and statistics can start anywhere.
+- **They know some Java:** choose what fits your lesson. The exercises about color, statistics and networks can start anywhere.
 
 ## What is different in maths
 
@@ -33,13 +33,13 @@ The topics in this table are close to those of the [IB Diploma](https://www.ibo.
 | Change, and adding up small pieces | [Rabbits and foxes](../exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md), [A cozy lamp](../exercises/docs/color/5_a_cozy_lamp/a_cozy_lamp.md) |  |
 | Powers and ratios | [Light and paint](../exercises/docs/color/1_light_and_paint/light_and_paint.md), [Can you read this?](../exercises/docs/color/2_can_you_read_this/can_you_read_this.md) | `Rgb`, `Luminance`, `ContrastRatio` |
 | Matrices | [One in twelve](../exercises/docs/color/3_one_in_twelve/one_in_twelve.md), [A smaller photo](../exercises/docs/color/7_a_smaller_photo/a_smaller_photo.md) | `LinearRgb`, `YCbCr` |
-| Networks and proofs | [The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md) |  |
+| Networks and proofs | [The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md), [More friends than you](../exercises/docs/networks/1_more_friends_than_you/more_friends_than_you.md), [Six steps away](../exercises/docs/networks/2_six_steps_away/six_steps_away.md), [Close a road](../exercises/docs/networks/3_close_a_road/close_a_road.md), [The most important page](../exercises/docs/networks/4_the_most_important_page/the_most_important_page.md), [The airport that closes](../exercises/docs/networks/5_the_airport_that_closes/the_airport_that_closes.md), [The cheapest cable](../exercises/docs/networks/6_the_cheapest_cable/the_cheapest_cable.md) | `Graph`, `WeightedGraph`, `Path`, `PageRank`, `Centrality` |
 | Voting, and what is fair | [Who won the vote?](../exercises/docs/level-2/8_who_won_the_vote/who_won_the_vote.md), [The best room](../exercises/docs/level-2/9_the_best_room/the_best_room.md) | `Tally`, `Seats`, `Ballots`, `SingleWinner`, `Condorcet`, `WeightedVote`, `RentDivision`, `AdjustedWinner` |
 | **Not yet** | Graphs of functions, quadratic equations, sequences, rules for derivatives and integrals, complex numbers |  |
 
 ## Choose an exercise
 
-Short on time? After the step in the last column, students have the answer to the main question. Some of the Java in the table comes later, such as the recursion in The game that stopped and the interface in Find pi. Seven exercises about [color](#color-one-subject-for-all-ages) and six about [statistics](#statistics-right-numbers-that-fool-you) have their own tables.
+Short on time? After the step in the last column, students have the answer to the main question. Some of the Java in the table comes later, such as the recursion in The game that stopped and the interface in Find pi. Seven exercises about [color](#color-one-subject-for-all-ages), six about [statistics](#statistics-right-numbers-that-fool-you) and six about [networks](#networks-everything-is-connected) have their own tables.
 
 ### Level 1: from about 13 years old
 
@@ -99,6 +99,19 @@ These six also fit in a lesson about society, health or the news. Every number i
 | [5. Does the camera work?](../exercises/docs/statistics/5_does_the_camera_work/does_the_camera_work.md) | 2 | Averages, luck, a line through points | A simulation, sorting | Step 4 |
 | [6. Twenty tries](../exercises/docs/statistics/6_twenty_tries/twenty_tries.md) | 3 | The p-value, testing many things | Types with units, shuffling | Step 4 |
 
+### Networks: everything is connected
+
+These six also fit in a lesson about society, geography or computer science. They are not about how a computer stores a network, but about what networks do to us: an outbreak, a traffic jam, a search engine. Students can start anywhere. The library has a `Graph`, so they can begin with the question right away.
+
+| Exercise | Level | Maths | Java | Stop after |
+|---|---|---|---|---|
+| [1. More friends than you](../exercises/docs/networks/1_more_friends_than_you/more_friends_than_you.md) | 1 | The mean, counting links | A loop over a set, a simulation | Step 3 |
+| [2. Six steps away](../exercises/docs/networks/2_six_steps_away/six_steps_away.md) | 1 | Distances in a network, the mean | The remainder with `%`, a chart | Step 4 |
+| [3. Close a road](../exercises/docs/networks/3_close_a_road/close_a_road.md) | 2 | Choices that depend on each other | Types with units, a loop until nothing changes | Step 3 |
+| [4. The most important page](../exercises/docs/networks/4_the_most_important_page/the_most_important_page.md) | 2 | Chance, one-way links | A `Map`, a simulation, a drawing | Step 5 |
+| [5. The airport that closes](../exercises/docs/networks/5_the_airport_that_closes/the_airport_that_closes.md) | 3 | Random networks, comparing fairly | Sets, a simulation, choosing a measure | Step 4 |
+| [6. The cheapest cable](../exercises/docs/networks/6_the_cheapest_cable/the_cheapest_cable.md) | 3 | Trees, a proof about always taking the cheapest | `enum` with data, sorting, a search | Step 5 |
+
 **Do these first:** it helps to do
 
 - Three doors before The same birthday, and The same birthday before Is the test right?
@@ -108,6 +121,7 @@ These six also fit in a lesson about society, health or the news. Every number i
 - Light and paint before Can you read this?
 - The average income before the other exercises about statistics, if the median is new
 - Is the test right? before Twenty tries
+- More friends than you before The airport that closes, because its popular students are the hubs
 - One in twelve before The map that lies, and The map that lies before the three of level 3
 
 ## Do it for real
@@ -141,8 +155,14 @@ These six also fit in a lesson about society, health or the news. Every number i
 | The planes that came back | Ask who took the bus today. Then ask who is not here because they missed it | Nothing |
 | Does the camera work? | Everybody rolls two dice. Give the lowest five a "lucky" pen, and roll again | Dice, pens |
 | Twenty tries | Everybody tosses a coin five times. Who has five the same has a "special talent". Test it again | Coins |
+| More friends than you | Give everybody a card with an invented name and a list of invented friends. Who has fewer friends than their friends have? | Cards |
+| Six steps away | Stand in a circle, and pass a ball to a neighbor until it is on the other side. Then give three pairs a rope across the circle, and do it again | A ball, ropes |
+| Close a road | Everybody chooses a route on paper, and you announce the travel times. Repeat it five times, with and without the bridge | Paper |
+| The most important page | Every student is a page with arrows to two others. One walks around as the surfer, with a die: a 6 is a jump. Count the visits | A die, paper |
+| The airport that closes | Connect students with ropes, once as a grid and once with two hubs. Then let some of them let go | Ropes |
+| The cheapest cable | Put eleven pins in a map, and connect them with as little thread as possible. Which group needs the least? | A map, pins, thread |
 
-**Take care:** a birthday is personal, so let students decide if they want to share theirs. The illness in Is the test right? is invented, but somebody in your class may be waiting for a real result. And play for counters, not for money. In The average income, use invented incomes, and never ask what somebody has at home.
+**Take care:** a birthday is personal, so let students decide if they want to share theirs. The illness in Is the test right? is invented, but somebody in your class may be waiting for a real result. And play for counters, not for money. In More friends than you, use invented friendships: never let a class count its own friends, because somebody may have none. In The average income, use invented incomes, and never ask what somebody has at home.
 
 In a class of 25, there is probably somebody who is color-blind, and they may not know it. So never test anybody in front of the others, and tell that One in twelve is not a medical test. If a student has questions about their own eyes, an optician can test them. For somebody who sees little difference between red and green, the exercises about color still work, because the program gives the numbers as well.
 
@@ -158,6 +178,8 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **A cozy lamp, step 6:** two lamps look exactly the same, and still they are different. What does that tell you about your eyes?
 
 - **The average income, step 3:** nine out of ten people are below average. Is the average wrong?
+- **More friends than you, step 2:** most girls have fewer friends than their friends have. Is something wrong with them?
+- **Close a road, step 3:** everybody makes the best choice, and everybody is late. Who should solve that?
 - **Ask a thousand people, step 2:** why doesn't it matter how large the country is?
 - **Who won the vote?, step 5:** all five teachers counted without a mistake. So what did the students want?
 
@@ -172,6 +194,7 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 
 - **The planes that came back, step 6:** which news did you see this week, where somebody is missing?
 - **Better or worse?, step 6:** the numbers can't tell you if you must split. What else do you need?
+- **The most important page, step 6:** you can fool a search engine. Should it be secret how it chooses?
 - **The best room, step 6:** the library believes everything that Ann says. Can a computer be fair if people don't tell the truth?
 
 **When are you really sure?**
@@ -184,11 +207,13 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **The same orange, step 2:** two formulas choose a different winner. Which one is right, and how could you find out?
 - **Does the camera work?, step 4:** half of the dangerous roads get no camera, so that you can compare. Is that fair to the people who live there?
 - **Twenty tries, step 5:** a food has a p-value of 0.2%. Would you eat it? What would you want to know first?
+- **The airport that closes, step 5:** you attacked the grid, and nothing happened. Is it safe now?
+- **The cheapest cable, step 6:** a backup looks like a waste of money, until the day that you need it. Who should pay for it?
 - **Who won the vote?, step 6:** why must you choose the way of counting *before* the vote?
 - **The bridges of Königsberg, step 4:** hundreds of random cities agree with the rule. What does a proof give you that this doesn't?
 
 ## Solutions and tests
 
-The complete programs are on the branch `solutions`: [see the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level, one for color and one for statistics, [see their tests](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises), or [download everything](https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip) to run them yourself.
+The complete programs are on the branch `solutions`: [see the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level, one for color, one for statistics and one for networks, [see their tests](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises), or [download everything](https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip) to run them yourself.
 
 There are no tests for students, because they choose their own names for methods. The tests of the solutions only fit our own programs.

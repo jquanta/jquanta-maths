@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Eight girls as dots, with lines between friends. Sue and Alice have four lines, Betty and Tina have one">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Who has the most friends?</text>
+<path d="M90.0 130.0L240.0 130.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<path d="M240.0 130.0L400.0 215.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<path d="M240.0 130.0L240.0 310.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<path d="M240.0 130.0L470.0 110.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<path d="M400.0 215.0L400.0 350.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<path d="M400.0 215.0L240.0 310.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<path d="M400.0 215.0L470.0 110.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<path d="M240.0 310.0L400.0 350.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<path d="M470.0 110.0L610.0 190.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<path d="M610.0 190.0L715.0 300.0" stroke="#8b949e" stroke-width="4" stroke-linecap="round"/>
+<circle cx="90.0" cy="130.0" r="38.0" fill="#1f5fa8"/>
+<text x="90.0" y="136.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="18">Betty</text>
+<circle cx="240.0" cy="130.0" r="38.0" fill="#c8452f"/>
+<text x="240.0" y="136.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="18">Sue</text>
+<circle cx="400.0" cy="215.0" r="38.0" fill="#c8452f"/>
+<text x="400.0" y="221.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="18">Alice</text>
+<circle cx="240.0" cy="310.0" r="38.0" fill="#1f5fa8"/>
+<text x="240.0" y="316.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="18">Dale</text>
+<circle cx="400.0" cy="350.0" r="38.0" fill="#1f5fa8"/>
+<text x="400.0" y="356.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="18">Jane</text>
+<circle cx="470.0" cy="110.0" r="38.0" fill="#1f5fa8"/>
+<text x="470.0" y="116.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="18">Pam</text>
+<circle cx="610.0" cy="190.0" r="38.0" fill="#1f5fa8"/>
+<text x="610.0" y="196.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="18">Carol</text>
+<circle cx="715.0" cy="300.0" r="38.0" fill="#1f5fa8"/>
+<text x="715.0" y="306.0" text-anchor="middle" fill="#fff" font-weight="bold" font-size="18">Tina</text>
+</svg>

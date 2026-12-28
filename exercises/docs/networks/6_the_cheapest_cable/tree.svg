@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Eleven cities in Friesland as dots, connected by the ten cables of the cheapest network">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">The cheapest network: 108.7 km</text>
+<path d="M391.7 286.7L375.2 300.4" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<path d="M284.3 348.7L304.9 321.1" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<path d="M267.7 390.0L284.3 348.7" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<path d="M292.5 190.2L342.1 176.4" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<path d="M375.2 300.4L338.0 259.1" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<path d="M304.9 321.1L338.0 259.1" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<path d="M338.0 259.1L292.5 190.2" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<path d="M375.2 300.4L387.6 383.1" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<path d="M449.6 169.6L342.1 176.4" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<path d="M449.6 169.6L532.3 80.0" stroke="#c8452f" stroke-width="5" stroke-linecap="round"/>
+<circle cx="449.6" cy="169.6" r="9.0" fill="#1f5fa8"/>
+<circle cx="391.7" cy="286.7" r="9.0" fill="#1f5fa8"/>
+<circle cx="375.2" cy="300.4" r="9.0" fill="#1f5fa8"/>
+<circle cx="387.6" cy="383.1" r="9.0" fill="#1f5fa8"/>
+<circle cx="267.7" cy="390.0" r="9.0" fill="#1f5fa8"/>
+<circle cx="284.3" cy="348.7" r="9.0" fill="#1f5fa8"/>
+<circle cx="304.9" cy="321.1" r="9.0" fill="#1f5fa8"/>
+<circle cx="338.0" cy="259.1" r="9.0" fill="#1f5fa8"/>
+<circle cx="292.5" cy="190.2" r="9.0" fill="#1f5fa8"/>
+<circle cx="342.1" cy="176.4" r="9.0" fill="#1f5fa8"/>
+<circle cx="532.3" cy="80.0" r="9.0" fill="#1f5fa8"/>
+<text x="463.6" y="185.6" text-anchor="start">Leeuwarden</text>
+<text x="405.7" y="282.7" text-anchor="start">Sneek</text>
+<text x="361.2" y="314.4" text-anchor="end">IJlst</text>
+<text x="401.6" y="389.1" text-anchor="start">Sloten</text>
+<text x="253.7" y="396.0" text-anchor="end">Stavoren</text>
+<text x="270.3" y="354.7" text-anchor="end">Hindeloopen</text>
+<text x="290.9" y="325.1" text-anchor="end">Workum</text>
+<text x="324.0" y="261.1" text-anchor="end">Bolsward</text>
+<text x="278.5" y="196.2" text-anchor="end">Harlingen</text>
+<text x="342.1" y="160.4" text-anchor="middle">Franeker</text>
+<text x="546.3" y="86.0" text-anchor="start">Dokkum</text>
+</svg>

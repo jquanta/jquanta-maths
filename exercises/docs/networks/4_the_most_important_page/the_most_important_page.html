@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>The most important page</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
+<h1 id="the-most-important-page">The most important page</h1>
+<p><strong>You search for &quot;cats&quot;, and there are millions of pages.
+Somebody has to choose which one comes first, without reading them.
+How?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJOaW5lIHBhZ2VzIHdpdGggYXJyb3dzIGJldHdlZW4gdGhlbS4gIj4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0MjAiIHJ4PSIxMiIgZmlsbD0iI2Y0ZjdmYiIvPgo8dGV4dCB4PSI0MDAiIHk9IjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCI+V2hvIGNvbWVzIGZpcnN0PzwvdGV4dD4KPGRlZnM+PG1hcmtlciBpZD0iYSIgdmlld0JveD0iMCAwIDEwIDEwIiByZWZYPSI5IiByZWZZPSI1IiBtYXJrZXJXaWR0aD0iNSIgbWFya2VySGVpZ2h0PSI1IiBvcmllbnQ9ImF1dG8iPjxwYXRoIGQ9Ik0wIDBMMTAgNUwwIDEwWiIgZmlsbD0iIzhiOTQ5ZSIvPjwvbWFya2VyPjwvZGVmcz4KPHBhdGggZD0iTTM2My45IDE5Ni41TDIzMy4xIDE1Ni4wIiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0zNjIuNiAyMzAuOUwyNDcuMyAzMDUuNyIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNMjI2LjEgMTY4LjVMMzU2LjkgMjA5LjAiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTE1NS43IDE3MS44TDEwMi4wIDIyMC44IiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0yMzAuMCAxNTEuNUw1NTcuMCAxNjMuNCIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNMTA5LjMgMjMzLjJMMTYzLjAgMTg0LjIiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTYyMi42IDE5OC43TDY4MC4yIDI1OC44IiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik01NjEuMiAxNzQuN0w0NDEuNyAyMDQuNiIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNNjkyLjQgMjUxLjNMNjM0LjggMTkxLjIiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTI1Mi40IDMxOS4xTDM2Ny43IDI0NC4zIiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0xODAuMyAzMTUuMkwxMTIuMyAyNzYuMyIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNNTY2LjggMzI3LjZMNDM1LjYgMjM5LjEiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTYzNC44IDMzMC4zTDY3Ny42IDMwNi4yIiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik02MDAuMCAzMTAuMEw2MDAuMCAyMDguMCIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNNDA2LjcgMTM0LjlMNDAzLjYgMTcyLjEiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTQ0Ny41IDEwOC44TDU1OS43IDE1MC4xIiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik00MDcuNSAzMzUuMUw0MDIuNyAyNTcuOSIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNNDM2LjggMzQ1LjNMNTcxLjIgMTk2LjkiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPGNpcmNsZSBjeD0iNDAwLjAiIGN5PSIyMTUuMCIgcj0iNDAuMCIgZmlsbD0iIzFmNWZhOCIvPgo8dGV4dCB4PSI0MDAuMCIgeT0iMjIwLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEyIj5FbmN5Y2xvcGVkaWE8L3RleHQ+CjxjaXJjbGUgY3g9IjE5MC4wIiBjeT0iMTUwLjAiIHI9IjQwLjAiIGZpbGw9IiMxZjVmYTgiLz4KPHRleHQgeD0iMTkwLjAiIHk9IjE1Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+TmV3czwvdGV4dD4KPGNpcmNsZSBjeD0iMjE1LjAiIGN5PSIzMzUuMCIgcj0iNDAuMCIgZmlsbD0iIzFmNWZhOCIvPgo8dGV4dCB4PSIyMTUuMCIgeT0iMzQxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE2Ij5TY2hvb2w8L3RleHQ+CjxjaXJjbGUgY3g9Ijc1LjAiIGN5PSIyNTUuMCIgcj0iNDAuMCIgZmlsbD0iIzFmNWZhOCIvPgo8dGV4dCB4PSI3NS4wIiB5PSIyNjEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTYiPldlYXRoZXI8L3RleHQ+CjxjaXJjbGUgY3g9IjYwMC4wIiBjeT0iMTY1LjAiIHI9IjQwLjAiIGZpbGw9IiMxZjVmYTgiLz4KPHRleHQgeD0iNjAwLjAiIHk9IjE3MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+VmlkZW9zPC90ZXh0Pgo8Y2lyY2xlIGN4PSI3MTUuMCIgY3k9IjI4NS4wIiByPSI0MC4wIiBmaWxsPSIjMWY1ZmE4Ii8+Cjx0ZXh0IHg9IjcxNS4wIiB5PSIyOTEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTYiPlNob3A8L3RleHQ+CjxjaXJjbGUgY3g9IjYwMC4wIiBjeT0iMzUwLjAiIHI9IjQwLjAiIGZpbGw9IiMxZjVmYTgiLz4KPHRleHQgeD0iNjAwLjAiIHk9IjM1Ni4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+UmVjaXBlczwvdGV4dD4KPGNpcmNsZSBjeD0iNDEwLjAiIGN5PSI5NS4wIiByPSI0MC4wIiBmaWxsPSIjYzg0NTJmIi8+Cjx0ZXh0IHg9IjQxMC4wIiB5PSIxMDEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTYiPkNhdHM8L3RleHQ+CjxjaXJjbGUgY3g9IjQxMC4wIiBjeT0iMzc1LjAiIHI9IjQwLjAiIGZpbGw9IiNjODQ1MmYiLz4KPHRleHQgeD0iNDEwLjAiIHk9IjM4MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+RG9nczwvdGV4dD4KPC9zdmc+Cg==" alt="Nine pages with arrows between them, for the links. Six arrows go to the encyclopedia, and none to the cats and the dogs" /></p>
+<ul>
+<li><strong>Level:</strong> 2, from about 15 years old</li>
+<li><strong>Maths:</strong> chance, and a network with one-way
+links</li>
+<li><strong>Java:</strong> a <code>Map</code>, a simulation, a
+drawing</li>
+<li><strong>You get:</strong> an empty file, and the library to make a
+network</li>
+</ul>
+<p>In 1996, two students in California, Larry Page and Sergey Brin, had
+an idea. If somebody puts a link to your page on theirs, they think that
+it&#39;s worth a visit. So a link is a kind of vote. Their search engine was
+better than all others, and they called it Google.</p>
+<p>But who may vote? And can you cheat?</p>
+<h2 id="step-1-count-the-links">Step 1: count the links</h2>
+<p>Here is a very small web:</p>
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Has links to</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encyclopedia</td>
+<td>News, School</td>
+</tr>
+<tr>
+<td>News</td>
+<td>Encyclopedia, Weather, Videos</td>
+</tr>
+<tr>
+<td>Weather</td>
+<td>News</td>
+</tr>
+<tr>
+<td>Videos</td>
+<td>Shop, Encyclopedia</td>
+</tr>
+<tr>
+<td>Shop</td>
+<td>Videos</td>
+</tr>
+<tr>
+<td>School</td>
+<td>Encyclopedia, Weather</td>
+</tr>
+<tr>
+<td>Recipes</td>
+<td>Encyclopedia, Shop, Videos</td>
+</tr>
+<tr>
+<td>Cats</td>
+<td>Encyclopedia, Videos</td>
+</tr>
+<tr>
+<td>Dogs</td>
+<td>Encyclopedia, Videos</td>
+</tr>
+</tbody>
+</table>
+<p>A link works one way: the cats have a link to the encyclopedia, but
+the encyclopedia doesn&#39;t have one to the cats. So this time you need
+<code>Graph.directed(...)</code>, with a <code>Link</code> for each of
+them.</p>
+<p>How many links go <em>to</em> each page?
+<code>web.comingFrom(page)</code> gives you the pages that have one.</p>
+<p>Work in
+<code>exercises/src/main/java/jquanta/maths/exercises/networks/TheMostImportantPage.java</code>.</p>
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>Links to it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encyclopedia</td>
+<td>6</td>
+</tr>
+<tr>
+<td>Videos</td>
+<td>5</td>
+</tr>
+<tr>
+<td>News</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Weather</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Shop</td>
+<td>2</td>
+</tr>
+<tr>
+<td>School</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Recipes, Cats, Dogs</td>
+<td>0</td>
+</tr>
+</tbody>
+</table>
+</details>
+
+<h2 id="step-2-a-surfer-without-a-plan">Step 2: a surfer without a
+plan</h2>
+<p>Is every vote worth the same? A link from the encyclopedia, which
+everybody visits, should count for more than one from the dogs. But then
+you first have to know which pages are important, and that was the
+question!</p>
+<p>Page and Brin found a way out. Think of somebody who surfs without
+any plan. They click on a random link, and then on a random link on the
+next page, and so on. On which pages is this surfer most often?</p>
+<p>Sometimes, the surfer gets bored, and types the address of a random
+page. Let that happen in 15% of the steps. In the other 85%, they click
+on a link.</p>
+<p>Write a method <code>surf</code> that takes a million steps, and
+counts how often the surfer is on each page. Give back a
+<code>Map&lt;String, Probability&gt;</code>.</p>
+<details>
+<summary>Hint: one step</summary>
+
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="bu">List</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> choices <span class="op">=</span> random<span class="op">.</span><span class="fu">nextDouble</span><span class="op">()</span> <span class="op">&lt;</span> <span class="fl">0.85</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">?</span> links<span class="op">.</span><span class="fu">get</span><span class="op">(</span>here<span class="op">)</span> <span class="op">:</span> pages<span class="op">;</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>here <span class="op">=</span> choices<span class="op">.</span><span class="fu">get</span><span class="op">(</span>random<span class="op">.</span><span class="fu">nextInt</span><span class="op">(</span>choices<span class="op">.</span><span class="fu">size</span><span class="op">()));</span></span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>visits<span class="op">.</span><span class="fu">merge</span><span class="op">(</span>here<span class="op">,</span> <span class="dv">1</span><span class="op">,</span> <span class="bu">Integer</span><span class="op">::</span>sum<span class="op">);</span></span></code></pre></div>
+<p>Here, <code>links</code> is a <code>Map</code> with a list of links
+for every page. If you make those lists once, before you start, it&#39;s
+much faster.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Page</th>
+<th>The surfer is there</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Encyclopedia</td>
+<td>22.0%</td>
+</tr>
+<tr>
+<td>News</td>
+<td>21.6%</td>
+</tr>
+<tr>
+<td>Videos</td>
+<td>18.0%</td>
+</tr>
+<tr>
+<td>Weather</td>
+<td>12.5%</td>
+</tr>
+<tr>
+<td>School</td>
+<td>11.0%</td>
+</tr>
+<tr>
+<td>Shop</td>
+<td>9.8%</td>
+</tr>
+<tr>
+<td>Recipes, Cats, Dogs</td>
+<td>1.7% each</td>
+</tr>
+</tbody>
+</table>
+<p>This is the <strong>PageRank</strong> of the page. Look at the news:
+only two pages have a link to it, and still it is almost as important as
+the encyclopedia. One of the two <em>is</em> the encyclopedia, which has
+only two links to give. The videos have five links, but most of them
+come from pages that nobody visits.</p>
+</details>
+
+<h2 id="step-3-why-get-bored">Step 3: why get bored?</h2>
+<p>Take away one link: the one from the videos to the encyclopedia. Let
+the surfer never get bored, so they always click. What happens?</p>
+<details>
+<summary>The answer</summary>
+
+<p>The videos and the shop get 50% each, and all others 0%. These two
+only have links to each other. So as soon as the surfer is there, they
+never get out. It&#39;s a trap!</p>
+<p>With 15% random jumps, the surfer always gets out again. Then the
+videos have about 32%, and the encyclopedia still has 9%.</p>
+</details>
+
+<h2 id="step-4-without-luck">Step 4: without luck</h2>
+<p>Your surfer needs a million steps, and is still a little bit wrong.
+With maths, you can find the exact answer. Give every page the same rank
+to begin with. Then let every page divide 85% of its rank over its
+links, and divide the rest over all pages. Do that again and again,
+until nothing changes anymore.</p>
+<p>The library does that: <code>PageRank.of(web).ranks()</code>. Compare
+it with your surfer. Then draw the web with <code>SimpleDrawing</code>,
+with a circle for every page. The more important it is, the larger the
+circle.</p>
+<details>
+<summary>Hint: how large?</summary>
+
+<p>If a page is four times as important, make the <em>area</em> of the
+circle four times as large. Then the radius is only twice as large, so
+use the square root. Otherwise, your drawing exaggerates.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>The numbers are the same, up to about 0.1%. That&#39;s a good sign: two
+different ways give the same answer.</p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJOaW5lIHBhZ2VzIHdpdGggYXJyb3dzIGJldHdlZW4gdGhlbS4gVGhlIGVuY3ljbG9wZWRpYSwgdGhlIG5ld3MgYW5kIHRoZSB2aWRlb3MgYXJlIHRoZSBsYXJnZXN0Ij4KPHJlY3Qgd2lkdGg9IjgwMCIgaGVpZ2h0PSI0MjAiIHJ4PSIxMiIgZmlsbD0iI2Y0ZjdmYiIvPgo8dGV4dCB4PSI0MDAiIHk9IjQ2IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjI0IiBmb250LXdlaWdodD0iYm9sZCI+VGhlIGxhcmdlciwgdGhlIG1vcmUgaW1wb3J0YW50PC90ZXh0Pgo8ZGVmcz48bWFya2VyIGlkPSJhIiB2aWV3Qm94PSIwIDAgMTAgMTAiIHJlZlg9IjkiIHJlZlk9IjUiIG1hcmtlcldpZHRoPSI1IiBtYXJrZXJIZWlnaHQ9IjUiIG9yaWVudD0iYXV0byI+PHBhdGggZD0iTTAgMEwxMCA1TDAgMTBaIiBmaWxsPSIjOGI5NDllIi8+PC9tYXJrZXI+PC9kZWZzPgo8cGF0aCBkPSJNMzM3LjEgMTg4LjJMMjU5LjMgMTY0LjEiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTMzOS4xIDI0Ni4xTDI1NC4xIDMwMS4zIiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0yNTIuMyAxNzYuNkwzMzAuMSAyMDAuNyIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNMTM1LjUgMTkwLjNMMTEwLjQgMjEzLjIiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTI1Ny4zIDE1Mi41TDUzNS41IDE2Mi42IiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik0xMTcuNiAyMjUuNkwxNDIuNyAyMDIuNiIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNNjM3LjUgMjE0LjNMNjc2LjUgMjU0LjkiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTU0MC4zIDE3OS45TDQ2OC45IDE5Ny44IiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik02ODguNiAyNDcuNEw2NDkuNyAyMDYuNyIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNMjU5LjIgMzE0LjdMMzQ0LjIgMjU5LjUiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTE3My4yIDMxMS4xTDEyMi4xIDI4MS45IiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik01ODQuMyAzMzkuNEw0NTguOSAyNTQuNyIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNNjE2LjUgMzQwLjdMNjcyLjkgMzA4LjgiIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTYwMC4wIDMzMS4xTDYwMC4wIDIyOS41IiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik00MDguNCAxMTMuOEw0MDUuOSAxNDQuMiIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8cGF0aCBkPSJNNDI3LjcgMTAxLjVMNTM5LjUgMTQyLjciIHN0cm9rZT0iIzhiOTQ5ZSIgc3Ryb2tlLXdpZHRoPSIzIiBzdHJva2UtbGluZWNhcD0icm91bmQiIG1hcmtlci1lbmQ9InVybCgjYSkiLz4KPHBhdGggZD0iTTQwOC44IDM1Ni4xTDQwNC40IDI4NS45IiBzdHJva2U9IiM4Yjk0OWUiIHN0cm9rZS13aWR0aD0iMyIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBtYXJrZXItZW5kPSJ1cmwoI2EpIi8+CjxwYXRoIGQ9Ik00MjIuNyAzNjEuMEw1NTYuNyAyMTIuOCIgc3Ryb2tlPSIjOGI5NDllIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgbWFya2VyLWVuZD0idXJsKCNhKSIvPgo8Y2lyY2xlIGN4PSI0MDAuMCIgY3k9IjIxNS4wIiByPSI2OC4wIiBmaWxsPSIjMWY1ZmE4Ii8+Cjx0ZXh0IHg9IjQwMC4wIiB5PSIyMjEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTciPkVuY3ljbG9wZWRpYTwvdGV4dD4KPGNpcmNsZSBjeD0iMTkwLjAiIGN5PSIxNTAuMCIgcj0iNjcuNCIgZmlsbD0iIzFmNWZhOCIvPgo8dGV4dCB4PSIxOTAuMCIgeT0iMTU2LjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE3Ij5OZXdzPC90ZXh0Pgo8Y2lyY2xlIGN4PSIyMTUuMCIgY3k9IjMzNS4wIiByPSI0OC4xIiBmaWxsPSIjMWY1ZmE4Ii8+Cjx0ZXh0IHg9IjIxNS4wIiB5PSIzNDEuMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZmlsbD0iI2ZmZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtc2l6ZT0iMTciPlNjaG9vbDwvdGV4dD4KPGNpcmNsZSBjeD0iNzUuMCIgY3k9IjI1NS4wIiByPSI1MS4zIiBmaWxsPSIjMWY1ZmE4Ii8+Cjx0ZXh0IHg9Ijc1LjAiIHk9IjI2MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNyI+V2VhdGhlcjwvdGV4dD4KPGNpcmNsZSBjeD0iNjAwLjAiIGN5PSIxNjUuMCIgcj0iNjEuNSIgZmlsbD0iIzFmNWZhOCIvPgo8dGV4dCB4PSI2MDAuMCIgeT0iMTcxLjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZpbGw9IiNmZmYiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE3Ij5WaWRlb3M8L3RleHQ+CjxjaXJjbGUgY3g9IjcxNS4wIiBjeT0iMjg1LjAiIHI9IjQ1LjQiIGZpbGw9IiMxZjVmYTgiLz4KPHRleHQgeD0iNzE1LjAiIHk9IjI5MS4wIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmaWxsPSIjZmZmIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIxNiI+U2hvcDwvdGV4dD4KPGNpcmNsZSBjeD0iNjAwLjAiIGN5PSIzNTAuMCIgcj0iMTguOSIgZmlsbD0iIzFmNWZhOCIvPgo8dGV4dCB4PSI2MjYuMCIgeT0iMzU2LjAiIHRleHQtYW5jaG9yPSJzdGFydCI+UmVjaXBlczwvdGV4dD4KPGNpcmNsZSBjeD0iNDEwLjAiIGN5PSI5NS4wIiByPSIxOC45IiBmaWxsPSIjYzg0NTJmIi8+Cjx0ZXh0IHg9IjQzNi4wIiB5PSIxMDEuMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5DYXRzPC90ZXh0Pgo8Y2lyY2xlIGN4PSI0MTAuMCIgY3k9IjM3NS4wIiByPSIxOC45IiBmaWxsPSIjYzg0NTJmIi8+Cjx0ZXh0IHg9IjQzNi4wIiB5PSIzODEuMCIgdGV4dC1hbmNob3I9InN0YXJ0Ij5Eb2dzPC90ZXh0Pgo8L3N2Zz4K" alt="The same nine pages, but now the encyclopedia, the news and the videos are the largest, and the recipes, the cats and the dogs are very small" /></p>
+</details>
+
+<h2 id="step-5-cats-against-dogs">Step 5: cats against dogs</h2>
+<p>The owner of the cats wants to be higher up. They make five new pages
+about nothing, each with one link: to the cats. That is called a
+<strong>link farm</strong>.</p>
+<p>The owner of the dogs writes something really good. The encyclopedia
+puts one link to it, next to the two that it has already.</p>
+<p>Who counts more links? And who has the higher PageRank?</p>
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Links</th>
+<th>PageRank</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cats</td>
+<td>5</td>
+<td>5.6%</td>
+</tr>
+<tr>
+<td>Dogs</td>
+<td>1</td>
+<td><strong>7.3%</strong></td>
+</tr>
+</tbody>
+</table>
+<p>One good link beats five bad ones. Nobody has a link to the farm, so
+the surfer is almost never there. And a page that nobody visits has no
+vote to give.</p>
+</details>
+
+<h2 id="step-6-a-larger-farm">Step 6: a larger farm</h2>
+<p>Pages cost almost nothing. How many does the owner of the cats need,
+to win from the dogs after all?</p>
+<p>And there is a second trick. What if the cats have links to nothing
+but their five farm pages?</p>
+<details>
+<summary>The answer</summary>
+
+<p>With <strong>9</strong> pages, the cats are ahead. Every farm page
+still gets a few visits, from surfers who are bored.</p>
+<p>The second trick is even better: with only five pages, the cats get
+<strong>20%</strong>, and they are the most important page of the whole
+web! The surfer walks around between the cats and the farm, just like in
+the trap of step 3.</p>
+</details>
+
+<p>So the idea of 1996 is clever, but you can fool it. People really did
+that, and so Google keeps changing its rules. Now its computers try to
+recognize farms, and links from there don&#39;t count at all. What are the
+cats worth then?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Only <strong>1.7%</strong>, exactly what they had when they began.
+All that work for nothing.</p>
+</details>
+
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>Another surfer:</strong> what if the surfer is bored in half
+of the steps? Or only in 1%? Which pages win, and which ones lose?</li>
+<li><strong>Not only pages:</strong> you can rank everything with
+one-way links in this way. Take the results of a football competition:
+the loser of a match &quot;links&quot; to the winner. Is the number one of your
+PageRank also the champion?</li>
+<li><strong>A dead end:</strong> make a page without any links. What
+does your program do? What should it do?</li>
+</ul>
+<details>
+<summary>Some answers</summary>
+
+<ul>
+<li><strong>Another surfer:</strong> the more often they jump, the more
+equal all pages get. With only jumps, everybody has the same.</li>
+<li><strong>A dead end:</strong> <code>random.nextInt(0)</code> throws
+an exception. The surfer can only jump to a random page. That&#39;s what the
+library does too.</li>
+</ul>
+</details>
+
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<p>The ranks of this small web are exact. But in a web of only nine
+pages, a farm of nine is as large as everything else together. The real
+web has billions of pages, so one farm page is worth almost nothing
+there. People who cheated made farms of thousands of pages.</p>
+<p>Google still uses PageRank, but also hundreds of other things, such
+as the words on the page and where you are. Most of them are secret,
+precisely because of the farms.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>The idea, the 85% and the link farms:</strong> <a href="https://en.wikipedia.org/wiki/PageRank">PageRank</a> on
+Wikipedia.</li>
+<li><strong>How Google uses it now:</strong> <a href="https://ahrefs.com/blog/google-pagerank/">The evolution of Google
+PageRank</a> by Ahrefs, a company that studies search engines.</li>
+<li><strong>What Google does against farms:</strong> <a href="https://developers.google.com/search/blog/2022/12/december-22-link-spam-update">Link
+spam update</a> by Google, from 2022.</li>
+<li><strong>Our choice:</strong> the nine pages and their links.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p><strong>Next:</strong> <a href="../5_the_airport_that_closes/the_airport_that_closes.html">The
+airport that closes</a></p>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
+</body>
+</html>

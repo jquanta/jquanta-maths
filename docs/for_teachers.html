@@ -96,7 +96,7 @@ code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
 <nav><a class="home" href="../index.html">← JQuanta Maths</a></nav>
 <h1 id="for-teachers-choose-a-maths-exercise">For teachers: choose a
 maths exercise</h1>
-<p><strong>Twenty-nine exercises in which students discover maths by
+<p><strong>Thirty-five exercises in which students discover maths by
 programming it. This page helps you choose one, prepare it and discuss
 it.</strong></p>
 <p><strong>Read first:</strong> <a href="https://jquanta.dev/docs/for_teachers.html">For teachers and
@@ -113,7 +113,8 @@ race</a> in JQuanta Physics. After that, do Three doors: it starts with
 an empty file, but the page helps with every step. In The same birthday,
 the methods are there already, and students only fill them in.</li>
 <li><strong>They know some Java:</strong> choose what fits your lesson.
-The exercises about color and statistics can start anywhere.</li>
+The exercises about color, statistics and networks can start
+anywhere.</li>
 </ul>
 <h2 id="what-is-different-in-maths">What is different in maths</h2>
 <p>In the other subjects, Java checks the units. Maths mostly has no
@@ -213,8 +214,15 @@ smaller photo</a></td>
 <tr>
 <td>Networks and proofs</td>
 <td><a href="../exercises/docs/level-3/1_the_bridges/the_bridges.html">The
-bridges of Königsberg</a></td>
-<td></td>
+bridges of Königsberg</a>, <a href="../exercises/docs/networks/1_more_friends_than_you/more_friends_than_you.html">More
+friends than you</a>, <a href="../exercises/docs/networks/2_six_steps_away/six_steps_away.html">Six
+steps away</a>, <a href="../exercises/docs/networks/3_close_a_road/close_a_road.html">Close
+a road</a>, <a href="../exercises/docs/networks/4_the_most_important_page/the_most_important_page.html">The
+most important page</a>, <a href="../exercises/docs/networks/5_the_airport_that_closes/the_airport_that_closes.html">The
+airport that closes</a>, <a href="../exercises/docs/networks/6_the_cheapest_cable/the_cheapest_cable.html">The
+cheapest cable</a></td>
+<td><code>Graph</code>, <code>WeightedGraph</code>, <code>Path</code>,
+<code>PageRank</code>, <code>Centrality</code></td>
 </tr>
 <tr>
 <td>Voting, and what is fair</td>
@@ -238,8 +246,9 @@ derivatives and integrals, complex numbers</td>
 <p>Short on time? After the step in the last column, students have the
 answer to the main question. Some of the Java in the table comes later,
 such as the recursion in The game that stopped and the interface in Find
-pi. Seven exercises about <a href="#color-one-subject-for-all-ages">color</a> and six about <a href="#statistics-right-numbers-that-fool-you">statistics</a> have their
-own tables.</p>
+pi. Seven exercises about <a href="#color-one-subject-for-all-ages">color</a>, six about <a href="#statistics-right-numbers-that-fool-you">statistics</a> and six
+about <a href="#networks-everything-is-connected">networks</a> have
+their own tables.</p>
 <h3 id="level-1-from-about-13-years-old">Level 1: from about 13 years
 old</h3>
 <table>
@@ -539,6 +548,74 @@ Twenty tries</a></td>
 </tr>
 </tbody>
 </table>
+<h3 id="networks-everything-is-connected">Networks: everything is
+connected</h3>
+<p>These six also fit in a lesson about society, geography or computer
+science. They are not about how a computer stores a network, but about
+what networks do to us: an outbreak, a traffic jam, a search engine.
+Students can start anywhere. The library has a <code>Graph</code>, so
+they can begin with the question right away.</p>
+<table>
+<thead>
+<tr>
+<th>Exercise</th>
+<th>Level</th>
+<th>Maths</th>
+<th>Java</th>
+<th>Stop after</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="../exercises/docs/networks/1_more_friends_than_you/more_friends_than_you.html">1.
+More friends than you</a></td>
+<td>1</td>
+<td>The mean, counting links</td>
+<td>A loop over a set, a simulation</td>
+<td>Step 3</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/networks/2_six_steps_away/six_steps_away.html">2.
+Six steps away</a></td>
+<td>1</td>
+<td>Distances in a network, the mean</td>
+<td>The remainder with <code>%</code>, a chart</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/networks/3_close_a_road/close_a_road.html">3.
+Close a road</a></td>
+<td>2</td>
+<td>Choices that depend on each other</td>
+<td>Types with units, a loop until nothing changes</td>
+<td>Step 3</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/networks/4_the_most_important_page/the_most_important_page.html">4.
+The most important page</a></td>
+<td>2</td>
+<td>Chance, one-way links</td>
+<td>A <code>Map</code>, a simulation, a drawing</td>
+<td>Step 5</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/networks/5_the_airport_that_closes/the_airport_that_closes.html">5.
+The airport that closes</a></td>
+<td>3</td>
+<td>Random networks, comparing fairly</td>
+<td>Sets, a simulation, choosing a measure</td>
+<td>Step 4</td>
+</tr>
+<tr>
+<td><a href="../exercises/docs/networks/6_the_cheapest_cable/the_cheapest_cable.html">6.
+The cheapest cable</a></td>
+<td>3</td>
+<td>Trees, a proof about always taking the cheapest</td>
+<td><code>enum</code> with data, sorting, a search</td>
+<td>Step 5</td>
+</tr>
+</tbody>
+</table>
 <p><strong>Do these first:</strong> it helps to do</p>
 <ul>
 <li>Three doors before The same birthday, and The same birthday before
@@ -551,6 +628,8 @@ is new</li>
 <li>The average income before the other exercises about statistics, if
 the median is new</li>
 <li>Is the test right? before Twenty tries</li>
+<li>More friends than you before The airport that closes, because its
+popular students are the hubs</li>
 <li>One in twelve before The map that lies, and The map that lies before
 the three of level 3</li>
 </ul>
@@ -719,13 +798,52 @@ roll again</td>
 &quot;special talent&quot;. Test it again</td>
 <td>Coins</td>
 </tr>
+<tr>
+<td>More friends than you</td>
+<td>Give everybody a card with an invented name and a list of invented
+friends. Who has fewer friends than their friends have?</td>
+<td>Cards</td>
+</tr>
+<tr>
+<td>Six steps away</td>
+<td>Stand in a circle, and pass a ball to a neighbor until it is on the
+other side. Then give three pairs a rope across the circle, and do it
+again</td>
+<td>A ball, ropes</td>
+</tr>
+<tr>
+<td>Close a road</td>
+<td>Everybody chooses a route on paper, and you announce the travel
+times. Repeat it five times, with and without the bridge</td>
+<td>Paper</td>
+</tr>
+<tr>
+<td>The most important page</td>
+<td>Every student is a page with arrows to two others. One walks around
+as the surfer, with a die: a 6 is a jump. Count the visits</td>
+<td>A die, paper</td>
+</tr>
+<tr>
+<td>The airport that closes</td>
+<td>Connect students with ropes, once as a grid and once with two hubs.
+Then let some of them let go</td>
+<td>Ropes</td>
+</tr>
+<tr>
+<td>The cheapest cable</td>
+<td>Put eleven pins in a map, and connect them with as little thread as
+possible. Which group needs the least?</td>
+<td>A map, pins, thread</td>
+</tr>
 </tbody>
 </table>
 <p><strong>Take care:</strong> a birthday is personal, so let students
 decide if they want to share theirs. The illness in Is the test right?
 is invented, but somebody in your class may be waiting for a real
-result. And play for counters, not for money. In The average income, use
-invented incomes, and never ask what somebody has at home.</p>
+result. And play for counters, not for money. In More friends than you,
+use invented friendships: never let a class count its own friends,
+because somebody may have none. In The average income, use invented
+incomes, and never ask what somebody has at home.</p>
 <p>In a class of 25, there is probably somebody who is color-blind, and
 they may not know it. So never test anybody in front of the others, and
 tell that One in twelve is not a medical test. If a student has
@@ -752,6 +870,11 @@ same, and still they are different. What does that tell you about your
 eyes?</p></li>
 <li><p><strong>The average income, step 3:</strong> nine out of ten
 people are below average. Is the average wrong?</p></li>
+<li><p><strong>More friends than you, step 2:</strong> most girls have
+fewer friends than their friends have. Is something wrong with
+them?</p></li>
+<li><p><strong>Close a road, step 3:</strong> everybody makes the best
+choice, and everybody is late. Who should solve that?</p></li>
 <li><p><strong>Ask a thousand people, step 2:</strong> why doesn&#39;t it
 matter how large the country is?</p></li>
 <li><p><strong>Who won the vote?, step 5:</strong> all five teachers
@@ -780,6 +903,8 @@ secret?</p></li>
 did you see this week, where somebody is missing?</p></li>
 <li><p><strong>Better or worse?, step 6:</strong> the numbers can&#39;t tell
 you if you must split. What else do you need?</p></li>
+<li><p><strong>The most important page, step 6:</strong> you can fool a
+search engine. Should it be secret how it chooses?</p></li>
 <li><p><strong>The best room, step 6:</strong> the library believes
 everything that Ann says. Can a computer be fair if people don&#39;t tell
 the truth?</p></li>
@@ -806,6 +931,11 @@ dangerous roads get no camera, so that you can compare. Is that fair to
 the people who live there?</li>
 <li><strong>Twenty tries, step 5:</strong> a food has a p-value of 0.2%.
 Would you eat it? What would you want to know first?</li>
+<li><strong>The airport that closes, step 5:</strong> you attacked the
+grid, and nothing happened. Is it safe now?</li>
+<li><strong>The cheapest cable, step 6:</strong> a backup looks like a
+waste of money, until the day that you need it. Who should pay for
+it?</li>
 <li><strong>Who won the vote?, step 6:</strong> why must you choose the
 way of counting <em>before</em> the vote?</li>
 <li><strong>The bridges of Königsberg, step 4:</strong> hundreds of
@@ -814,8 +944,8 @@ doesn&#39;t?</li>
 </ul>
 <h2 id="solutions-and-tests">Solutions and tests</h2>
 <p>The complete programs are on the branch <code>solutions</code>: <a href="https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises">see
-the solutions</a>, in a folder for each level, one for color and one for
-statistics, <a href="https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises">see
+the solutions</a>, in a folder for each level, one for color, one for
+statistics and one for networks, <a href="https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises">see
 their tests</a>, or <a href="https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip">download
 everything</a> to run them yourself.</p>
 <p>There are no tests for students, because they choose their own names
