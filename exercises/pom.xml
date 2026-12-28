@@ -22,12 +22,10 @@
         <dependency>
             <groupId>org.djunits</groupId>
             <artifactId>djunits</artifactId>
-            <version>6.1.0</version>
         </dependency>
         <dependency>
             <groupId>dev.jquanta</groupId>
             <artifactId>jquanta-common</artifactId>
-            <version>0.3.0</version>
         </dependency>
     </dependencies>
 </project>

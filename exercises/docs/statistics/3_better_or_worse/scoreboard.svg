@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Two scoreboards. For small stones and for large stones, the operation wins. For everybody together, the keyhole wins">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">How often does it help?</text>
+<rect x="40" y="120" width="720" height="78" rx="10" fill="#fff" stroke="#8b949e" stroke-width="2"/><text x="64" y="167" text-anchor="start" font-weight="bold" font-size="24">Small stones</text>
+<rect x="348" y="132" width="144" height="54" rx="27" fill="#2f8f4e"/><text x="420" y="169" text-anchor="middle" font-size="28" font-weight="bold" fill="#fff">93%</text>
+<text x="640" y="169" text-anchor="middle" font-size="28" font-weight="bold" fill="#57606a">87%</text>
+<rect x="40" y="212" width="720" height="78" rx="10" fill="#fff" stroke="#8b949e" stroke-width="2"/><text x="64" y="259" text-anchor="start" font-weight="bold" font-size="24">Large stones</text>
+<rect x="348" y="224" width="144" height="54" rx="27" fill="#2f8f4e"/><text x="420" y="261" text-anchor="middle" font-size="28" font-weight="bold" fill="#fff">73%</text>
+<text x="640" y="261" text-anchor="middle" font-size="28" font-weight="bold" fill="#57606a">69%</text>
+<rect x="40" y="304" width="720" height="78" rx="10" fill="#fff" stroke="#222" stroke-width="4"/><text x="64" y="351" text-anchor="start" font-weight="bold" font-size="24">Everybody</text>
+<text x="420" y="353" text-anchor="middle" font-size="28" font-weight="bold" fill="#57606a">78%</text>
+<rect x="568" y="316" width="144" height="54" rx="27" fill="#2f8f4e"/><text x="640" y="353" text-anchor="middle" font-size="28" font-weight="bold" fill="#fff">83%</text>
+<text x="420" y="102" text-anchor="middle" font-weight="bold">Operation</text>
+<text x="640" y="102" text-anchor="middle" font-weight="bold">Keyhole</text>
+
+</svg>

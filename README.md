@@ -25,11 +25,17 @@
 | [A cozy lamp](exercises/docs/color/5_a_cozy_lamp/a_cozy_lamp.md) | Color, 3 | Why is the light at home cozy, and the light in an office harsh? |
 | [The same orange](exercises/docs/color/6_the_same_orange/the_same_orange.md) | Color, 3 | No machine makes the same color twice. When is it good enough? |
 | [A smaller photo](exercises/docs/color/7_a_smaller_photo/a_smaller_photo.md) | Color, 3 | You throw away nine tenths of a photo, and nobody notices. How? |
+| [The average income](exercises/docs/statistics/1_the_average_income/the_average_income.md) | Statistics, 1 | A street earns half a million on average, but only one person is rich. How? |
+| [Ask a thousand people](exercises/docs/statistics/2_ask_a_thousand/ask_a_thousand.md) | Statistics, 2 | Is one poll of 1000 people enough for a country with 340 million? |
+| [Better or worse?](exercises/docs/statistics/3_better_or_worse/better_or_worse.md) | Statistics, 2 | Better for small stones, better for large stones, and worse for everybody. How? |
+| [The planes that came back](exercises/docs/statistics/4_the_planes_that_came_back/the_planes_that_came_back.md) | Statistics, 2 | They have holes in their wings, not in their engines. What do you make stronger? |
+| [Does the camera work?](exercises/docs/statistics/5_does_the_camera_work/does_the_camera_work.md) | Statistics, 2 | Half as many accidents after a speed camera. Is that because of the camera? |
+| [Twenty tries](exercises/docs/statistics/6_twenty_tries/twenty_tries.md) | Statistics, 3 | Twenty foods do nothing. Why do you still find one that works? |
 
 - **Pages:** the homepage is `index.html`. There is also a page [for teachers](docs/for_teachers.md), and one about [charts and drawings](exercises/docs/charts_and_drawings.md).
 - **Start:** open `exercises/src/main/java/jquanta/maths/exercises/level1/ThreeDoors.java`. You need Java 25 or newer.
 - **To check that everything works:** `./mvnw test` in a terminal, or `.\mvnw test` on Windows. You need only Java: it gets Maven for you.
-- **Library:** [JQuanta Common](https://github.com/jquanta/jquanta-common) has the types that more than one exercise needs, such as `Probability` and `Fraction`. The rule is: you make a type yourself once, and after that you get it from the library. The folder `lib` has the types that only maths needs: the ones for color, such as `Rgb`, `Oklab` and `ContrastRatio`, and `SimplePicture` to draw them. It needs no other libraries.
+- **Library:** [JQuanta Common](https://github.com/jquanta/jquanta-common) has the types that more than one exercise needs, such as `Probability` and `Fraction`. The rule is: you make a type yourself once, and after that you get it from the library. The folder `lib` has the types that only maths needs: the ones for color, such as `Rgb`, `Oklab` and `ContrastRatio`, and `SimplePicture` to draw them, and the ones for statistics, such as `Sample`, `ConfidenceInterval` and `LinearFit`. A `Sample` knows its unit: the mean of lengths is a length. The statistics use JQuanta Common, DJUnits and [Apache Commons Statistics](https://commons.apache.org/proper/commons-statistics/).
 - **Solution:** on the branch `solutions`, with its tests.
 - **Photo:** the bird in A smaller photo is from [NASA](https://images.nasa.gov/details/KSC-00pp0154). We cut out a part and made it smaller. NASA has nothing to do with this project.
 - **After changing the text:** `sh exercises/docs/make-html.sh` makes the pages again. The homepage has no `.md` version, so change that one directly.
