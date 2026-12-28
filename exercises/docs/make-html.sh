@@ -17,10 +17,10 @@ cat > "$theme" <<'END'
 </script>
 END
 
-for md in *.md level-*/*/*.md color/*/*.md statistics/*/*.md networks/*/*.md ../../docs/*.md; do
+for md in *.md level-*/*/*.md color/*/*.md statistics/*/*.md networks/*/*.md information/*/*.md ../../docs/*.md; do
     case "$md" in
         ../../docs/*) home=../index.html ;;
-        level-* | color/* | statistics/* | networks/*) home=../../../../index.html ;;
+        level-* | color/* | statistics/* | networks/* | information/*) home=../../../../index.html ;;
         *) home=../../index.html ;;
     esac
     echo "<nav><a class=\"home\" href=\"$home\">← JQuanta Maths</a></nav>" > "$button"

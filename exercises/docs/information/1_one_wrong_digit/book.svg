@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="The number of a book, twice. In the second one, a digit is wrong, and the sum no longer ends in a 0">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" fill="#222" font-weight="bold">One digit is wrong, and the sum tells you</text>
+<rect x="62" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="85" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">9</text>
+<text x="85" y="172" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="114" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="137" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">7</text>
+<text x="137" y="172" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="166" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="189" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">8</text>
+<text x="189" y="172" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="218" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="241" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="241" y="172" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="270" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="293" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<text x="293" y="172" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="322" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="345" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="345" y="172" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="374" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="397" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<text x="397" y="172" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="426" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="449" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">4</text>
+<text x="449" y="172" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="478" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="501" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="501" y="172" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="530" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="553" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<text x="553" y="172" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="582" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="605" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">1</text>
+<text x="605" y="172" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="634" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="657" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">5</text>
+<text x="657" y="172" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="686" y="92" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="709" y="131" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">7</text>
+<text x="709" y="172" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<text x="400" y="210" text-anchor="middle" font-size="22" fill="#2f7a36" font-weight="bold">Together: 100, and that ends in a 0</text>
+<rect x="62" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="85" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">9</text>
+<text x="85" y="342" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="114" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="137" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">7</text>
+<text x="137" y="342" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="166" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="189" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">8</text>
+<text x="189" y="342" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="218" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="241" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="241" y="342" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="270" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="293" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">3</text>
+<text x="293" y="342" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="322" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="345" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="345" y="342" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="374" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="397" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<text x="397" y="342" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="426" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="449" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">4</text>
+<text x="449" y="342" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="478" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="501" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">0</text>
+<text x="501" y="342" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="530" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="553" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">6</text>
+<text x="553" y="342" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="582" y="262" width="46" height="56" rx="8" fill="#fde8e4" stroke="#c8432f" stroke-width="2"/>
+<text x="605" y="301" text-anchor="middle" font-size="30" fill="#c8432f" font-weight="bold" font-family="Menlo, Consolas, monospace">7</text>
+<text x="605" y="342" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<rect x="634" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="657" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">5</text>
+<text x="657" y="342" text-anchor="middle" font-size="18" fill="#1f5fa8">×3</text>
+<rect x="686" y="262" width="46" height="56" rx="8" fill="#fff" stroke="#c9d1d9" stroke-width="2"/>
+<text x="709" y="301" text-anchor="middle" font-size="30" fill="#222" font-family="Menlo, Consolas, monospace">7</text>
+<text x="709" y="342" text-anchor="middle" font-size="18" fill="#8b949e">×1</text>
+<text x="400" y="380" text-anchor="middle" font-size="22" fill="#c8432f" font-weight="bold">Together: 106, and that does not end in a 0</text>
+</svg>
