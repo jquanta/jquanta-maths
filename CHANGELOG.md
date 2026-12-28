@@ -14,6 +14,10 @@ Seven exercises about color, six about statistics, and the first types that only
 - Six new exercises about statistics, also on their own tab: the mean and the median, polls, Simpson's paradox, survivorship bias, regression to the mean, and testing too many things. One is for level 1, four are for level 2 and one is for level 3. There are 27 exercises now.
 - The page about charts and drawings also explains `SimplePicture`.
 
+### The website
+
+- [For teachers](https://jquanta.dev/maths/docs/for_teachers.html) shows which topics the exercises cover, and which ones are not there yet. What is the same for every subject moved to [For teachers and parents](https://jquanta.dev/docs/for_teachers.html).
+
 ### The library
 
 - The first types in `lib`, for color: `Rgb`, `LinearRgb`, `Hsl`, `Cmyk`, `YCbCr`, `Oklab`, `Lab`, `Luminance`, `ContrastRatio`, `DeltaE` and `Kelvin`. Each way to write a color has its own type, so you can't mix them up.

@@ -2,9 +2,14 @@
 
 **Twenty-seven exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
-**Read first:** [For teachers](https://jquanta.dev/docs/for_teachers.html) tells you what is the same for every subject: how an exercise works, and what your school computers need.
+**Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
 
-**On this page:** [What is different in maths](#what-is-different-in-maths) · [Choose an exercise](#choose-an-exercise) · [Do it for real](#do-it-for-real) · [Questions to discuss](#questions-to-discuss) · [Solutions and tests](#solutions-and-tests)
+**On this page:** [Where to start](#where-to-start) · [What is different in maths](#what-is-different-in-maths) · [What it covers](#what-it-covers) · [Choose an exercise](#choose-an-exercise) · [Do it for real](#do-it-for-real) · [Questions to discuss](#questions-to-discuss) · [Solutions and tests](#solutions-and-tests)
+
+## Where to start
+
+- **They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Three doors: it starts with an empty file, but the page helps with every step. In The same birthday, the methods are there already, and students only fill them in.
+- **They know some Java:** choose what fits your lesson. The exercises about color and statistics can start anywhere.
 
 ## What is different in maths
 
@@ -13,6 +18,23 @@ In the other subjects, Java checks the units. Maths mostly has no units, so here
 A type that they have made once, such as `Probability`, they get from the library after that.
 
 Several exercises first try something many thousands of times, and then ask for the *reason*. So students see the difference between an answer that is probably right, and one that you can prove.
+
+## What it covers
+
+The topics in this table are close to those of the [IB Diploma](https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf), because schools in many countries use it. Your own curriculum may put them in another order. An exercise shows one part of a topic, and doesn't replace a chapter. Networks, secret codes and color are extra: many schools don't teach them.
+
+| Topic | Exercises | In the library |
+|---|---|---|
+| Numbers and fractions | [A computer that can't add](../exercises/docs/level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.md), [How many teeth?](../exercises/docs/level-2/6_how_many_teeth/how_many_teeth.md) | `Fraction`, from JQuanta Common |
+| Prime numbers and secret codes | [Secret messages](../exercises/docs/level-1/4_secret_messages/secret_messages.md), [A secret that everybody may see](../exercises/docs/level-3/2_a_public_secret/a_public_secret.md) |  |
+| Geometry and angles | [Draw a star](../exercises/docs/level-1/5_draw_a_star/draw_a_star.md), [Find pi with random dots](../exercises/docs/level-2/4_find_pi/find_pi.md), [The map that lies](../exercises/docs/color/4_the_map_that_lies/the_map_that_lies.md) |  |
+| Chance | [Three doors](../exercises/docs/level-1/1_three_doors/three_doors.md), [The same birthday](../exercises/docs/level-1/2_the_same_birthday/the_same_birthday.md), [Dice that beat each other](../exercises/docs/level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.md), [The game that stopped](../exercises/docs/level-2/2_the_game_that_stopped/the_game_that_stopped.md), [Is the test right?](../exercises/docs/level-2/3_is_the_test_right/is_the_test_right.md), [Shuffle the cards](../exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.md) | `Probability`, from JQuanta Common |
+| Statistics | [The average income](../exercises/docs/statistics/1_the_average_income/the_average_income.md), [Ask a thousand people](../exercises/docs/statistics/2_ask_a_thousand/ask_a_thousand.md), [Better or worse?](../exercises/docs/statistics/3_better_or_worse/better_or_worse.md), [The planes that came back](../exercises/docs/statistics/4_the_planes_that_came_back/the_planes_that_came_back.md), [Does the camera work?](../exercises/docs/statistics/5_does_the_camera_work/does_the_camera_work.md), [Twenty tries](../exercises/docs/statistics/6_twenty_tries/twenty_tries.md), [The same orange](../exercises/docs/color/6_the_same_orange/the_same_orange.md) | `Sample`, `ConfidenceInterval`, `Correlation`, `LinearFit`, `WelchTest` |
+| Change, and adding up small pieces | [Rabbits and foxes](../exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md), [A cozy lamp](../exercises/docs/color/5_a_cozy_lamp/a_cozy_lamp.md) |  |
+| Powers and ratios | [Light and paint](../exercises/docs/color/1_light_and_paint/light_and_paint.md), [Can you read this?](../exercises/docs/color/2_can_you_read_this/can_you_read_this.md) | `Rgb`, `Luminance`, `ContrastRatio` |
+| Matrices | [One in twelve](../exercises/docs/color/3_one_in_twelve/one_in_twelve.md), [A smaller photo](../exercises/docs/color/7_a_smaller_photo/a_smaller_photo.md) | `LinearRgb`, `YCbCr` |
+| Networks and proofs | [The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md) |  |
+| **Not yet** | Graphs of functions, quadratic equations, sequences, rules for derivatives and integrals, complex numbers |  |
 
 ## Choose an exercise
 
@@ -73,8 +95,6 @@ These six also fit in a lesson about society, health or the news. Every number i
 | [4. The planes that came back](../exercises/docs/statistics/4_the_planes_that_came_back/the_planes_that_came_back.md) | 2 | Parts of a whole, what is missing | `enum`, lists, a simulation | Step 3 |
 | [5. Does the camera work?](../exercises/docs/statistics/5_does_the_camera_work/does_the_camera_work.md) | 2 | Averages, luck, a line through points | A simulation, sorting | Step 4 |
 | [6. Twenty tries](../exercises/docs/statistics/6_twenty_tries/twenty_tries.md) | 3 | The p-value, testing many things | Types with units, shuffling | Step 4 |
-
-**They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Three doors: it starts with an empty file, but the page helps with every step. In The same birthday, the methods are there already, and students only fill them in.
 
 **Do these first:** it helps to do
 
@@ -161,10 +181,6 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 
 ## Solutions and tests
 
-The complete programs are on a separate branch on GitHub, with the name `solutions`.
+The complete programs are on the branch `solutions`: [see the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level, one for color and one for statistics, [see their tests](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises), or [download everything](https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip) to run them yourself.
 
-- [See the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level, one for color and one for statistics
-- [See their tests](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises)
-- [Download everything with the solutions](https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip), to run them yourself
-
-The tests only fit our own programs, because students choose their own names for methods.
+There are no tests for students, because they choose their own names for methods. The tests of the solutions only fit our own programs.
