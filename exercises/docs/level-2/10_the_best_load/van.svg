@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="An open van, with two limits: 1000 kg and 5.2 cubic meters. Next to it a small, heavy crate of potatoes and a large, light crate of bread">
+<rect width="800" height="420" rx="12" fill="#f4f7fb"/>
+<text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Which load feeds the most people?</text>
+<path d="M30 352H770" stroke="#59616d" stroke-width="5"/>
+<rect x="50" y="130" width="280" height="190" rx="8" fill="#fff" stroke="#1f5fa8" stroke-width="8"/>
+<path d="M330 180H392L434 244V320H330Z" fill="#1f5fa8"/><path d="M346 196H384L412 242H346Z" fill="#cfe3f7"/>
+<circle cx="120" cy="326" r="28" fill="#59616d"/><circle cx="120" cy="326" r="11" fill="#f4f7fb"/>
+<circle cx="370" cy="326" r="28" fill="#59616d"/><circle cx="370" cy="326" r="11" fill="#f4f7fb"/>
+<text x="190" y="204" text-anchor="middle" font-size="28" font-weight="bold">at most 1000 kg</text>
+<text x="190" y="250" text-anchor="middle" font-size="28" font-weight="bold">at most 5.2 m³</text>
+<ellipse cx="494" cy="286" rx="13" ry="10" fill="#b98a4a" stroke="#7a5230" stroke-width="2"/>
+<ellipse cx="514" cy="282" rx="13" ry="10" fill="#b98a4a" stroke="#7a5230" stroke-width="2"/>
+<ellipse cx="535" cy="286" rx="13" ry="10" fill="#b98a4a" stroke="#7a5230" stroke-width="2"/>
+<ellipse cx="504" cy="290" rx="13" ry="10" fill="#b98a4a" stroke="#7a5230" stroke-width="2"/>
+<ellipse cx="526" cy="290" rx="13" ry="10" fill="#b98a4a" stroke="#7a5230" stroke-width="2"/>
+<rect x="480" y="290" width="70" height="60" fill="#d9a866" stroke="#7a5230" stroke-width="4"/>
+<path d="M480 310.0H550" stroke="#7a5230" stroke-width="3"/>
+<path d="M480 330.0H550" stroke="#7a5230" stroke-width="3"/>
+<rect x="616" y="222" width="34" height="30" rx="14" fill="#e8b45a" stroke="#7a5230" stroke-width="3"/>
+<rect x="654" y="222" width="34" height="30" rx="14" fill="#e8b45a" stroke="#7a5230" stroke-width="3"/>
+<rect x="692" y="222" width="34" height="30" rx="14" fill="#e8b45a" stroke="#7a5230" stroke-width="3"/>
+<rect x="610" y="240" width="122" height="110" fill="#d9a866" stroke="#7a5230" stroke-width="4"/>
+<path d="M610 276.7H732" stroke="#7a5230" stroke-width="3"/>
+<path d="M610 313.3H732" stroke="#7a5230" stroke-width="3"/>
+<text x="515" y="196" text-anchor="middle" font-weight="bold">Potatoes</text><text x="515" y="222" text-anchor="middle">20 kg, 0.04 m³</text><text x="515" y="248" text-anchor="middle">40 meals</text>
+<text x="671" y="130" text-anchor="middle" font-weight="bold">Bread</text><text x="671" y="156" text-anchor="middle">8 kg, 0.08 m³</text><text x="671" y="182" text-anchor="middle">30 meals</text>
+</svg>

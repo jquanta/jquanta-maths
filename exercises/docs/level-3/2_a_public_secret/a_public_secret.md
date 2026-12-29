@@ -225,4 +225,4 @@ Ron Rivest, Adi Shamir and Leonard Adleman published this idea in 1977. It's cal
 
 Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
-This was the last exercise of this site. You've come a long way!
+**Next:** [The queue that explodes](../3_the_queue_that_explodes/the_queue_that_explodes.md)
