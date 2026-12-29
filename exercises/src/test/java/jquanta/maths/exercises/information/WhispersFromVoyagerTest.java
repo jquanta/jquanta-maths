@@ -29,8 +29,8 @@ public class WhispersFromVoyagerTest {
     public void testMistakes() {
         Map<String, Double> expected = Map.of("1 times", 50_000.0, "3 times", 7200.0, "5 times", 1160.0, "7 times", 190.0,
                 "Hamming(7,4)", 19_500.0, "Hamming(15,11)", 37_000.0, "Hamming(31,26)", 53_500.0, "Hamming(7,4) + 3 times", 450.0);
-        Random random = new Random(1);
-        expected.forEach((name, wrong) -> assertEquals(wrong, 1e6 * wrong(codes().get(name), new NoisyChannel(NOISE), random), 0.15 * wrong, name));
+        // Each code starts with its own Random, because Map.of has another order in every run.
+        expected.forEach((name, wrong) -> assertEquals(wrong, 1e6 * wrong(codes().get(name), new NoisyChannel(NOISE), new Random(1)), 0.15 * wrong, name));
     }
 
     /** With three times, it is wrong if two or three of the three are wrong: 3p²(1 - p) + p³. */
