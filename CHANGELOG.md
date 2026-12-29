@@ -25,6 +25,7 @@ Seven exercises about color, six about statistics, six about networks, six about
 
 ### The library
 
+- The library is on Maven Central now, as `dev.jquanta:jquanta-maths`, so you can use it in your own program.
 - The first types in `lib`, for color: `Rgb`, `LinearRgb`, `Hsl`, `Cmyk`, `YCbCr`, `Oklab`, `Lab`, `Luminance`, `ContrastRatio`, `DeltaE` and `Kelvin`. Each way to write a color has its own type, so you can't mix them up.
 - `SimplePicture` shows colors, words and pictures made of pixels in a window.
 - Statistics that knows its units, in `jquanta.maths.stats`. A `Sample` of lengths has a mean, a median and a standard deviation that are lengths too. `ConfidenceInterval` and `Bootstrap` tell how sure you can be, `Correlation` and `LinearFit` compare two samples, and `WelchTest` tells if a difference can be luck. Every chance is a `Probability`.
