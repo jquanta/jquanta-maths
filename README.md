@@ -9,6 +9,7 @@
 | [A computer that can't add](exercises/docs/level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.md) | 1 | 0.1 + 0.2 is not 0.3. Can you do better? |
 | [Secret messages](exercises/docs/level-1/4_secret_messages/secret_messages.md) | 1 | Can you read a secret without the key? |
 | [Draw a star](exercises/docs/level-1/5_draw_a_star/draw_a_star.md) | 1 | Which stars can you draw without lifting your pen? |
+| [When do you stop looking?](exercises/docs/level-1/6_when_do_you_stop_looking/when_do_you_stop_looking.md) | 1 | You see twenty rooms, and you can't go back. How do you get the best one? |
 | [Dice that beat each other](exercises/docs/level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.md) | 2 | Which of these three dice is the best? |
 | [The game that stopped](exercises/docs/level-2/2_the_game_that_stopped/the_game_that_stopped.md) | 2 | It's 2–1, and you have to stop. How do you share the money? |
 | [Is the test right?](exercises/docs/level-2/3_is_the_test_right/is_the_test_right.md) | 2 | A test says that you are ill. Are you? |
@@ -18,8 +19,10 @@
 | [Rabbits and foxes](exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md) | 2 | Foxes eat rabbits. Why do both go up and down in waves? |
 | [Who won the vote?](exercises/docs/level-2/8_who_won_the_vote/who_won_the_vote.md) | 2 | Five teachers count the same 55 votes, and find five winners. Who made a mistake? |
 | [The best room](exercises/docs/level-2/9_the_best_room/the_best_room.md) | 2 | Three friends share a house and the rent. Which prices make nobody jealous? |
+| [The best load](exercises/docs/level-2/10_the_best_load/the_best_load.md) | 2 | Heavy potatoes or light bread: with which load can the most people eat? |
 | [The bridges of Königsberg](exercises/docs/level-3/1_the_bridges/the_bridges.md) | 3 | Can you cross every bridge exactly once? |
 | [A secret that everybody may see](exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | 3 | How can everybody send you a secret, if they all know your key? |
+| [The queue that explodes](exercises/docs/level-3/3_the_queue_that_explodes/the_queue_that_explodes.md) | 3 | Six more customers an hour, and everybody waits more than twice as long. Why? |
 | [Light and paint](exercises/docs/color/1_light_and_paint/light_and_paint.md) | Color, 1 | Red and green light make yellow, but red and green paint make brown. Why? |
 | [Can you read this?](exercises/docs/color/2_can_you_read_this/can_you_read_this.md) | Color, 2 | Can everybody read this sign? Can you calculate that? |
 | [One in twelve](exercises/docs/color/3_one_in_twelve/one_in_twelve.md) | Color, 2 | For one in twelve men, this chart is hard to read. How can you see what they see? |
@@ -49,7 +52,7 @@
 - **Pages:** the homepage is `index.html`. There is also a page [for teachers](docs/for_teachers.md), and one about [charts and drawings](exercises/docs/charts_and_drawings.md).
 - **Start:** open `exercises/src/main/java/jquanta/maths/exercises/level1/ThreeDoors.java`. You need Java 25 or newer.
 - **To check that everything works:** `./mvnw test` in a terminal, or `.\mvnw test` on Windows. You need only Java: it gets Maven for you.
-- **Library:** [JQuanta Common](https://github.com/jquanta/jquanta-common) has the types that more than one exercise needs, such as `Probability` and `Fraction`. The rule is: you make a type yourself once, and after that you get it from the library. The folder `lib` has the types that only maths needs: the ones for color, such as `Rgb`, `Oklab` and `ContrastRatio`, and `SimplePicture` to draw them, the ones for statistics, such as `Sample`, `ConfidenceInterval` and `LinearFit`, the ones for elections and fair shares, such as `Tally`, `Ballots` and `RentDivision`, the ones for networks, such as `Graph`, `WeightedGraph` and `PageRank`, and the ones for information, such as `Information`, `Bits` and `HammingCode`. A `Sample` knows its unit: the mean of lengths is a length. The statistics use JQuanta Common, DJUnits and [Apache Commons Statistics](https://commons.apache.org/proper/commons-statistics/).
+- **Library:** [JQuanta Common](https://github.com/jquanta/jquanta-common) has the types that more than one exercise needs, such as `Probability` and `Fraction`. The rule is: you make a type yourself once, and after that you get it from the library. The folder `lib` has the types that only maths needs: the ones for color, such as `Rgb`, `Oklab` and `ContrastRatio`, and `SimplePicture` to draw them, the ones for statistics, such as `Sample`, `ConfidenceInterval` and `LinearFit`, the ones for elections and fair shares, such as `Tally`, `Ballots` and `RentDivision`, the ones for networks, such as `Graph`, `WeightedGraph` and `PageRank`, the ones for information, such as `Information`, `Bits` and `HammingCode`, and two for queues and for the best choice, `WaitingLine` and `LinearProgram`. A `Sample` knows its unit: the mean of lengths is a length. The statistics use JQuanta Common, DJUnits and [Apache Commons Statistics](https://commons.apache.org/proper/commons-statistics/).
 - **Solution:** on the branch `solutions`, with its tests.
 - **Photo:** the bird in A smaller photo is from [NASA](https://images.nasa.gov/details/KSC-00pp0154). We cut out a part and made it smaller. NASA has nothing to do with this project.
 - **Texts:** the Universal Declaration of Human Rights in three languages, and a piece of DNA. [Where they come from](exercises/src/main/resources/jquanta/maths/exercises/information/SOURCE.md) is next to them.

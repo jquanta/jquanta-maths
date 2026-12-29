@@ -1,6 +1,6 @@
 # For teachers: choose a maths exercise
 
-**Forty-one exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
+**Forty-four exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
 
@@ -21,20 +21,22 @@ Several exercises first try something many thousands of times, and then ask for 
 
 ## What it covers
 
-The topics in this table are close to those of the [IB Diploma](https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf), because schools in many countries use it. Your own curriculum may put them in another order. An exercise shows one part of a topic, and doesn't replace a chapter. Networks, information, voting, secret codes and color are extra: many schools don't teach them.
+The topics in this table are close to those of the [IB Diploma](https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf), because schools in many countries use it. Your own curriculum may put them in another order. An exercise shows one part of a topic, and doesn't replace a chapter. Networks, information, queues, voting, secret codes and color are extra: many schools don't teach them.
 
 | Topic | Exercises | In the library |
 |---|---|---|
 | Numbers and fractions | [A computer that can't add](../exercises/docs/level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.md), [How many teeth?](../exercises/docs/level-2/6_how_many_teeth/how_many_teeth.md) | `Fraction`, from JQuanta Common |
 | Prime numbers and secret codes | [Secret messages](../exercises/docs/level-1/4_secret_messages/secret_messages.md), [A secret that everybody may see](../exercises/docs/level-3/2_a_public_secret/a_public_secret.md) |  |
 | Geometry and angles | [Draw a star](../exercises/docs/level-1/5_draw_a_star/draw_a_star.md), [Find pi with random dots](../exercises/docs/level-2/4_find_pi/find_pi.md), [The map that lies](../exercises/docs/color/4_the_map_that_lies/the_map_that_lies.md) |  |
-| Chance | [Three doors](../exercises/docs/level-1/1_three_doors/three_doors.md), [The same birthday](../exercises/docs/level-1/2_the_same_birthday/the_same_birthday.md), [Dice that beat each other](../exercises/docs/level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.md), [The game that stopped](../exercises/docs/level-2/2_the_game_that_stopped/the_game_that_stopped.md), [Is the test right?](../exercises/docs/level-2/3_is_the_test_right/is_the_test_right.md), [Shuffle the cards](../exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.md) | `Probability`, from JQuanta Common |
+| Chance | [Three doors](../exercises/docs/level-1/1_three_doors/three_doors.md), [The same birthday](../exercises/docs/level-1/2_the_same_birthday/the_same_birthday.md), [Dice that beat each other](../exercises/docs/level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.md), [The game that stopped](../exercises/docs/level-2/2_the_game_that_stopped/the_game_that_stopped.md), [Is the test right?](../exercises/docs/level-2/3_is_the_test_right/is_the_test_right.md), [Shuffle the cards](../exercises/docs/level-2/5_shuffle_the_cards/shuffle_the_cards.md), [When do you stop looking?](../exercises/docs/level-1/6_when_do_you_stop_looking/when_do_you_stop_looking.md) | `Probability`, from JQuanta Common |
 | Statistics | [The average income](../exercises/docs/statistics/1_the_average_income/the_average_income.md), [Ask a thousand people](../exercises/docs/statistics/2_ask_a_thousand/ask_a_thousand.md), [Better or worse?](../exercises/docs/statistics/3_better_or_worse/better_or_worse.md), [The planes that came back](../exercises/docs/statistics/4_the_planes_that_came_back/the_planes_that_came_back.md), [Does the camera work?](../exercises/docs/statistics/5_does_the_camera_work/does_the_camera_work.md), [Twenty tries](../exercises/docs/statistics/6_twenty_tries/twenty_tries.md), [The same orange](../exercises/docs/color/6_the_same_orange/the_same_orange.md) | `Sample`, `ConfidenceInterval`, `Correlation`, `LinearFit`, `WelchTest` |
 | Change, and adding up small pieces | [Rabbits and foxes](../exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md), [A cozy lamp](../exercises/docs/color/5_a_cozy_lamp/a_cozy_lamp.md) |  |
 | Powers and ratios | [Light and paint](../exercises/docs/color/1_light_and_paint/light_and_paint.md), [Can you read this?](../exercises/docs/color/2_can_you_read_this/can_you_read_this.md) | `Rgb`, `Luminance`, `ContrastRatio` |
 | Matrices | [One in twelve](../exercises/docs/color/3_one_in_twelve/one_in_twelve.md), [A smaller photo](../exercises/docs/color/7_a_smaller_photo/a_smaller_photo.md) | `LinearRgb`, `YCbCr` |
 | Networks and proofs | [The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md), [More friends than you](../exercises/docs/networks/1_more_friends_than_you/more_friends_than_you.md), [Six steps away](../exercises/docs/networks/2_six_steps_away/six_steps_away.md), [Close a road](../exercises/docs/networks/3_close_a_road/close_a_road.md), [The most important page](../exercises/docs/networks/4_the_most_important_page/the_most_important_page.md), [The airport that closes](../exercises/docs/networks/5_the_airport_that_closes/the_airport_that_closes.md), [The cheapest cable](../exercises/docs/networks/6_the_cheapest_cable/the_cheapest_cable.md) | `Graph`, `WeightedGraph`, `Path`, `PageRank`, `Centrality` |
 | Information: logarithms, codes and mistakes | [One wrong digit](../exercises/docs/information/1_one_wrong_digit/one_wrong_digit.md), [How strong is a password?](../exercises/docs/information/2_how_strong_is_a_password/how_strong_is_a_password.md), [Twenty questions](../exercises/docs/information/3_twenty_questions/twenty_questions.md), [One dot for E](../exercises/docs/information/4_one_dot_for_e/one_dot_for_e.md), [A message that repairs itself](../exercises/docs/information/5_a_message_that_repairs_itself/a_message_that_repairs_itself.md), [Whispers from Voyager](../exercises/docs/information/6_whispers_from_voyager/whispers_from_voyager.md) | `Information`, `Distribution`, `Bits`, `HuffmanCode`, `NoisyChannel`, `RepetitionCode`, `HammingCode` |
+| Inequalities, and the best choice | [The best load](../exercises/docs/level-2/10_the_best_load/the_best_load.md) | `LinearProgram` |
+| Queues | [The queue that explodes](../exercises/docs/level-3/3_the_queue_that_explodes/the_queue_that_explodes.md) | `WaitingLine` |
 | Voting, and what is fair | [Who won the vote?](../exercises/docs/level-2/8_who_won_the_vote/who_won_the_vote.md), [The best room](../exercises/docs/level-2/9_the_best_room/the_best_room.md) | `Tally`, `Seats`, `Ballots`, `SingleWinner`, `Condorcet`, `WeightedVote`, `RentDivision`, `AdjustedWinner` |
 | **Not yet** | Graphs of functions, quadratic equations, sequences, rules for derivatives and integrals, complex numbers |  |
 
@@ -51,6 +53,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [3. A computer that can't add](../exercises/docs/level-1/3_a_computer_that_cant_add/a_computer_that_cant_add.md) | Fractions | A type that can calculate | Step 4 |
 | [4. Secret messages](../exercises/docs/level-1/4_secret_messages/secret_messages.md) | Counting in a circle, how often letters occur | `char`, loops, two types that you can't mix up | Step 4 |
 | [5. Draw a star](../exercises/docs/level-1/5_draw_a_star/draw_a_star.md) | Angles, simplifying fractions. Sine and cosine are given | A loop, a type with methods that give back a new one | Step 4 |
+| [6. When do you stop looking?](../exercises/docs/level-1/6_when_do_you_stop_looking/when_do_you_stop_looking.md) | Chance, choosing between two goals | A type that keeps a secret, a list, a simulation | Step 4 |
 
 ### Level 2: from about 15 years old
 
@@ -65,6 +68,7 @@ Short on time? After the step in the last column, students have the answer to th
 | [7. Rabbits and foxes](../exercises/docs/level-2/7_rabbits_and_foxes/rabbits_and_foxes.md) | Rates of change, small steps in time, how mistakes grow | Your own type, loops, lists, charts | Step 4 |
 | [8. Who won the vote?](../exercises/docs/level-2/8_who_won_the_vote/who_won_the_vote.md) | Counting in five ways, a paradox | `enum`, loops in loops, `Optional`, a simulation | Step 5 |
 | [9. The best room](../exercises/docs/level-2/9_the_best_room/the_best_room.md) | Inequalities, trying all possibilities, fractions | Types that refuse mistakes, loops in loops | Step 4 |
+| [10. The best load](../exercises/docs/level-2/10_the_best_load/the_best_load.md) | Inequalities, straight lines, corners | Types with units, loops in loops, a list of lists | Step 4 |
 
 ### Level 3: from about 17 years old
 
@@ -72,6 +76,7 @@ Short on time? After the step in the last column, students have the answer to th
 |---|---|---|---|
 | [1. The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md) | Graphs, a proof that something is impossible | Sets, recursion, testing one method with another | Step 3 |
 | [2. A secret that everybody may see](../exercises/docs/level-3/2_a_public_secret/a_public_secret.md) | Prime numbers, powers, modular arithmetic | Very large numbers, two types that you can't mix up | Step 4 |
+| [3. The queue that explodes](../exercises/docs/level-3/3_the_queue_that_explodes/the_queue_that_explodes.md) | Exponential distribution, a balance, a geometric series | A simulation, types with units | Step 3 |
 
 ### Color: one subject for all ages
 
@@ -129,7 +134,9 @@ These six also fit in a lesson about computer science, languages or biology. The
 **Do these first:** it helps to do
 
 - Three doors before The same birthday, and The same birthday before Is the test right?
+- The same birthday before When do you stop looking?, because its page helps more with the first simulation
 - A computer that can't add before The game that stopped
+- When do you stop looking? before The queue that explodes, if a simulation is new
 - The game that stopped before The bridges of Königsberg, if recursion is new
 - Secret messages before A secret that everybody may see
 - Light and paint before Can you read this?
@@ -147,6 +154,7 @@ These six also fit in a lesson about computer science, languages or biology. The
 | The same birthday | Guess first, and then ask everybody | Nothing |
 | Secret messages | Send a secret to another group, without the key | Paper |
 | Draw a star | Be the turtle: somebody calls out the steps and the turns | Chalk, a large floor |
+| When do you stop looking? | Let one student write twenty different numbers on cards, as strange and as large as they like. Turn them over one by one. Another student says stop, and wants the highest one | Cards |
 | Dice that beat each other | Let the other choose first, and play 25 rolls | Three dice, stickers |
 | The game that stopped | Stop a game of heads or tails at 2–1, and let both players argue about the prize | A coin, 64 counters |
 | Find pi with random dots | Drop grains of rice on a circle in a square, and count | Paper, rice |
@@ -155,8 +163,10 @@ These six also fit in a lesson about computer science, languages or biology. The
 | Rabbits and foxes | Find the tops in the real chart of hare and lynx furs, and count the years between them | The chart on the page about the Hudson Bay furs (see the sources) |
 | Who won the vote? | Vote about something real with five options, and count in all five ways. Decide first which one is the real one | Paper |
 | The best room | Three students divide 12 counters over three seats in the classroom: near the window, in the middle, at the door. Who sits where, and for how many counters? | Counters |
+| The best load | Give each group the same box, and things that are heavy or large. Which group brings the most points, without breaking a limit? | A box, a kitchen scale |
 | The bridges of Königsberg | Walk over the bridges | Chalk |
 | A secret that everybody may see | Send something in a box with an open padlock that only the other one can unlock | A box, a padlock with a key |
+| The queue that explodes | Count for a quarter of an hour how many people come to the canteen, and how many are waiting. Is Little's law right? | A stopwatch |
 | Light and paint | Shine two lamps with colored plastic on one white wall. Then mix the same two colors of paint | Two lamps, colored plastic, paint |
 | Can you read this? | Hang signs in the hall, and find out from how far you can read each of them | Printed signs, a tape measure |
 | One in twelve | Print a chart in black and white. What can you still read? | A printer |
@@ -195,6 +205,8 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **The same birthday, step 6:** why do you need 23 people for *any* two, but 253 others for *your* birthday?
 - **Is the test right?, step 3:** the test finds 80% of the ill people. Why is the answer only 7.5%?
 - **The game that stopped, step 1:** Pacioli's rule sounds fair. When does it go wrong?
+- **When do you stop looking?, step 6:** you can go for the very best, or for a good one. Which of the two would you choose for a room? And for a friend?
+- **The queue that explodes, step 3:** the cashier has nothing to do for 20% of the time. Is that a waste?
 - **Light and paint, step 5:** is brown a color of the light, or something that your brain makes?
 - **A cozy lamp, step 6:** two lamps look exactly the same, and still they are different. What does that tell you about your eyes?
 
@@ -218,6 +230,7 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **Better or worse?, step 6:** the numbers can't tell you if you must split. What else do you need?
 - **The most important page, step 6:** you can fool a search engine. Should it be secret how it chooses?
 - **The best room, step 6:** the library believes everything that Ann says. Can a computer be fair if people don't tell the truth?
+- **The best load, step 5:** the computer found the most meals. What did nobody tell it?
 - **Twenty questions, step 5:** the program predicts letters that are completely random. How can you find out if a computer really learned something?
 - **A message that repairs itself, step 4:** sometimes, the receiver "repairs" something that was fine. Is that worse than doing nothing?
 
@@ -235,6 +248,7 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **The cheapest cable, step 6:** a backup looks like a waste of money, until the day that you need it. Who should pay for it?
 - **One wrong digit, step 6:** the check says that the account is good. What do you know now, and what not?
 - **Whispers from Voyager, step 5:** Shannon proved that a code exists, and nobody knew one. What is a proof like that good for?
+- **The best load, step 7:** the parcels fit on four bikes, and you can prove that three are not enough. How would you prove that for a hundred parcels?
 - **Who won the vote?, step 6:** why must you choose the way of counting *before* the vote?
 - **The bridges of Königsberg, step 4:** hundreds of random cities agree with the rule. What does a proof give you that this doesn't?
 
