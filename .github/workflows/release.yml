@@ -1,8 +1,15 @@
 name: Release
 
-# When a version tag such as v0.1.0 is pushed, this tests everything and makes
-# a GitHub release. Nothing goes to Maven Central: students download the
-# exercises from GitHub. It starts only after Mark approves it.
+# When a version tag such as v0.1.0 is pushed, this tests everything, signs the
+# library and publishes it on Maven Central, and makes a GitHub release.
+# The exercises are not on Maven Central: students download them from GitHub.
+# It starts only after Mark approves it, but then nobody has to type a
+# password or press Publish.
+#
+# It needs four secrets, in the environment "release":
+#   CENTRAL_USERNAME, CENTRAL_TOKEN  a user token of central.sonatype.com
+#   MAVEN_GPG_KEY                    the release signing key (armored)
+#   MAVEN_GPG_PASSPHRASE             the password of that key
 on:
   push:
     tags: ['v*']
@@ -13,7 +20,8 @@ permissions:
 jobs:
   release:
     runs-on: ubuntu-latest
-    # Waits until Mark approves it in GitHub
+    # Waits until Mark approves it in GitHub. The secrets belong to
+    # this environment, so nothing can sign or publish before that.
     environment: release
     permissions:
       # To make the GitHub release
@@ -25,6 +33,10 @@ jobs:
           distribution: temurin
           java-version: 25
           cache: maven
+          # Writes a settings.xml that reads the token from these variables
+          server-id: central
+          server-username: CENTRAL_USERNAME
+          server-password: CENTRAL_TOKEN
       - name: The tag and the version in pom.xml are the same
         run: |
           version=$(./mvnw -B -q help:evaluate -Dexpression=project.version -DforceStdout)
@@ -42,8 +54,20 @@ jobs:
           if grep -qi 'not released yet' "$RUNNER_TEMP/notes.md"; then
             echo "::error::CHANGELOG.md still says that $version is not released yet"; exit 1
           fi
-      - name: Test everything
+      - name: Test the library and the exercises
         run: xvfb-run -a ./mvnw -B verify
+      - name: Sign and publish the library
+        # Only the parent pom and lib, not the exercises. bc: sign in Java, so
+        # no gpg program and no password prompt. The job waits until Maven
+        # Central has really published it.
+        run: >
+          ./mvnw -B -Prelease deploy -pl .,lib -DskipTests
+          -Dgpg.signer=bc -DautoPublish=true -DwaitUntil=published
+        env:
+          CENTRAL_USERNAME: ${{ secrets.CENTRAL_USERNAME }}
+          CENTRAL_TOKEN: ${{ secrets.CENTRAL_TOKEN }}
+          MAVEN_GPG_KEY: ${{ secrets.MAVEN_GPG_KEY }}
+          MAVEN_GPG_PASSPHRASE: ${{ secrets.MAVEN_GPG_PASSPHRASE }}
       - name: A GitHub release, with the notes from CHANGELOG.md
         run: gh release create "$GITHUB_REF_NAME" --verify-tag --notes-file "$RUNNER_TEMP/notes.md"
         env:
