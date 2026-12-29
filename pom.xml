@@ -1,13 +1,40 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd"
+         child.project.url.inherit.append.path="false">
     <modelVersion>4.0.0</modelVersion>
 
     <groupId>dev.jquanta</groupId>
     <artifactId>jquanta-maths-parent</artifactId>
-    <version>0.2.0-SNAPSHOT</version>
-    <name>JQuanta Maths</name>
+    <version>0.3.0-SNAPSHOT</version>
     <packaging>pom</packaging>
+
+    <name>JQuanta Maths</name>
+    <description>Learn and play with maths, in Java. Exercises to discover maths and programming, and a library of types that can't be wrong.</description>
+    <url>https://github.com/jquanta/jquanta-maths</url>
+
+    <licenses>
+        <license>
+            <name>BSD-3-Clause</name>
+            <url>https://opensource.org/license/bsd-3-clause</url>
+        </license>
+    </licenses>
+
+    <developers>
+        <developer>
+            <id>markhm</id>
+            <name>Mark Hissink Muller</name>
+            <url>https://github.com/markhm</url>
+        </developer>
+    </developers>
+
+    <!-- false: the library and the exercises link to the repository itself, not to a folder in it that GitHub doesn't know -->
+    <scm child.scm.connection.inherit.append.path="false" child.scm.developerConnection.inherit.append.path="false"
+         child.scm.url.inherit.append.path="false">
+        <url>https://github.com/jquanta/jquanta-maths</url>
+        <connection>scm:git:https://github.com/jquanta/jquanta-maths.git</connection>
+        <developerConnection>scm:git:https://github.com/jquanta/jquanta-maths.git</developerConnection>
+    </scm>
 
     <modules>
         <module>lib</module>
@@ -16,6 +43,7 @@
 
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>25</maven.compiler.release>
         <jquanta-common.version>0.6.1</jquanta-common.version>
         <djunits.version>6.1.0</djunits.version>
@@ -97,4 +125,72 @@
             </plugin>
         </plugins>
     </build>
+
+    <!-- Only for publishing to Maven Central, without the exercises: mvn deploy -Prelease -pl .,lib -->
+    <profiles>
+        <profile>
+            <id>release</id>
+            <build>
+                <plugins>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-source-plugin</artifactId>
+                        <version>3.3.1</version>
+                        <executions>
+                            <execution>
+                                <id>jar-no-fork</id>
+                                <goals>
+                                    <goal>jar-no-fork</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-javadoc-plugin</artifactId>
+                        <version>3.12.0</version>
+                        <configuration>
+                            <doclint>all,-missing</doclint>
+                            <!-- Links to the DJUnits types, such as Length, with short names -->
+                            <links>
+                                <link>https://javadoc.io/static/org.djunits/djunits/${djunits.version}/</link>
+                            </links>
+                            <bottom>Free to use, change and share under the BSD 3-Clause license.</bottom>
+                        </configuration>
+                        <executions>
+                            <execution>
+                                <id>jar</id>
+                                <goals>
+                                    <goal>jar</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.apache.maven.plugins</groupId>
+                        <artifactId>maven-gpg-plugin</artifactId>
+                        <version>3.2.8</version>
+                        <executions>
+                            <execution>
+                                <id>sign</id>
+                                <phase>verify</phase>
+                                <goals>
+                                    <goal>sign</goal>
+                                </goals>
+                            </execution>
+                        </executions>
+                    </plugin>
+                    <plugin>
+                        <groupId>org.sonatype.central</groupId>
+                        <artifactId>central-publishing-maven-plugin</artifactId>
+                        <version>0.12.0</version>
+                        <extensions>true</extensions>
+                        <configuration>
+                            <publishingServerId>central</publishingServerId>
+                        </configuration>
+                    </plugin>
+                </plugins>
+            </build>
+        </profile>
+    </profiles>
 </project>
