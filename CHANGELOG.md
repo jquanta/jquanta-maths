@@ -10,11 +10,11 @@ Seven exercises about color, six about statistics, six about networks, six about
 
 ### The exercises
 
-- Seven new exercises about color, on their own tab: light and paint, contrast, color blindness, rainbow maps, warm and cold light, the same orange in every factory, and how JPEG makes a photo smaller. One is for level 1, three are for level 2 and three are for level 3.
-- Six new exercises about statistics, also on their own tab: the mean and the median, polls, Simpson's paradox, survivorship bias, regression to the mean, and testing too many things. One is for level 1, four are for level 2 and one is for level 3.
+- Seven new exercises about color: light and paint, contrast, color blindness, rainbow maps, warm and cold light, the same orange in every factory, and how JPEG makes a photo smaller. One is for level 1, three are for level 2 and three are for level 3.
+- Six new exercises about statistics: the mean and the median, polls, Simpson's paradox, survivorship bias, regression to the mean, and testing too many things. One is for level 1, four are for level 2 and one is for level 3.
 - Two new exercises for level 2: Who won the vote?, in which five ways to count the same votes give five winners, and The best room, about sharing the rent so that nobody is jealous.
-- Six new exercises about networks, on their own tab: why your friends have more friends than you, small worlds, a road that makes everybody late, PageRank, airports that close, and the cheapest cable. Two are for each level.
-- Six new exercises about information, on their own tab: check digits, the strength of a password, twenty questions, Huffman codes, messages that repair themselves, and the radio of Voyager. Two are for each level. There are 41 exercises now.
+- Six new exercises about networks: why your friends have more friends than you, small worlds, a road that makes everybody late, PageRank, airports that close, and the cheapest cable. Two are for each level.
+- Six new exercises about information: check digits, the strength of a password, twenty questions, Huffman codes, messages that repair themselves, and the radio of Voyager. Two are for each level. There are 41 exercises now.
 - The page about charts and drawings also explains `SimplePicture`.
 
 ### The website
