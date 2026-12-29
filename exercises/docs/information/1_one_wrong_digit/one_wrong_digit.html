@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc 3.14" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>One wrong digit</title>
+  <style>
+
+span.smallcaps{font-variant: small-caps;}
+em, em em em, em em em em em {
+font-style: italic;
+}
+em em, em em em em {
+font-style: normal;
+}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+
+ul.task-list[class]{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+font-size: inherit;
+width: 0.8em;
+margin: 0 0.8em 0.2em -1.6em;
+vertical-align: middle;
+}
+
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+{ counter-reset: source-line 0; }
+pre.numberSource code > span
+{ position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+{ content: counter(source-line);
+position: relative; left: -1em; text-align: right; vertical-align: baseline;
+border: none; display: inline-block;
+-webkit-touch-callout: none; -webkit-user-select: none;
+-khtml-user-select: none; -moz-user-select: none;
+-ms-user-select: none; user-select: none;
+padding: 0 4px; width: 4em;
+color: #aaaaaa;
+}
+pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
+div.sourceCode
+{ }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+code span.al { color: #ff0000; font-weight: bold; } 
+code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.at { color: #7d9029; } 
+code span.bn { color: #40a070; } 
+code span.bu { color: #008000; } 
+code span.cf { color: #007020; font-weight: bold; } 
+code span.ch { color: #4070a0; } 
+code span.cn { color: #880000; } 
+code span.co { color: #60a0b0; font-style: italic; } 
+code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.do { color: #ba2121; font-style: italic; } 
+code span.dt { color: #902000; } 
+code span.dv { color: #40a070; } 
+code span.er { color: #ff0000; font-weight: bold; } 
+code span.ex { } 
+code span.fl { color: #40a070; } 
+code span.fu { color: #06287e; } 
+code span.im { color: #008000; font-weight: bold; } 
+code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
+code span.kw { color: #007020; font-weight: bold; } 
+code span.op { color: #666666; } 
+code span.ot { color: #007020; } 
+code span.pp { color: #bc7a00; } 
+code span.sc { color: #4070a0; } 
+code span.ss { color: #bb6688; } 
+code span.st { color: #4070a0; } 
+code span.va { color: #19177c; } 
+code span.vs { color: #4070a0; } 
+code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
+@media print {
+html {
+color-scheme: light only;
+}
+html, body, pre, code {
+background-color: transparent;
+}
+body, a, a:visited, blockquote {
+color: black;
+}
+pre, code {
+padding: 0;
+}
+p, h2, h3 {
+orphans: 3;
+widows: 3;
+}
+h2, h3, h4 {
+page-break-after: avoid;
+}
+} </style>
+  <style type="text/css">
+:root { color-scheme: light dark; --bg: light-dark(#fbfaf7, #1b1d21); --text: light-dark(#24292f, #e4e6ea); --soft: light-dark(#57606a, #a5adb8); --line: light-dark(#d9d6cf, #3b4048); --box: light-dark(#ffffff, #24272c); --accent: light-dark(#b8431f, #ff9a6b); --code: light-dark(#f3f1ea, #2b2f36); }
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark; }
+* { box-sizing: border-box; }
+html { font-size: 18px; background: var(--bg); color: var(--text); }
+body { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 5rem; font-family: system-ui, "Segoe UI", Helvetica, Arial, sans-serif; line-height: 1.6; overflow-wrap: break-word; }
+header { display: none; }
+.home { display: inline-block; padding: .35rem .9rem; border: 1px solid var(--line); border-radius: 8px; background: var(--box); font-weight: 600; text-decoration: none; }
+.home:hover { border-color: var(--accent); }
+nav:first-of-type { margin-bottom: 1.75rem; }
+nav:last-of-type { margin-top: 3rem; }
+h1 { font-size: 2.4rem; line-height: 1.15; margin: 0 0 1rem; }
+h2 { font-size: 1.45rem; line-height: 1.25; margin: 2.75rem 0 .75rem; }
+a { color: var(--accent); }
+img { display: block; max-width: 100%; height: auto; margin: 1.5rem 0; border-radius: 10px; }
+table { border-collapse: collapse; margin: 1.25rem 0; width: 100%; display: table; }
+th, td { text-align: left; padding: .5rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { color: var(--soft); font-weight: 600; }
+code, pre { font-family: ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; font-size: .88em; }
+:not(pre) > code { background: var(--code); padding: .12em .35em; border-radius: 4px; }
+pre { background: var(--code); padding: 1rem; border-radius: 8px; overflow-x: auto; line-height: 1.5; }
+pre code { font-size: .95em; }
+li { margin: .3rem 0; }
+details { background: var(--box); border: 1px solid var(--line); border-radius: 8px; margin: 1rem 0; padding: 0 1rem; }
+details[open] { padding-bottom: .5rem; }
+summary { cursor: pointer; padding: .7rem 0; font-weight: 600; color: var(--accent); }
+summary:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+code span.fu, code span.va, code span.ot, code span.op, code span.cn, code span.pp, code span.ex { color: var(--text); }
+code span.kw, code span.cf { color: light-dark(#a3327c, #f08cc8); font-weight: 600; }
+code span.dt, code span.bu, code span.im { color: light-dark(#1f5fa8, #82b7f5); }
+code span.st, code span.ch { color: light-dark(#2f7a36, #8fd396); }
+code span.dv, code span.fl { color: light-dark(#a85a00, #f0b36b); }
+code span.co, code span.at { color: light-dark(#6b7280, #9aa3af); }
+@media (max-width: 34rem) { h1 { font-size: 1.9rem; } th, td { padding: .45rem .4rem; } table { display: block; overflow-x: auto; } }
+</style>
+  <script>
+    // Light or dark, if you have chosen one on the homepage
+    try { document.documentElement.dataset.theme = localStorage.getItem('theme') ?? ''; } catch { /* then the computer decides */ }
+  </script>
+</head>
+<body>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
+<h1 id="one-wrong-digit">One wrong digit</h1>
+<p><strong>You make one typing mistake in a long number, and the website
+says at once: &quot;This number is not correct.&quot; It didn&#39;t look the number
+up. So how does it know?</strong></p>
+<p><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA4MDAgNDIwIiBmb250LWZhbWlseT0iSGVsdmV0aWNhLCBBcmlhbCwgc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyMCIgZmlsbD0iIzIyMiIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSJUaGUgbnVtYmVyIG9mIGEgYm9vaywgdHdpY2UuIEluIHRoZSBzZWNvbmQgb25lLCBhIGRpZ2l0IGlzIHdyb25nLCBhbmQgdGhlIHN1bSBubyBsb25nZXIgZW5kcyBpbiBhIDAiPgo8cmVjdCB3aWR0aD0iODAwIiBoZWlnaHQ9IjQyMCIgcng9IjEyIiBmaWxsPSIjZjRmN2ZiIi8+Cjx0ZXh0IHg9IjQwMCIgeT0iNDYiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjQiIGZpbGw9IiMyMjIiIGZvbnQtd2VpZ2h0PSJib2xkIj5PbmUgZGlnaXQgaXMgd3JvbmcsIGFuZCB0aGUgc3VtIHRlbGxzIHlvdTwvdGV4dD4KPHJlY3QgeD0iNjIiIHk9IjkyIiB3aWR0aD0iNDYiIGhlaWdodD0iNTYiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjOWQxZDkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI4NSIgeT0iMTMxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMjIyIiBmb250LWZhbWlseT0iTWVubG8sIENvbnNvbGFzLCBtb25vc3BhY2UiPjk8L3RleHQ+Cjx0ZXh0IHg9Ijg1IiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHJlY3QgeD0iMTE0IiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTM3IiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+NzwvdGV4dD4KPHRleHQgeD0iMTM3IiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxZjVmYTgiPsOXMzwvdGV4dD4KPHJlY3QgeD0iMTY2IiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTg5IiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+ODwvdGV4dD4KPHRleHQgeD0iMTg5IiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHJlY3QgeD0iMjE4IiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMjQxIiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+MDwvdGV4dD4KPHRleHQgeD0iMjQxIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxZjVmYTgiPsOXMzwvdGV4dD4KPHJlY3QgeD0iMjcwIiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMjkzIiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+MzwvdGV4dD4KPHRleHQgeD0iMjkzIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHJlY3QgeD0iMzIyIiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMzQ1IiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+MDwvdGV4dD4KPHRleHQgeD0iMzQ1IiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxZjVmYTgiPsOXMzwvdGV4dD4KPHJlY3QgeD0iMzc0IiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMzk3IiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+NjwvdGV4dD4KPHRleHQgeD0iMzk3IiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHJlY3QgeD0iNDI2IiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNDQ5IiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+NDwvdGV4dD4KPHRleHQgeD0iNDQ5IiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxZjVmYTgiPsOXMzwvdGV4dD4KPHJlY3QgeD0iNDc4IiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNTAxIiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+MDwvdGV4dD4KPHRleHQgeD0iNTAxIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHJlY3QgeD0iNTMwIiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNTUzIiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+NjwvdGV4dD4KPHRleHQgeD0iNTUzIiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxZjVmYTgiPsOXMzwvdGV4dD4KPHJlY3QgeD0iNTgyIiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjA1IiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+MTwvdGV4dD4KPHRleHQgeD0iNjA1IiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHJlY3QgeD0iNjM0IiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNjU3IiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+NTwvdGV4dD4KPHRleHQgeD0iNjU3IiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxZjVmYTgiPsOXMzwvdGV4dD4KPHJlY3QgeD0iNjg2IiB5PSI5MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNzA5IiB5PSIxMzEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+NzwvdGV4dD4KPHRleHQgeD0iNzA5IiB5PSIxNzIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHRleHQgeD0iNDAwIiB5PSIyMTAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMjIiIGZpbGw9IiMyZjdhMzYiIGZvbnQtd2VpZ2h0PSJib2xkIj5Ub2dldGhlcjogMTAwLCBhbmQgdGhhdCBlbmRzIGluIGEgMDwvdGV4dD4KPHJlY3QgeD0iNjIiIHk9IjI2MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iODUiIHk9IjMwMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzIyMiIgZm9udC1mYW1pbHk9Ik1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlIj45PC90ZXh0Pgo8dGV4dCB4PSI4NSIgeT0iMzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmaWxsPSIjOGI5NDllIj7DlzE8L3RleHQ+CjxyZWN0IHg9IjExNCIgeT0iMjYyIiB3aWR0aD0iNDYiIGhlaWdodD0iNTYiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjOWQxZDkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIxMzciIHk9IjMwMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzIyMiIgZm9udC1mYW1pbHk9Ik1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlIj43PC90ZXh0Pgo8dGV4dCB4PSIxMzciIHk9IjM0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzFmNWZhOCI+w5czPC90ZXh0Pgo8cmVjdCB4PSIxNjYiIHk9IjI2MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMTg5IiB5PSIzMDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+ODwvdGV4dD4KPHRleHQgeD0iMTg5IiB5PSIzNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHJlY3QgeD0iMjE4IiB5PSIyNjIiIHdpZHRoPSI0NiIgaGVpZ2h0PSI1NiIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M5ZDFkOSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjI0MSIgeT0iMzAxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMjIyIiBmb250LWZhbWlseT0iTWVubG8sIENvbnNvbGFzLCBtb25vc3BhY2UiPjA8L3RleHQ+Cjx0ZXh0IHg9IjI0MSIgeT0iMzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMWY1ZmE4Ij7DlzM8L3RleHQ+CjxyZWN0IHg9IjI3MCIgeT0iMjYyIiB3aWR0aD0iNDYiIGhlaWdodD0iNTYiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjOWQxZDkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSIyOTMiIHk9IjMwMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzIyMiIgZm9udC1mYW1pbHk9Ik1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlIj4zPC90ZXh0Pgo8dGV4dCB4PSIyOTMiIHk9IjM0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzhiOTQ5ZSI+w5cxPC90ZXh0Pgo8cmVjdCB4PSIzMjIiIHk9IjI2MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iMzQ1IiB5PSIzMDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+MDwvdGV4dD4KPHRleHQgeD0iMzQ1IiB5PSIzNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiMxZjVmYTgiPsOXMzwvdGV4dD4KPHJlY3QgeD0iMzc0IiB5PSIyNjIiIHdpZHRoPSI0NiIgaGVpZ2h0PSI1NiIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M5ZDFkOSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjM5NyIgeT0iMzAxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMjIyIiBmb250LWZhbWlseT0iTWVubG8sIENvbnNvbGFzLCBtb25vc3BhY2UiPjY8L3RleHQ+Cjx0ZXh0IHg9IjM5NyIgeT0iMzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmaWxsPSIjOGI5NDllIj7DlzE8L3RleHQ+CjxyZWN0IHg9IjQyNiIgeT0iMjYyIiB3aWR0aD0iNDYiIGhlaWdodD0iNTYiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjOWQxZDkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI0NDkiIHk9IjMwMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzIyMiIgZm9udC1mYW1pbHk9Ik1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlIj40PC90ZXh0Pgo8dGV4dCB4PSI0NDkiIHk9IjM0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzFmNWZhOCI+w5czPC90ZXh0Pgo8cmVjdCB4PSI0NzgiIHk9IjI2MiIgd2lkdGg9IjQ2IiBoZWlnaHQ9IjU2IiByeD0iOCIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjYzlkMWQ5IiBzdHJva2Utd2lkdGg9IjIiLz4KPHRleHQgeD0iNTAxIiB5PSIzMDEiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IiMyMjIiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+MDwvdGV4dD4KPHRleHQgeD0iNTAxIiB5PSIzNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHJlY3QgeD0iNTMwIiB5PSIyNjIiIHdpZHRoPSI0NiIgaGVpZ2h0PSI1NiIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M5ZDFkOSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjU1MyIgeT0iMzAxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMjIyIiBmb250LWZhbWlseT0iTWVubG8sIENvbnNvbGFzLCBtb25vc3BhY2UiPjY8L3RleHQ+Cjx0ZXh0IHg9IjU1MyIgeT0iMzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMWY1ZmE4Ij7DlzM8L3RleHQ+CjxyZWN0IHg9IjU4MiIgeT0iMjYyIiB3aWR0aD0iNDYiIGhlaWdodD0iNTYiIHJ4PSI4IiBmaWxsPSIjZmRlOGU0IiBzdHJva2U9IiNjODQzMmYiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI2MDUiIHk9IjMwMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIzMCIgZmlsbD0iI2M4NDMyZiIgZm9udC13ZWlnaHQ9ImJvbGQiIGZvbnQtZmFtaWx5PSJNZW5sbywgQ29uc29sYXMsIG1vbm9zcGFjZSI+NzwvdGV4dD4KPHRleHQgeD0iNjA1IiB5PSIzNDIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM4Yjk0OWUiPsOXMTwvdGV4dD4KPHJlY3QgeD0iNjM0IiB5PSIyNjIiIHdpZHRoPSI0NiIgaGVpZ2h0PSI1NiIgcng9IjgiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2M5ZDFkOSIgc3Ryb2tlLXdpZHRoPSIyIi8+Cjx0ZXh0IHg9IjY1NyIgeT0iMzAxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjMwIiBmaWxsPSIjMjIyIiBmb250LWZhbWlseT0iTWVubG8sIENvbnNvbGFzLCBtb25vc3BhY2UiPjU8L3RleHQ+Cjx0ZXh0IHg9IjY1NyIgeT0iMzQyIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LXNpemU9IjE4IiBmaWxsPSIjMWY1ZmE4Ij7DlzM8L3RleHQ+CjxyZWN0IHg9IjY4NiIgeT0iMjYyIiB3aWR0aD0iNDYiIGhlaWdodD0iNTYiIHJ4PSI4IiBmaWxsPSIjZmZmIiBzdHJva2U9IiNjOWQxZDkiIHN0cm9rZS13aWR0aD0iMiIvPgo8dGV4dCB4PSI3MDkiIHk9IjMwMSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIzMCIgZmlsbD0iIzIyMiIgZm9udC1mYW1pbHk9Ik1lbmxvLCBDb25zb2xhcywgbW9ub3NwYWNlIj43PC90ZXh0Pgo8dGV4dCB4PSI3MDkiIHk9IjM0MiIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIxOCIgZmlsbD0iIzhiOTQ5ZSI+w5cxPC90ZXh0Pgo8dGV4dCB4PSI0MDAiIHk9IjM4MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1zaXplPSIyMiIgZmlsbD0iI2M4NDMyZiIgZm9udC13ZWlnaHQ9ImJvbGQiPlRvZ2V0aGVyOiAxMDYsIGFuZCB0aGF0IGRvZXMgbm90IGVuZCBpbiBhIDA8L3RleHQ+Cjwvc3ZnPgo=" alt="The number of a book, twice. In the second one, a digit is wrong, and the sum no longer ends in a 0" /></p>
+<ul>
+<li><strong>Level:</strong> 1, from about 13 years old</li>
+<li><strong>Maths:</strong> the remainder of a division, and why 97 is a
+good number</li>
+<li><strong>Java:</strong> a loop over a <code>String</code>, a
+<code>record</code> that refuses mistakes, a <code>Set</code></li>
+<li><strong>You get:</strong> an empty file</li>
+</ul>
+<p>Look at the back of a book. Next to the barcode is a number of 13
+digits, the <em>ISBN</em>. The last digit doesn&#39;t tell you anything
+about the book. It is there to catch mistakes. Bank cards and bank
+accounts have the same kind of digits. But some of them are much better
+at it than others.</p>
+<h2 id="step-1-the-number-of-a-book">Step 1: the number of a book</h2>
+<p>This is the rule for an ISBN. Go from left to right. The first digit
+counts once, the second one three times, the third one once, the fourth
+one three times, and so on. Add everything up. The result must end in a
+0.</p>
+<p>Write a method <code>isIsbn(String number)</code>. Try it with
+<code>9780306406157</code>, and with a book of your own.</p>
+<p>Work in
+<code>exercises/src/main/java/jquanta/maths/exercises/information/OneWrongDigit.java</code>.</p>
+<details>
+<summary>Hint: from a letter to a number</summary>
+
+<p><code>number.charAt(i)</code> gives you a <code>char</code>, such as
+<code>&#39;7&#39;</code>. To calculate with it, you need the number 7:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> <span class="fu">digit</span><span class="op">(</span><span class="bu">String</span> number<span class="op">,</span> <span class="dt">int</span> place<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="bu">Character</span><span class="op">.</span><span class="fu">digit</span><span class="op">(</span>number<span class="op">.</span><span class="fu">charAt</span><span class="op">(</span>place<span class="op">),</span> <span class="dv">10</span><span class="op">);</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">boolean</span> <span class="fu">isIsbn</span><span class="op">(</span><span class="bu">String</span> number<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> sum <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> number<span class="op">.</span><span class="fu">length</span><span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> digit <span class="op">=</span> <span class="fu">digit</span><span class="op">(</span>number<span class="op">,</span> i<span class="op">);</span></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a>        sum <span class="op">+=</span> i <span class="op">%</span> <span class="dv">2</span> <span class="op">==</span> <span class="dv">0</span> <span class="op">?</span> digit <span class="op">:</span> <span class="dv">3</span> <span class="op">*</span> digit<span class="op">;</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> sum <span class="op">%</span> <span class="dv">10</span> <span class="op">==</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>For this book, the sum is 100. That ends in a 0, so the number is
+good.</p>
+<p>What if somebody types only 12 digits, or a letter? Begin your method
+with this, and those are refused as well:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="cf">if</span> <span class="op">(!</span>number<span class="op">.</span><span class="fu">matches</span><span class="op">(</span><span class="st">&quot;[0-9]{13}&quot;</span><span class="op">))</span> <span class="op">{</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> <span class="kw">false</span><span class="op">;</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+</details>
+
+<h2 id="step-2-a-number-that-cant-be-wrong">Step 2: a number that can&#39;t
+be wrong</h2>
+<p>In your program, the number of a book is a <code>String</code>. But
+so is your name, and so is a wrong number. Make a type <code>Isbn</code>
+that refuses every mistake.</p>
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb4"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a><span class="kw">record</span> <span class="fu">Isbn</span><span class="op">(</span><span class="bu">String</span> digits<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>    Isbn <span class="op">{</span></span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(!</span><span class="fu">isIsbn</span><span class="op">(</span>digits<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>            <span class="cf">throw</span> <span class="kw">new</span> <span class="bu">IllegalArgumentException</span><span class="op">(</span></span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>                    <span class="st">&quot;There is a mistake in &quot;</span> <span class="op">+</span> digits<span class="op">);</span></span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>From now on, you check the number only once: when you make the
+<code>Isbn</code>. A method that asks for an <code>Isbn</code> never has
+to wonder if it is correct.</p>
+</details>
+
+<h2 id="step-3-every-typing-mistake">Step 3: every typing mistake</h2>
+<p>Now make mistakes on purpose. Take a good number, and change one
+digit into another one. There are 13 places, and 9 wrong digits for each
+of them. So there are 117 possible mistakes. How many of them does your
+check miss?</p>
+<details>
+<summary>Hint: change one digit</summary>
+
+<div class="sourceCode" id="cb5"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="bu">String</span> typed <span class="op">=</span> number<span class="op">.</span><span class="fu">substring</span><span class="op">(</span><span class="dv">0</span><span class="op">,</span> place<span class="op">)</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">+</span> wrong <span class="op">+</span> number<span class="op">.</span><span class="fu">substring</span><span class="op">(</span>place <span class="op">+</span> <span class="dv">1</span><span class="op">);</span></span></code></pre></div>
+<p>With <code>for (char wrong = &#39;0&#39;; wrong &lt;= &#39;9&#39;; wrong++)</code>,
+you try all digits. Skip the one that was there already.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p><strong>None.</strong> It notices all 117.</p>
+<p>A digit that counts once changes the sum by 1 to 9, so the last digit
+of the sum is always different. A digit that counts three times changes
+it by 3, 6, 9, 12, 15, 18, 21, 24 or 27. None of those ends in a 0
+either! That is why they chose 3, and not 2 or 5. If you count a digit
+five times, you don&#39;t see the difference between a 1 and a 3.</p>
+</details>
+
+<h2 id="step-4-two-digits-in-the-wrong-order">Step 4: two digits in the
+wrong order</h2>
+<p>There is another mistake that people often make: they type 54 instead
+of 45. Take a thousand good numbers. In each of them, swap two digits
+next to each other, at every place. Which pairs does the check miss?
+Collect them in a <code>Set&lt;String&gt;</code>.</p>
+<p>Two digits that are the same don&#39;t count, because then nothing
+changes.</p>
+<details>
+<summary>Hint: a random good number</summary>
+
+<p>Make random numbers of 13 digits, until one of them passes your
+check. About 1 in 10 does. So <code>while (!isIsbn(number))</code> is
+fast enough.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>It misses 10 of the 90 possible pairs:</p>
+<p><code>05 50 16 61 27 72 38 83 49 94</code></p>
+<p>The two digits always differ by 5. If you swap them, one digit counts
+twice more, and the other one twice less. So the sum changes by 2 × 5 =
+10, and the last digit stays the same.</p>
+</details>
+
+<h2 id="step-5-a-card-from-the-bank">Step 5: a card from the bank</h2>
+<p>A card has another rule. Now you start at the <em>right</em>. The
+last digit counts once, the one before it twice, then once, twice, and
+so on. If &quot;twice&quot; gives you more than 9, add its two digits: 2 × 8 = 16,
+and that becomes 1 + 6 = 7. The sum must end in a 0 again.</p>
+<p>Hans Peter Luhn, who worked at IBM, invented this in the 1950s. Write
+<code>isCard</code>, and test it with <code>17893729974</code>. That is
+an example, not the card of a real person. Don&#39;t use a real card for
+this: you should never put its number in a program.</p>
+<p>Which swaps does it miss?</p>
+<details>
+<summary>Hint: use your method for another check</summary>
+
+<p>Don&#39;t copy your method for the swaps. Give it the check as well, as a
+<code>Predicate&lt;String&gt;</code>. That is a question about a
+<code>String</code> with yes or no as the answer:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">Set</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> <span class="fu">missedSwaps</span><span class="op">(</span><span class="dt">int</span> length<span class="op">,</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>        <span class="bu">Predicate</span><span class="op">&lt;</span><span class="bu">String</span><span class="op">&gt;</span> check<span class="op">,</span> <span class="bu">Random</span> random<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    <span class="co">// use check.test(number) here</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>Then you call it with
+<code>missedSwaps(16, OneWrongDigit::isCard, random)</code>.</p>
+</details>
+
+<details>
+<summary>Hint: more than 9</summary>
+
+<p>For 10 to 18, adding the two digits is the same as subtracting 9. So
+you can write <code>value &gt; 9 ? value - 9 : value</code>.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>Only two pairs: <code>09</code> and <code>90</code>. Twice 9 is 18,
+and 1 + 8 is 9 again. So a 9 counts for 9 at every place, and a 0 counts
+for 0 at every place. All other swaps are noticed.</p>
+</details>
+
+<h2 id="step-6-a-bank-account">Step 6: a bank account</h2>
+<p>A mistake with a bank account can cost you a lot of money. In many
+countries, an account has an <em>IBAN</em>. This one is an example from
+the United Kingdom: <code>GB82WEST12345698765432</code>. The 82 are the
+check digits. This is how a bank checks it:</p>
+<ol type="1">
+<li>Move the first four characters to the end:
+<code>WEST12345698765432GB82</code>.</li>
+<li>Turn every letter into a number: A is 10, B is 11, up to Z, which is
+35.</li>
+<li>Now you have one very long number. Divide it by 97. The remainder
+must be 1.</li>
+</ol>
+<p>The number is too long for an <code>int</code>, and even for a
+<code>long</code>. How do you do it?</p>
+<details>
+<summary>Hint: a long division, like on paper</summary>
+
+<p>You need only the remainder. So go through the number from left to
+right, and keep the remainder all the time. For a digit, it becomes
+<code>(10 * rest + digit) % 97</code>. A letter gives you two digits, so
+there it is <code>(100 * rest + value) % 97</code>.</p>
+<p><code>Character.digit(c, 36)</code> works for digits <em>and</em> for
+letters: it turns an A into 10, and a Z into 35.</p>
+</details>
+
+<p>Invent accounts from the Netherlands: <code>NL</code>, two check
+digits, <code>TEST</code>, and then ten digits. Swap the digits again.
+And which part of all random numbers is good by luck, for each of the
+three checks?</p>
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb7"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="dt">int</span> <span class="fu">remainder</span><span class="op">(</span><span class="bu">String</span> text<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>    <span class="dt">int</span> rest <span class="op">=</span> <span class="dv">0</span><span class="op">;</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">char</span> c <span class="op">:</span> text<span class="op">.</span><span class="fu">toCharArray</span><span class="op">())</span> <span class="op">{</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>        <span class="dt">int</span> value <span class="op">=</span> <span class="bu">Character</span><span class="op">.</span><span class="fu">digit</span><span class="op">(</span>c<span class="op">,</span> <span class="dv">36</span><span class="op">);</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>        rest <span class="op">=</span> <span class="op">(</span>value <span class="op">&gt;</span> <span class="dv">9</span> <span class="op">?</span> <span class="dv">100</span> <span class="op">*</span> rest <span class="op">+</span> value</span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>                <span class="op">:</span> <span class="dv">10</span> <span class="op">*</span> rest <span class="op">+</span> value<span class="op">)</span> <span class="op">%</span> <span class="dv">97</span><span class="op">;</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> rest<span class="op">;</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>One wrong digit</th>
+<th>Pairs of digits that you can swap</th>
+<th>Good by luck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Book (ISBN)</td>
+<td>always noticed</td>
+<td>10 of the 90</td>
+<td>1 in 10</td>
+</tr>
+<tr>
+<td>Card</td>
+<td>always noticed</td>
+<td>2 of the 90</td>
+<td>1 in 10</td>
+</tr>
+<tr>
+<td>Account (IBAN)</td>
+<td>always noticed</td>
+<td><strong>0</strong> of the 90</td>
+<td>about 1 in 100</td>
+</tr>
+</tbody>
+</table>
+<p>A bank account has two check digits instead of one. And 97 is a prime
+number, the largest one with two digits. If you swap two digits, the
+number changes by 9, 18, 27 and so on up to 81, sometimes with zeros
+behind it. You can never divide that by 97.</p>
+</details>
+
+<h2 id="extra-challenges">Extra challenges</h2>
+<ul>
+<li><strong>Make the last digit yourself:</strong> you know the first 12
+digits of a new book. Which digit must come last?</li>
+<li><strong>A letter and a digit:</strong> for an IBAN, swap a digit
+with a <em>letter</em> next to it. Three pairs are not noticed. Which
+ones?</li>
+<li><strong>The old books:</strong> until 2007, an ISBN had 10 digits.
+The first one counted 10 times, the next one 9 times, down to once for
+the last one, and you had to be able to divide the sum by 11. Which
+swaps did it miss? And why did some books have an X at the end?</li>
+</ul>
+<details>
+<summary>Some answers</summary>
+
+<ul>
+<li><strong>A letter and a digit:</strong> <code>1B</code>,
+<code>2M</code> and <code>3X</code>. The B is 11, so <code>1B</code>
+becomes 111. And <code>B1</code> becomes 111 too! In a real IBAN it&#39;s
+hardly a problem, because every country has fixed places for the
+letters.</li>
+<li><strong>The old books:</strong> it missed nothing, because 11 is a
+prime number as well. But then the last &quot;digit&quot; is sometimes 10. They
+wrote that as an X, like the Romans did.</li>
+</ul>
+</details>
+
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<p>What your program says about one wrong digit is certain: you tried
+them all, and you know why. For the swaps, you tried only some of the
+numbers, but every pair at least once. The sums explain the rest.</p>
+<p>A good number is not always the <em>right</em> number. If you type
+the account of somebody else without a mistake, every check says that
+it&#39;s fine. And a check digit doesn&#39;t stop somebody who cheats, because
+everybody can calculate it.</p>
+<h2 id="where-this-comes-from">Where this comes from</h2>
+<ul>
+<li><strong>Books, and other check digits:</strong> <a href="https://en.wikipedia.org/wiki/Check_digit">Check digit</a> and <a href="https://en.wikipedia.org/wiki/ISBN">ISBN</a> on Wikipedia.</li>
+<li><strong>Cards, and the example:</strong> the <a href="https://en.wikipedia.org/wiki/Luhn_algorithm">Luhn algorithm</a>
+on Wikipedia.</li>
+<li><strong>Bank accounts, and the example:</strong> <a href="https://en.wikipedia.org/wiki/International_Bank_Account_Number">International
+Bank Account Number</a> on Wikipedia.</li>
+</ul>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
+<p><strong>Next:</strong> <a href="../2_how_strong_is_a_password/how_strong_is_a_password.html">How
+strong is a password?</a></p>
+<nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
+</body>
+</html>

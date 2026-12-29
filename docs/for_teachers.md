@@ -1,6 +1,6 @@
 # For teachers: choose a maths exercise
 
-**Thirty-five exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
+**Forty-one exercises in which students discover maths by programming it. This page helps you choose one, prepare it and discuss it.**
 
 **Read first:** [For teachers and parents](https://jquanta.dev/docs/for_teachers.html) has everything that is the same for every subject: how you can help, how to install it, and what the three levels mean.
 
@@ -9,7 +9,7 @@
 ## Where to start
 
 - **They are new to Java:** no exercise here starts with a program that is almost finished. Begin with [The race](https://jquanta.dev/physics/exercises/docs/level-1/1_the_race/the_race.html) in JQuanta Physics. After that, do Three doors: it starts with an empty file, but the page helps with every step. In The same birthday, the methods are there already, and students only fill them in.
-- **They know some Java:** choose what fits your lesson. The exercises about color, statistics and networks can start anywhere.
+- **They know some Java:** choose what fits your lesson. The exercises about color, statistics, networks and information can start anywhere.
 
 ## What is different in maths
 
@@ -21,7 +21,7 @@ Several exercises first try something many thousands of times, and then ask for 
 
 ## What it covers
 
-The topics in this table are close to those of the [IB Diploma](https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf), because schools in many countries use it. Your own curriculum may put them in another order. An exercise shows one part of a topic, and doesn't replace a chapter. Networks, voting, secret codes and color are extra: many schools don't teach them.
+The topics in this table are close to those of the [IB Diploma](https://www.ibo.org/globalassets/new-structure/programmes/dp/pdfs/sb_maths_analysis_en.pdf), because schools in many countries use it. Your own curriculum may put them in another order. An exercise shows one part of a topic, and doesn't replace a chapter. Networks, information, voting, secret codes and color are extra: many schools don't teach them.
 
 | Topic | Exercises | In the library |
 |---|---|---|
@@ -34,12 +34,13 @@ The topics in this table are close to those of the [IB Diploma](https://www.ibo.
 | Powers and ratios | [Light and paint](../exercises/docs/color/1_light_and_paint/light_and_paint.md), [Can you read this?](../exercises/docs/color/2_can_you_read_this/can_you_read_this.md) | `Rgb`, `Luminance`, `ContrastRatio` |
 | Matrices | [One in twelve](../exercises/docs/color/3_one_in_twelve/one_in_twelve.md), [A smaller photo](../exercises/docs/color/7_a_smaller_photo/a_smaller_photo.md) | `LinearRgb`, `YCbCr` |
 | Networks and proofs | [The bridges of Königsberg](../exercises/docs/level-3/1_the_bridges/the_bridges.md), [More friends than you](../exercises/docs/networks/1_more_friends_than_you/more_friends_than_you.md), [Six steps away](../exercises/docs/networks/2_six_steps_away/six_steps_away.md), [Close a road](../exercises/docs/networks/3_close_a_road/close_a_road.md), [The most important page](../exercises/docs/networks/4_the_most_important_page/the_most_important_page.md), [The airport that closes](../exercises/docs/networks/5_the_airport_that_closes/the_airport_that_closes.md), [The cheapest cable](../exercises/docs/networks/6_the_cheapest_cable/the_cheapest_cable.md) | `Graph`, `WeightedGraph`, `Path`, `PageRank`, `Centrality` |
+| Information: logarithms, codes and mistakes | [One wrong digit](../exercises/docs/information/1_one_wrong_digit/one_wrong_digit.md), [How strong is a password?](../exercises/docs/information/2_how_strong_is_a_password/how_strong_is_a_password.md), [Twenty questions](../exercises/docs/information/3_twenty_questions/twenty_questions.md), [One dot for E](../exercises/docs/information/4_one_dot_for_e/one_dot_for_e.md), [A message that repairs itself](../exercises/docs/information/5_a_message_that_repairs_itself/a_message_that_repairs_itself.md), [Whispers from Voyager](../exercises/docs/information/6_whispers_from_voyager/whispers_from_voyager.md) | `Information`, `Distribution`, `Bits`, `HuffmanCode`, `NoisyChannel`, `RepetitionCode`, `HammingCode` |
 | Voting, and what is fair | [Who won the vote?](../exercises/docs/level-2/8_who_won_the_vote/who_won_the_vote.md), [The best room](../exercises/docs/level-2/9_the_best_room/the_best_room.md) | `Tally`, `Seats`, `Ballots`, `SingleWinner`, `Condorcet`, `WeightedVote`, `RentDivision`, `AdjustedWinner` |
 | **Not yet** | Graphs of functions, quadratic equations, sequences, rules for derivatives and integrals, complex numbers |  |
 
 ## Choose an exercise
 
-Short on time? After the step in the last column, students have the answer to the main question. Some of the Java in the table comes later, such as the recursion in The game that stopped and the interface in Find pi. Seven exercises about [color](#color-one-subject-for-all-ages), six about [statistics](#statistics-right-numbers-that-fool-you) and six about [networks](#networks-everything-is-connected) have their own tables.
+Short on time? After the step in the last column, students have the answer to the main question. Some of the Java in the table comes later, such as the recursion in The game that stopped and the interface in Find pi. Seven exercises about [color](#color-one-subject-for-all-ages), six about [statistics](#statistics-right-numbers-that-fool-you), six about [networks](#networks-everything-is-connected) and six about [information](#information-messages-that-arrive) have their own tables.
 
 ### Level 1: from about 13 years old
 
@@ -112,6 +113,19 @@ These six also fit in a lesson about society, geography or computer science. The
 | [5. The airport that closes](../exercises/docs/networks/5_the_airport_that_closes/the_airport_that_closes.md) | 3 | Random networks, comparing fairly | Sets, a simulation, choosing a measure | Step 4 |
 | [6. The cheapest cable](../exercises/docs/networks/6_the_cheapest_cable/the_cheapest_cable.md) | 3 | Trees, a proof about always taking the cheapest | `enum` with data, sorting, a search | Step 5 |
 
+### Information: messages that arrive
+
+These six also fit in a lesson about computer science, languages or biology. They are about three questions: how much is in a message, how small can you make it, and how do you protect it against mistakes? The bit is the unit in all of them. Students meet the logarithm as "how often do you double?", so they don't need to know it before.
+
+| Exercise | Level | Maths | Java | Stop after |
+|---|---|---|---|---|
+| [1. One wrong digit](../exercises/docs/information/1_one_wrong_digit/one_wrong_digit.md) | 1 | Remainders, prime numbers | A loop over a `String`, a `record` that refuses mistakes, a `Set` | Step 4 |
+| [2. How strong is a password?](../exercises/docs/information/2_how_strong_is_a_password/how_strong_is_a_password.md) | 1 | Counting possibilities, doubling, powers | Methods, types with units | Step 5 |
+| [3. Twenty questions](../exercises/docs/information/3_twenty_questions/twenty_questions.md) | 2 | Logarithms, chance, the mean | A `Map` with lists, a chart | Step 4 |
+| [4. One dot for E](../exercises/docs/information/4_one_dot_for_e/one_dot_for_e.md) | 2 | Trees, always taking the smallest | A `sealed interface`, a `PriorityQueue`, recursion | Step 5 |
+| [5. A message that repairs itself](../exercises/docs/information/5_a_message_that_repairs_itself/a_message_that_repairs_itself.md) | 3 | The binary system, a proof by trying everything | Methods that get a method, a picture | Step 5 |
+| [6. Whispers from Voyager](../exercises/docs/information/6_whispers_from_voyager/whispers_from_voyager.md) | 3 | Chance, what reliability costs | An `interface` with several codes behind it, a simulation | Step 5 |
+
 **Do these first:** it helps to do
 
 - Three doors before The same birthday, and The same birthday before Is the test right?
@@ -122,6 +136,7 @@ These six also fit in a lesson about society, geography or computer science. The
 - The average income before the other exercises about statistics, if the median is new
 - Is the test right? before Twenty tries
 - More friends than you before The airport that closes, because its popular students are the hubs
+- Twenty questions before One dot for E, for the entropy, and A message that repairs itself before Whispers from Voyager
 - One in twelve before The map that lies, and The map that lies before the three of level 3
 
 ## Do it for real
@@ -161,8 +176,14 @@ These six also fit in a lesson about society, geography or computer science. The
 | The most important page | Every student is a page with arrows to two others. One walks around as the surfer, with a die: a 6 is a jump. Count the visits | A die, paper |
 | The airport that closes | Connect students with ropes, once as a grid and once with two hubs. Then let some of them let go | Ropes |
 | The cheapest cable | Put eleven pins in a map, and connect them with as little thread as possible. Which group needs the least? | A map, pins, thread |
+| One wrong digit | Everybody copies the ISBN of a book, and makes one mistake or none. Can the others find out, with only a pen? | Books |
+| How strong is a password? | Choose six words with dice, and invent a story to remember them. Who still knows them next week? | Dice, a printed list of words |
+| Twenty questions | Let the class guess a sentence letter by letter, and write the number of tries under every letter | A board |
+| One dot for E | Build the tree of the first names in your class with cards, from the bottom up | Cards |
+| A message that repairs itself | Draw the three circles. One student turns over a card while the others look away, and they find out which one | Chalk, cards with 0 and 1 |
+| Whispers from Voyager | Whisper a row of zeros and ones across a noisy hall. Then do it again, and say everything three times | A noisy hall |
 
-**Take care:** a birthday is personal, so let students decide if they want to share theirs. The illness in Is the test right? is invented, but somebody in your class may be waiting for a real result. And play for counters, not for money. In More friends than you, use invented friendships: never let a class count its own friends, because somebody may have none. In The average income, use invented incomes, and never ask what somebody has at home.
+**Take care:** a birthday is personal, so let students decide if they want to share theirs. The illness in Is the test right? is invented, but somebody in your class may be waiting for a real result. And play for counters, not for money. In More friends than you, use invented friendships: never let a class count its own friends, because somebody may have none. In How strong is a password?, nobody says or types a password that they really use, not even an old one. In One wrong digit, nobody uses a real card or bank account. In The average income, use invented incomes, and never ask what somebody has at home.
 
 In a class of 25, there is probably somebody who is color-blind, and they may not know it. So never test anybody in front of the others, and tell that One in twelve is not a medical test. If a student has questions about their own eyes, an optician can test them. For somebody who sees little difference between red and green, the exercises about color still work, because the program gives the numbers as well.
 
@@ -180,6 +201,7 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **The average income, step 3:** nine out of ten people are below average. Is the average wrong?
 - **More friends than you, step 2:** most girls have fewer friends than their friends have. Is something wrong with them?
 - **Close a road, step 3:** everybody makes the best choice, and everybody is late. Who should solve that?
+- **How strong is a password?, step 5:** a website says that Summer2026! is strong. What does it look at, and what can it never see?
 - **Ask a thousand people, step 2:** why doesn't it matter how large the country is?
 - **Who won the vote?, step 5:** all five teachers counted without a mistake. So what did the students want?
 
@@ -196,6 +218,8 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **Better or worse?, step 6:** the numbers can't tell you if you must split. What else do you need?
 - **The most important page, step 6:** you can fool a search engine. Should it be secret how it chooses?
 - **The best room, step 6:** the library believes everything that Ann says. Can a computer be fair if people don't tell the truth?
+- **Twenty questions, step 5:** the program predicts letters that are completely random. How can you find out if a computer really learned something?
+- **A message that repairs itself, step 4:** sometimes, the receiver "repairs" something that was fine. Is that worse than doing nothing?
 
 **When are you really sure?**
 
@@ -209,11 +233,13 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 - **Twenty tries, step 5:** a food has a p-value of 0.2%. Would you eat it? What would you want to know first?
 - **The airport that closes, step 5:** you attacked the grid, and nothing happened. Is it safe now?
 - **The cheapest cable, step 6:** a backup looks like a waste of money, until the day that you need it. Who should pay for it?
+- **One wrong digit, step 6:** the check says that the account is good. What do you know now, and what not?
+- **Whispers from Voyager, step 5:** Shannon proved that a code exists, and nobody knew one. What is a proof like that good for?
 - **Who won the vote?, step 6:** why must you choose the way of counting *before* the vote?
 - **The bridges of Königsberg, step 4:** hundreds of random cities agree with the rule. What does a proof give you that this doesn't?
 
 ## Solutions and tests
 
-The complete programs are on the branch `solutions`: [see the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level, one for color, one for statistics and one for networks, [see their tests](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises), or [download everything](https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip) to run them yourself.
+The complete programs are on the branch `solutions`: [see the solutions](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/main/java/jquanta/maths/exercises), in a folder for each level, one for color, one for statistics, one for networks and one for information, [see their tests](https://github.com/jquanta/jquanta-maths/tree/solutions/exercises/src/test/java/jquanta/maths/exercises), or [download everything](https://github.com/jquanta/jquanta-maths/archive/refs/heads/solutions.zip) to run them yourself.
 
 There are no tests for students, because they choose their own names for methods. The tests of the solutions only fit our own programs.
