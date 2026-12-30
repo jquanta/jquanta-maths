@@ -34,7 +34,9 @@ public class IsTheTestRight {
         }
         MedicalTest fewerAlarms = new MedicalTest(Probability.of(80, 100), Probability.of(1, 100));
         MedicalTest findsAll = new MedicalTest(new Probability(1), Probability.of(10, 100));
-        System.out.println("Ten times fewer false alarms: " + illIfPositive(ILL, fewerAlarms) + ", or finds everybody: " + illIfPositive(ILL, findsAll));
+        System.out.println("Ten times fewer false alarms: " + illIfPositive(ILL, fewerAlarms)
+                + ", or finds everybody: " + illIfPositive(ILL, findsAll));
+        System.out.println("If 1 out of 9 is ill: " + illIfPositive(Probability.of(1, 9), TEST));
 
         SimpleChart chart = new SimpleChart("The test says: ill. Is it right?");
         chart.setXAxis("How many people are ill (%)");

@@ -2,7 +2,7 @@
 
 **Six more customers come to a shop every hour, and suddenly everybody waits more than twice as long. Nobody works slower. How can that happen?**
 
-![Two shops with one cashier. In the first one, 48 customers come in an hour, and three are waiting. In the second one, 54 customers come in an hour, and eight are waiting](queues.svg)
+![Two shops with one cashier. In the first one, 48 customers come in an hour. In the second one, 54 customers come. How long is the queue?](queues.svg)
 
 - **Level:** 3, from about 17 years old
 - **Maths:** chance, a balance, and a sum that never ends
@@ -11,7 +11,7 @@
 
 A small shop has one cashier. Helping a customer takes one minute, on average. So the cashier can help 60 customers in an hour. Only 48 come, on average. That's easy, isn't it?
 
-Guess first: how long do you wait, on average? And if 54 customers come?
+**Guess first:** how long do you wait, on average? **Not at all**, **15 seconds**, **1 minute** or **4 minutes**? And if 54 customers come?
 
 ## Step 1: without any luck
 
@@ -192,11 +192,26 @@ Calculate `line.chanceToWait()` for 5, 10, 50 and 200 beds. All of them are 85% 
 
 So 85% is fine for 200 beds, and terrible for 10. In a large group, good and bad luck cancel out.
 
-The number comes from a study of 1999, about a hospital with 200 beds for emergencies. Under about 85%, there was little risk. Later, other scientists warned that you can't use that number for every hospital. You just saw why.
+The number comes from a study of 1999. The scientists built a hospital in the computer, just like you, and looked at its beds for emergencies. Under about 85%, there was little risk. Later, other scientists warned that you can't use that number for every hospital. You just saw why.
 
 What is always the same is the *shape*. For a long time, nothing seems to happen, and then it goes up like a wall. So whoever says "last year we were 5% busier, and it was no problem" can be very wrong about this year.
 
 </details>
+
+## How sure is this?
+
+- **From real sources:** the formulas, the law of Little, and the 85% of the hospital.
+- **Our choice:** the shop, one minute for every customer, and patients who stay for a week.
+
+**Left out:**
+
+- **Busy hours.** Our shop is always equally busy. In a real shop, more people come at five o'clock than at ten.
+- **Time to grow.** With a load of 98%, it takes many hours before the queue reaches its average. The shop closes before that.
+- **People who leave.** If the line is too long, some people go home.
+- **Real customers.** In our shop, some need only a second, and some need five minutes. In a real shop, there are probably fewer of those. Then you wait less: between 2 minutes, as in the extra challenge, and our 4.
+- **Patients who can wait.** An operation can sometimes wait for a day. An accident can't.
+
+For our shop, the formulas are exact. For a real shop, the minutes can be very different. But the shape stays the same: the last few percent cost the most time.
 
 ## Extra challenges
 
@@ -215,13 +230,7 @@ What is always the same is the *shape*. For a long time, nothing seems to happen
 
 </details>
 
-## How sure is this?
-
-The formulas are exact for a shop that is always equally busy. No real shop is. At five o'clock, more people come than at ten. And a queue needs time to grow: with a load of 98%, it takes many hours to get to its average, and the shop closes before that. Real people also leave if the line is too long. So use these numbers to understand what happens, not to predict tomorrow.
-
-The random time to help somebody is a choice as well. In a real shop, very short and very long times are less common, so the wait is between the 2 minutes of the extra challenge and our 4.
-
-For a hospital, there is more. An operation can sometimes wait for a day, and an accident can't.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -229,8 +238,5 @@ For a hospital, there is more. An operation can sometimes wait for a day, and an
 - **The formulas:** [M/M/1 queue](https://en.wikipedia.org/wiki/M/M/1_queue) and [M/M/c queue](https://en.wikipedia.org/wiki/M/M/c_queue) on Wikipedia. That is how they are called in books.
 - **Little's law:** [Little's law](https://en.wikipedia.org/wiki/Little%27s_law) on Wikipedia.
 - **85%:** Adrian Bagust, Michael Place and John Posnett, [Dynamics of bed use in accommodating emergency admissions](https://pmc.ncbi.nlm.nih.gov/articles/PMC28163), in the British Medical Journal, 1999. And the warning: [Myths of ideal hospital occupancy](https://www.mja.com.au/journal/2010/192/1/myths-ideal-hospital-occupancy), in the Medical Journal of Australia, 2010.
-- **Our choice:** the shop, and patients who stay for a week.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 This was the last exercise of level 3. You've come a long way! There is more on the tab [Themes](../../../../index.html#themes): color, statistics, networks and information.

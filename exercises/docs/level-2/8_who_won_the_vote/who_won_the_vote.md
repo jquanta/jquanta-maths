@@ -9,18 +9,20 @@
 - **Java:** an `enum`, loops in loops, an `Optional`, and a simulation
 - **You get:** an empty file, and the library to count ballots
 
-There are five plans: the Aquarium, the Beach, the Castle, Dancing and the Escape room. Every student puts all five in order, the best one first. This is what they write:
+There are five plans: the Aquarium, the Beach, the Castle, Dancing and the Escape room. Every student puts all five in order, the best one first. In this table, we only write the first letter of each plan:
 
 | Voters | 1st | 2nd | 3rd | 4th | 5th |
 |---|---|---|---|---|---|
-| 18 | Aquarium | Dancing | Escape room | Castle | Beach |
-| 12 | Beach | Escape room | Dancing | Castle | Aquarium |
-| 10 | Castle | Beach | Escape room | Dancing | Aquarium |
-| 9 | Dancing | Castle | Escape room | Beach | Aquarium |
-| 4 | Escape room | Beach | Dancing | Castle | Aquarium |
-| 2 | Escape room | Castle | Dancing | Beach | Aquarium |
+| 18 | A | D | E | C | B |
+| 12 | B | E | D | C | A |
+| 10 | C | B | E | D | A |
+| 9 | D | C | E | B | A |
+| 4 | E | B | D | C | A |
+| 2 | E | C | D | B | A |
 
-Look at the table first. Where should they go, if you ask me? And if you ask you?
+So 18 students like the Aquarium best, then Dancing, and so on.
+
+**Guess first:** look at the table. Which plan should win: the **Aquarium**, the **Beach**, the **Castle**, **Dancing** or the **Escape room**? Write it down, and also *why*.
 
 ## Step 1: the most votes
 
@@ -76,7 +78,7 @@ The third teacher thinks that it's too early to send three plans home at once. O
 
 The **Castle** wins.
 
-| Round | Aquarium | Beach | Castle | Dancing | Escape room |
+| Round | A | B | C | D | E |
 |---|---|---|---|---|---|
 | 1 | 18 | 12 | 10 | 9 | 6 |
 | 2 | 18 | 16 | 12 | 9 | |
@@ -94,9 +96,13 @@ The fourth teacher wants to use the *whole* ballot. With five plans, your first 
 <details>
 <summary>The answer</summary>
 
-| Aquarium | Beach | Castle | Dancing | Escape room |
-|---|---|---|---|---|
-| 72 | 101 | 107 | **136** | 134 |
+| Plan | Points |
+|---|---|
+| Aquarium | 72 |
+| Beach | 101 |
+| Castle | 107 |
+| Dancing | **136** |
+| Escape room | 134 |
 
 **Dancing** wins. Jean-Charles de Borda from France published this in 1784.
 
@@ -124,19 +130,19 @@ This is the way of the Marquis de Condorcet, from 1785.
 
 </details>
 
-So nobody made a mistake. "What do most people want?" isn't one question, but at least five.
+So nobody made a mistake. "What do most people want?" isn't one question, but at least five. And whatever you guessed, there is a teacher who agrees with you. Is your reason also the reason of that teacher?
 
 The library can do all of this too, with `SingleWinner` and `Condorcet`. Does it find the same five winners?
 
 ## Step 6: rock, paper, scissors
 
-The last way seems very fair. But now three friends vote:
+The last way seems very fair. But now three friends vote, only about the Aquarium, the Beach and the Castle:
 
 | Voter | 1st | 2nd | 3rd |
 |---|---|---|---|
-| Ann | Aquarium | Beach | Castle |
-| Bob | Beach | Castle | Aquarium |
-| Cas | Castle | Aquarium | Beach |
+| Ann | A | B | C |
+| Bob | B | C | A |
+| Cas | C | A | B |
 
 What does your method say?
 
@@ -171,7 +177,7 @@ The fourth teacher will count, with points. The 12 fans of the beach know that D
 
 Dancing loses 24 points, and has 112 now. The **Escape room** wins with 134 points. That is the second choice of these 12 students. So it helps to lie!
 
-Is there a way to vote where lying never helps, and where one voter can't decide everything? In the 1970s, Allan Gibbard and Mark Satterthwaite proved that there is none, if there are three choices or more. That's true for these five ways, and for every other way that you can think of, unless you draw lots.
+Is there a way to vote where lying never helps? In the 1970s, Allan Gibbard and Mark Satterthwaite proved that there is none, if there are three choices or more. There is one exception, and nobody likes it: one voter decides everything. Only if you draw lots, the proof doesn't work.
 
 </details>
 
@@ -179,9 +185,22 @@ Is there a way to vote where lying never helps, and where one voter can't decide
 
 Let your class choose something with five options, and let everybody write down the whole order. Count in all five ways. Decide *before* you count which one is the real one. Why is that important?
 
+## How sure is this?
+
+- **From real sources:** the numbers of voters in the table, the names of the five ways, and that only one of 189 elections had a circle.
+- **Our choice:** the five plans, and the random voters of step 6.
+
+**Left out:**
+
+- **How special this table is.** Nobody voted like this. A mathematician chose these numbers, so that every way gives another winner. With other ballots, several ways can choose the same winner.
+- **What else matters.** A simple way is easier to understand and easier to check. That is worth something too.
+
+The counting is exact. But which way is the best one? Maths can't tell you that. It only shows what each way does.
+
 ## Extra challenges
 
 - **The castle is closed.** The fourth teacher finds out that the Castle is closed this year. It was only third, so it can't matter. Can it?
+- **More than half.** Three voters like the Aquarium best, then the Beach, then the Castle. Two voters like the Beach best, then the Castle, then the Aquarium. So more than half of them like the Aquarium best. Does it win in all five ways?
 - **Fewer voters.** Do step 6 again with only 3 voters. Does the circle appear more often, or less?
 - **Your own way.** Think of another way to count. For example, everybody may approve as many trips as they want. Who wins, if every voter approves the first two?
 
@@ -189,16 +208,13 @@ Let your class choose something with five options, and let everybody write down 
 <summary>Some answers</summary>
 
 - **The castle is closed:** without the Castle, the Escape room gets 98 points, and Dancing 93. So now the Escape room wins! A plan that can't win still decides who does.
+- **More than half:** no! With points, the Beach wins with 7, and the Aquarium gets only 6. The other four ways choose the Aquarium. The Aquarium is loved by three and hated by two. The Beach is fine for everybody. Who should win?
 - **Fewer voters:** less often, in only 5.6% of the votes. You can also count that exactly, because there are 6 × 6 × 6 = 216 cases.
 - **Your own way:** with the first two, Dancing gets 27 votes. Then come the Beach with 26, the Castle with 21, and the Aquarium and the Escape room with 18.
 
 </details>
 
-## How sure is this?
-
-The 55 ballots are not from a real school. They were invented, exactly to show this. In many real elections, all five ways give the same winner. But not always, and nobody knows it before the votes are counted.
-
-In a real election, there is more to choose than the way to count. A simple way is easier to check, and that is worth something too.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -206,8 +222,5 @@ In a real election, there is more to choose than the way to count. A simple way 
 - **The circle, and how often it happens in real elections:** [Condorcet paradox](https://en.wikipedia.org/wiki/Condorcet_paradox) on Wikipedia.
 - **The points:** [Borda count](https://en.wikipedia.org/wiki/Borda_count) on Wikipedia.
 - **Why lying can always help:** [Gibbard–Satterthwaite theorem](https://en.wikipedia.org/wiki/Gibbard%E2%80%93Satterthwaite_theorem) on Wikipedia.
-- **Our choice:** the five plans, and the random voters of step 6.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [The best room](../9_the_best_room/the_best_room.md)

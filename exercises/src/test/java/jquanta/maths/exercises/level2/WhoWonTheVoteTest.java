@@ -72,6 +72,21 @@ public class WhoWonTheVoteTest {
         assertEquals(134, points(ballots).of(ESCAPE_ROOM));
     }
 
+    /** Three of the five voters like the Aquarium best, and still it loses with points. */
+    @Test
+    public void testMoreThanHalfCanLose() {
+        assertEquals(Map.of(AQUARIUM, 6L, BEACH, 7L, CASTLE, 2L), points(MORE_THAN_HALF).votes());
+        assertEquals(AQUARIUM, mostVotes(MORE_THAN_HALF));
+        assertEquals(AQUARIUM, twoRounds(MORE_THAN_HALF));
+        assertEquals(AQUARIUM, lastOneLeaves(MORE_THAN_HALF));
+        assertEquals(Optional.of(AQUARIUM), beatsEverybody(MORE_THAN_HALF));
+    }
+
+    @Test
+    public void testApproveTheFirstTwo() {
+        assertEquals(Map.of(DANCING, 27, BEACH, 26, CASTLE, 21, AQUARIUM, 18, ESCAPE_ROOM, 18), approvals(SCHOOL, 2));
+    }
+
     /** The castle can't win with points. But without the castle, somebody else wins. */
     @Test
     public void testTheCastleIsClosed() {

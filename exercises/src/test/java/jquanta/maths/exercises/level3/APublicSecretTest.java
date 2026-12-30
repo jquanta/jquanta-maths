@@ -8,6 +8,7 @@ import org.junit.jupiter.api.Test;
 import java.math.BigInteger;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -40,6 +41,20 @@ public class APublicSecretTest {
         assertThrows(IllegalArgumentException.class, () -> Keys.of(number(5), number(5), number(3)));
         // 5 x 11 doesn't work with the power 5, because 4 x 10 = 40 can be divided by 5
         assertThrows(ArithmeticException.class, () -> Keys.of(number(5), number(11), number(5)));
+    }
+
+    @Test
+    public void testSomeMessagesAreNotHidden() {
+        assertEquals(List.of(0, 1, 10, 11, 21, 34, 44, 45, 54), APublicSecret.notHidden(SMALL.forEverybody()));
+    }
+
+    /** Step 7: without padding, a thief can lock YES and NO, and compare. */
+    @Test
+    public void testTheThiefIsBack() {
+        Keys keys = Keys.random(1024, new SecureRandom());
+        Secret answer = keys.forEverybody().lock(APublicSecret.toNumber("YES"));
+        assertEquals(answer, keys.forEverybody().lock(APublicSecret.toNumber("YES")));
+        assertNotEquals(answer, keys.forEverybody().lock(APublicSecret.toNumber("NO")));
     }
 
     @Test

@@ -64,6 +64,30 @@ public class RabbitsAndFoxesTest {
         checkPeaks(simulateBetter(START, 0.5, DAYS), 8.09, 9.05);
     }
 
+    /** Hunters shoot both animals, and still there are more rabbits. */
+    @Test
+    public void testHunters() {
+        Animals balance = balance(HUNTING);
+        assertEquals(5.0, balance.rabbits(), 1e-9);
+        assertEquals(2.5, balance.foxes(), 1e-9);
+        assertEquals(0, change(balance, HUNTING).rabbits(), 1e-9);
+        assertEquals(0, change(balance, HUNTING).foxes(), 1e-9);
+
+        Animals without = average(simulateBetter(START, STEP, DAYS));
+        assertEquals(4.0, without.rabbits(), 0.01);
+        assertEquals(2.75, without.foxes(), 0.01);
+        Animals with = average(simulateWithHunters(START, STEP, DAYS, HUNTING));
+        assertEquals(5.0, with.rabbits(), 0.01);
+        assertEquals(2.5, with.foxes(), 0.01);
+
+        // Twice as many hunters
+        assertEquals(6.0, balance(0.2).rabbits(), 1e-9);
+        assertEquals(2.25, balance(0.2).foxes(), 1e-9);
+        assertEquals(6.0, average(simulateWithHunters(START, STEP, DAYS, 0.2)).rabbits(), 0.01);
+        // Without any rabbits born, there is no balance anymore
+        assertEquals(0, balance(RABBIT_BIRTHS).foxes(), 1e-9);
+    }
+
     @Test
     public void testDisease() {
         List<Animals> disease = simulateWithDisease(START, STEP, DAYS, DISEASE_DAY);

@@ -41,6 +41,9 @@ public class RabbitsAndFoxes {
     static final double TINY_STEP = 0.001;
     static final double DISEASE_DAY = 40;
 
+    /** Every day, hunters shoot 0.1 times the rabbits, and 0.1 times the foxes. */
+    static final double HUNTING = 0.1;
+
     /** Close to the balance: 4100 rabbits and 2750 foxes. */
     static final Animals SMALL = new Animals(4.1, 2.75);
 
@@ -62,6 +65,10 @@ public class RabbitsAndFoxes {
         System.out.printf("Better steps of %s day: the rabbits go up to %.2f in the first wave, and %.2f in the last%n",
                 STEP, firstPeak(better), lastPeak(better));
 
+        System.out.println("On average without hunters: " + average(better));
+        List<Animals> hunted = simulateWithHunters(START, STEP, DAYS, HUNTING);
+        System.out.println("On average with hunters: " + average(hunted) + ", nothing changes at: " + balance(HUNTING));
+
         List<Animals> disease = simulateWithDisease(START, STEP, DAYS, DISEASE_DAY);
         List<Animals> afterDisease = disease.subList(stepsIn(DISEASE_DAY, STEP) + 1, disease.size());
         System.out.printf("After the disease: rabbits from %.1f to %.1f%n",
@@ -77,14 +84,24 @@ public class RabbitsAndFoxes {
 
     /** How fast the rabbits and the foxes change, per day. */
     static Animals change(Animals now) {
-        double catches = CATCHES * now.rabbits() * now.foxes();
-        return new Animals(RABBIT_BIRTHS * now.rabbits() - catches,
-                FOX_BIRTHS * now.rabbits() * now.foxes() - FOX_DEATHS * now.foxes());
+        return change(now, 0);
+    }
+
+    /** The same, but hunters shoot a part of the rabbits and the same part of the foxes, per day. */
+    static Animals change(Animals now, double hunting) {
+        double meet = now.rabbits() * now.foxes();
+        return new Animals(RABBIT_BIRTHS * now.rabbits() - CATCHES * meet - hunting * now.rabbits(),
+                FOX_BIRTHS * meet - FOX_DEATHS * now.foxes() - hunting * now.foxes());
     }
 
     /** The only numbers, besides zero, where nothing changes. */
     static Animals balance() {
-        return new Animals(FOX_DEATHS / FOX_BIRTHS, RABBIT_BIRTHS / CATCHES);
+        return balance(0);
+    }
+
+    /** With hunters, foxes die faster, and it is as if fewer rabbits are born. */
+    static Animals balance(double hunting) {
+        return new Animals((FOX_DEATHS + hunting) / FOX_BIRTHS, (RABBIT_BIRTHS - hunting) / CATCHES);
     }
 
     /** How long a very small wave around the balance takes, in days. */
@@ -110,8 +127,12 @@ public class RabbitsAndFoxes {
 
     /** One better step: first look half a step ahead, and then take the whole step with the speed that you find there. */
     static Animals betterStep(Animals now, double step) {
-        Animals halfway = now.after(change(now), step / 2);
-        return now.after(change(halfway), step);
+        return betterStep(now, step, 0);
+    }
+
+    static Animals betterStep(Animals now, double step, double hunting) {
+        Animals halfway = now.after(change(now, hunting), step / 2);
+        return now.after(change(halfway, hunting), step);
     }
 
     /** The same as simulate, but with better steps. This is called the midpoint method. */
@@ -132,6 +153,26 @@ public class RabbitsAndFoxes {
             all.add(now);
         }
         return all;
+    }
+
+    /** With better steps, and with hunters who shoot a part of the rabbits and of the foxes. */
+    static List<Animals> simulateWithHunters(Animals start, double step, double days, double hunting) {
+        List<Animals> all = new ArrayList<>();
+        Animals now = start;
+        all.add(now);
+        for (int i = 0; i < stepsIn(days, step); i++) {
+            now = betterStep(now, step, hunting);
+            all.add(now);
+        }
+        return all;
+    }
+
+    /** The average over whole waves: from the first top of the rabbits to the last. */
+    static Animals average(List<Animals> all) {
+        List<Integer> peaks = peaks(all);
+        List<Animals> waves = all.subList(peaks.getFirst(), peaks.getLast());
+        return new Animals(waves.stream().mapToDouble(Animals::rabbits).average().orElseThrow(),
+                waves.stream().mapToDouble(Animals::foxes).average().orElseThrow());
     }
 
     static double highest(List<Animals> all, boolean rabbits) {

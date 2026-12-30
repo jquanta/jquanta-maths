@@ -99,6 +99,16 @@ public class TheBridgesTest {
     }
 
     @Test
+    public void testPostman() {
+        assertEquals(9, postman(KONIGSBERG, true));
+        assertEquals(8, postman(KONIGSBERG, false));
+        assertEquals(5, postman(TODAY, false));
+        assertEquals(6, postman(TODAY, true));
+        Set<Bridge> separate = Set.of(new Bridge("1", NORTH, ISLAND), new Bridge("2", SOUTH, EAST));
+        assertThrows(IllegalArgumentException.class, () -> postman(separate, true));
+    }
+
+    @Test
     public void testLargeCity() {
         Set<Bridge> city = everyPair(101);
         assertEquals(5050, city.size());

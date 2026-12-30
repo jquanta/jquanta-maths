@@ -38,6 +38,12 @@ public class IsTheTestRightTest {
         }
     }
 
+    /** Of 900 people, 100 are ill: 80 right alarms, and also 80 false ones. */
+    @Test
+    public void testHeadsOrTails() {
+        assertEquals(0.5, illIfPositive(Probability.of(1, 9), TEST).value(), 1e-12);
+    }
+
     @Test
     public void testBetterTests() {
         assertEquals(45, 100 * illIfPositive(ILL, new MedicalTest(TEST.findsIll(), Probability.of(1, 100))).value(), 0.5);

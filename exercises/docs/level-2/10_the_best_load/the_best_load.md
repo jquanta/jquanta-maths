@@ -16,7 +16,9 @@ You drive the van of a food bank. In the warehouse are more than enough crates o
 | Potatoes | 20 kg | 0.04 m³ | 40 |
 | Bread | 8 kg | 0.08 m³ | 30 |
 
-A crate of potatoes gives more meals, and it is smaller. So why would you take any bread at all? Guess first: how many crates of each do you take?
+A crate of potatoes gives more meals, and it is smaller. But it's also much heavier.
+
+**Guess first:** which load gives the most meals? **Only potatoes**, **mostly potatoes**, **mostly bread** or **only bread**? Count the crates.
 
 ## Step 1: two limits that you can't mix up
 
@@ -78,7 +80,7 @@ Let your program try all loads that fit. How many are there? Which one gives the
 
 There are 2296 loads, and the best one is **30 crates of potatoes and 50 of bread**. That's **2700** meals, so 700 more than with potatoes only!
 
-It weighs exactly 1000 kg, and it is exactly 5.2 m³. Nothing is wasted.
+So it's **mostly bread**, although one crate of bread gives fewer meals. The load weighs exactly 1000 kg, and it is exactly 5.2 m³. Nothing is wasted.
 
 </details>
 
@@ -141,7 +143,7 @@ It's the same: 30 and 50. With at most 40 crates of bread, you take 34 crates of
 
 </details>
 
-In 1945, the American economist George Stigler asked: what is the cheapest food for a year, with enough of everything that your body needs? He chose from 77 foods, but there was no good method yet. With clever guessing, he came to $39.93, mostly for flour, cabbage and beans. Two years later, George Dantzig invented the simplex method, and people used it to find the real answer: $39.69. Stigler was only 24 cents off. But nobody could know that before.
+In 1945, the American economist George Stigler asked: what is the cheapest food for a year, with enough of everything that your body needs? He chose from 77 foods, but there was no good method yet. With clever guessing, he came to $39.93 for a whole year, mostly for flour and beans. Two years later, George Dantzig invented the simplex method. A team used it to find the real answer: $39.69. Stigler was only 24 cents off. But nobody could know that before.
 
 ## Step 6: parcels
 
@@ -203,7 +205,20 @@ With the heaviest first, 57 and 37 went on one bike. That looked good, but the l
 
 So the two puzzles look the same, but they are not. For the van, you can walk from corner to corner, and you are sure of the answer. Parcels can't be cut into pieces, so there are no corners to walk along. For puzzles like this, nobody knows a method that is always right *and* always fast. Most experts think that there is none.
 
-But "the heaviest first" is never very bad. In 2007, György Dósa proved exactly how bad it can get: if the best answer is 9 bikes, it never needs more than 11.
+But "the heaviest first" is never very bad. In 2007, György Dósa proved exactly how bad it can get. If the best answer is 9 bikes, for example, it never needs more than 11.
+
+## How sure is this?
+
+- **From real sources:** the story of the cheapest food, and how bad "the heaviest first" can get.
+- **Our choice:** the van, the crates, the meals, the parcels and the bars.
+
+**Left out:**
+
+- **Air.** Real crates never fill a van completely. There is always some space between them.
+- **What people like.** Nobody wants to eat only potatoes for a week, however good that looks in a chart.
+- **What is healthy.** A meal is more than filling your stomach.
+
+For these numbers, 30 and 50 is exactly the best load: your program tried them all. But it only knows the limits that you give it. If something is important to you, you have to make it a rule.
 
 ## Extra challenges
 
@@ -220,17 +235,12 @@ But "the heaviest first" is never very bad. In 2007, György Dósa proved exactl
 
 </details>
 
-## How sure is this?
-
-The best load is exact, for these numbers. But we made them simple. Real crates don't fill a van completely, because there is always some air between them. And meals are not everything: nobody wants to eat only potatoes for a week, however good that looks in a chart. If something is important to you, you have to make it a rule. The computer doesn't think of it by itself.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The corners:** [Linear programming](https://en.wikipedia.org/wiki/Linear_programming) and the [Simplex algorithm](https://en.wikipedia.org/wiki/Simplex_algorithm) on Wikipedia.
 - **The cheapest food:** [Stigler diet](https://en.wikipedia.org/wiki/Stigler_diet) on Wikipedia.
 - **The parcels:** [Bin packing problem](https://en.wikipedia.org/wiki/Bin_packing_problem) and [First-fit-decreasing bin packing](https://en.wikipedia.org/wiki/First-fit-decreasing_bin_packing) on Wikipedia.
-- **Our choice:** the van, the crates, the meals, the parcels and the bars.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [The bridges of Königsberg](../../level-3/1_the_bridges/the_bridges.md), the first exercise of level 3.

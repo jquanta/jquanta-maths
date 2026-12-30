@@ -236,8 +236,9 @@ In a class of 25, there is probably somebody who is color-blind, and they may no
 
 **When are you really sure?**
 
+- **Rabbits and foxes, step 6:** shooting rabbits gives you more rabbits. What else can go wrong if you change only one thing in nature?
 - **How many teeth?, step 5:** you can make better wheels than Huygens. But does that help, if you don't know the year of Mercury just as precisely?
-- **Rabbits and foxes, step 6:** our waves take 9.8 years, and the real ones 9.6. Does that prove that the lynx cause the waves of the hares?
+- **Rabbits and foxes, step 7:** our waves take 9.8 years, and the real ones 9.6. Does that prove that the lynx cause the waves of the hares?
 - **Find pi, step 6:** Archimedes needs four steps, and a million dots do worse. When would you still choose the dots?
 - **Shuffle the cards, step 5:** after seven times, the cards look mixed. Does that prove it?
 - **Can you read this?, step 5:** a contrast of 4.49 isn't allowed, and 4.50 is. Is a rule like that fair? What would you do instead?

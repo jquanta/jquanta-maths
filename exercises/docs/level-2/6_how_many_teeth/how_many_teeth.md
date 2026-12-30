@@ -11,6 +11,8 @@ In 1680, Huygens designed a *planetarium*: a box with wheels, in which all plane
 - **Java:** types that know what is possible, loops and lists
 - **You get:** an empty file
 
+**Guess first:** with the best two wheels, how far is Saturn in the wrong place after 100 years? About **0.1**, **1**, **10** or **100** degrees? A whole round is 360 degrees.
+
 ## Step 1: two wheels
 
 A long axle turns once a year. On it is a small wheel, the *driver*. It turns a large ring, and Saturn is on that ring.
@@ -99,6 +101,8 @@ Now let your program try *all* wheels from 7 to 220 teeth. Which ones are the be
 | Saturn | 7 | 206 | 0.13° |
 
 There are 45,796 pairs, and your computer needs less than a second.
+
+So with only two wheels, Saturn is about **0.1 degrees** wrong after 100 years. You would never see that. Did you expect that? For Mercury and Venus, two wheels are not good enough.
 
 </details>
 
@@ -249,6 +253,19 @@ But that only helps if you know the year of Mercury just as precisely. If your m
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** the years of the planets as Huygens wrote them down, and the wheels that he chose for Saturn and Mercury.
+- **Our choice:** a wheel has at least 7 and at most 220 teeth. The smallest wheel of Huygens has 7 teeth, and the largest has 206.
+
+**Left out:**
+
+- **The real planets.** We compare the wheels with the numbers of *Huygens*, not with the sky. If his numbers were a bit wrong, his planets were as well.
+- **Fast and slow.** A real planet goes [a bit faster when it is closer to the Sun](https://en.wikipedia.org/wiki/Kepler%27s_laws_of_planetary_motion). Our wheels always turn at the same speed.
+- **Real wheels.** There is always a little space between the teeth, and no wheel is perfectly round.
+
+The numbers of teeth are exact, because the computer tried every pair. The place of Saturn in the real sky can be off by much more than 0.1 degrees.
+
 ## Extra challenges
 
 - **Pi:** the list of pi begins with 3, 7, 15, 1, 292. Where do you stop, and which famous fractions do you get?
@@ -266,13 +283,12 @@ But that only helps if you know the year of Mercury just as precisely. If your m
 
 **Do you want to see the planets move?** Build them without wheels in [Build the solar system](https://jquanta.dev/physics/exercises/docs/level-2/11_build_the_solar_system/build_the_solar_system.html) of JQuanta Physics.
 
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
 ## Where this comes from
 
 - **The numbers and the wheels of Huygens:** [The application of continued fractions in Christiaan Huygens' planetarium](https://web.archive.org/web/20210413204446/https://repository.tudelft.nl/islandora/object/uuid:34d16f38-51f4-4f55-854a-5f317a5e79af/datastream/OBJ/download) by Dominique van den Bosch, Delft University of Technology (2018). We calculated the mistakes ourselves.
 - **The planetarium:** [Christiaan Huygens](https://en.wikipedia.org/wiki/Christiaan_Huygens) on Wikipedia.
 - **The trick:** [Simple continued fraction](https://en.wikipedia.org/wiki/Simple_continued_fraction) on Wikipedia, also for pi and the golden ratio.
-- **Our choice:** at least 7 and at most 220 teeth. The smallest wheel of Huygens has 7 teeth, and the largest has 206.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Rabbits and foxes](../7_rabbits_and_foxes/rabbits_and_foxes.md)

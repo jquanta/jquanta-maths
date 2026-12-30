@@ -52,9 +52,11 @@ public class TheBridges {
 
     public static void main(String[] args) {
         for (Set<Bridge> city : List.of(KONIGSBERG, TODAY, HOUSE)) {
-            System.out.println(city.size() + " bridges, longest walk " + longestWalk(city) + ", complete walks " + completeWalks(city));
+            System.out.println(city.size() + " bridges, longest walk " + longestWalk(city)
+                    + ", complete walks " + completeWalks(city));
             for (Land land : lands(city)) {
-                System.out.println("  " + land.name() + ": " + bridgesAt(land, city) + " bridges, " + completeWalks(land, city) + " complete walks from here");
+                System.out.println("  " + land.name() + ": " + bridgesAt(land, city) + " bridges, "
+                        + completeWalks(land, city) + " complete walks from here");
             }
             System.out.println("  Possible, says Euler: " + isPossible(city));
         }
@@ -67,7 +69,10 @@ public class TheBridges {
 
         Set<Bridge> large = everyPair(101);
         long start = System.nanoTime();
-        System.out.println("A city with " + large.size() + " bridges: " + findWalk(large).size() + " crossed in " + (System.nanoTime() - start) / 1_000_000 + " ms");
+        System.out.println("A city with " + large.size() + " bridges: " + findWalk(large).size()
+                + " crossed in " + (System.nanoTime() - start) / 1_000_000 + " ms");
+        System.out.println("The postman crosses " + postman(KONIGSBERG, true) + " bridges and is back home, or "
+                + postman(KONIGSBERG, false) + " to end somewhere else");
     }
 
     static Set<Land> lands(Set<Bridge> bridges) {
@@ -205,6 +210,35 @@ public class TheBridges {
             }
         }
         return walk;
+    }
+
+    /**
+     * Extra challenge: how many bridges a postman crosses who must see every bridge at least once. To cross a bridge again is
+     * the same as a second bridge next to it. So add as few of those as possible, until Euler says that there is a walk.
+     */
+    static int postman(Set<Bridge> city, boolean backHome) {
+        if (!isConnected(city)) {
+            throw new IllegalArgumentException("The postman can't reach every bridge");
+        }
+        int again = 0;
+        while (!canWithExtra(city, city, again, backHome)) {
+            again++;
+        }
+        return city.size() + again;
+    }
+
+    private static boolean canWithExtra(Set<Bridge> city, Set<Bridge> bridges, int again, boolean backHome) {
+        if (again == 0) {
+            return backHome ? oddLands(bridges).isEmpty() : isPossible(bridges);
+        }
+        for (Bridge bridge : city) {
+            Set<Bridge> more = new HashSet<>(bridges);
+            more.add(new Bridge(bridge.name() + " again " + again, bridge.one(), bridge.two()));
+            if (canWithExtra(city, more, again - 1, backHome)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static Set<Bridge> house() {

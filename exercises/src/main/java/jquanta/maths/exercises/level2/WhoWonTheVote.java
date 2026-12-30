@@ -39,6 +39,10 @@ public class WhoWonTheVote {
     static final Ballots<Trip> FRIENDS = Ballots.of(List.of(
             List.of(AQUARIUM, BEACH, CASTLE), List.of(BEACH, CASTLE, AQUARIUM), List.of(CASTLE, AQUARIUM, BEACH)));
 
+    /** Three of the five voters like the Aquarium best. */
+    static final Ballots<Trip> MORE_THAN_HALF = Ballots.of(Map.of(
+            List.of(AQUARIUM, BEACH, CASTLE), 3, List.of(BEACH, CASTLE, AQUARIUM), 2));
+
     static final int CLASSES = 5_000;
 
     public static void main(String[] args) {
@@ -68,7 +72,17 @@ public class WhoWonTheVote {
         for (Trip closed : Trip.values()) {
             System.out.println("Without " + closed + ", points: " + points(SCHOOL.only(trip -> trip != closed)).votes());
         }
+        System.out.println("More than half likes the Aquarium best, points: " + points(MORE_THAN_HALF).votes());
+        System.out.println("Everybody approves the first two: " + approvals(SCHOOL, 2));
         drawCircles(random).show();
+    }
+
+    /** Extra challenge: every voter approves the first few trips of the ballot. */
+    static Map<Trip, Integer> approvals(Ballots<Trip> ballots, int approved) {
+        Map<Trip, Integer> votes = new LinkedHashMap<>();
+        ballots.orders().forEach((order, voters) ->
+                order.stream().limit(approved).forEach(trip -> votes.merge(trip, voters, Integer::sum)));
+        return votes;
     }
 
     /** Step 1: the most first choices. */

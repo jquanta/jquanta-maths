@@ -3,6 +3,8 @@ package jquanta.maths.exercises.level3;
 import java.math.BigInteger;
 import java.nio.charset.StandardCharsets;
 import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * Solution: how can everybody send you a secret, if everybody may see your key?
@@ -72,7 +74,9 @@ public class APublicSecret {
         Secret secret = small.forEverybody().lock(BigInteger.valueOf(8));
         System.out.println("8 becomes " + secret.number() + ", and then " + small.forYou().open(secret) + " again");
         System.out.println("The power to open: " + small.forYou().power() + ", and printed: " + small.forYou());
-        System.out.println("17 to the power 27, modulo 55, with Math.pow: " + Math.pow(17, 27) % 55 + ", but really " + powerModulo(17, 27, 55));
+        System.out.println("17 to the power 27, modulo 55, with Math.pow: " + Math.pow(17, 27) % 55
+                + ", but really " + powerModulo(17, 27, 55));
+        System.out.println("Not hidden at all: " + notHidden(small.forEverybody()));
 
         SecureRandom random = new SecureRandom();
         Keys large = Keys.random(2048, random);
@@ -101,6 +105,18 @@ public class APublicSecret {
             result = Math.multiplyExact(result, number) % modulo;
         }
         return result;
+    }
+
+    /** Extra challenge: the messages that don't change if you lock them. Only for small keys, because it tries them all. */
+    static List<Integer> notHidden(PublicKey key) {
+        List<Integer> same = new ArrayList<>();
+        for (int message = 0; message < key.product().intValueExact(); message++) {
+            BigInteger number = BigInteger.valueOf(message);
+            if (key.lock(number).number().equals(number)) {
+                same.add(message);
+            }
+        }
+        return same;
     }
 
     static BigInteger toNumber(String text) {

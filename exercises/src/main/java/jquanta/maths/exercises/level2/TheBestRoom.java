@@ -70,7 +70,8 @@ public class TheBestRoom {
             System.out.println(way + " is worth " + total(FRIENDS, way));
         }
         List<Room> best = bestWay(FRIENDS);
-        System.out.println("The best way: " + best + ", nobody is jealous with equal prices: " + nobodyJealous(FRIENDS, best, equal));
+        System.out.println("The best way: " + best + ", nobody is jealous with equal prices: "
+                + nobodyJealous(FRIENDS, best, equal));
 
         List<Prices> fair = fairPrices(FRIENDS, best, 10);
         System.out.println(fair.size() + " fair lists of prices");

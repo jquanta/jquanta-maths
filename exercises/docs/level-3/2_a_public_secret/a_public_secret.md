@@ -13,6 +13,8 @@ In [Secret messages](../../level-1/4_secret_messages/secret_messages.md), you an
 
 The idea: you don't send a key, but an *open lock*. Everybody can close it. Only you can open it again.
 
+**Guess first:** you ask your friend a question, and they only answer YES or NO. They lock it with your lock, and no computer in the world can open that. Can a thief find out what the answer was? **Never**, in **half** of the cases, or **always**?
+
 ## Step 1: only the rest
 
 You need one tool for this: calculating with the *rest* of a division. In Java that's `%`. For example, 17 % 5 is 2, because 17 is 3 × 5 plus 2.
@@ -150,7 +152,7 @@ So write a method `crack`. Then use it on larger keys. `BigInteger.probablePrime
 
 If you try all possible divisors, every 2 digits more take about 10 times as long. On our computer, 18 digits took less than a second.
 
-In real keys, the product often has about 617 digits. With this method, the whole age of the universe is far too short. There are much smarter methods, but for a number like that, nobody has found one that is fast enough.
+In real keys, the product often has about 617 digits. With this method, the whole age of the universe is far too short. There are much smarter methods. With those, people have cracked numbers of 270 digits, in 2026. But for 617 digits, nobody has found a method that is fast enough.
 
 </details>
 
@@ -196,7 +198,7 @@ Your friend only sends you YES or NO, with your large key. The thief can't crack
 <details>
 <summary>The answer</summary>
 
-The lock is public. So the thief locks YES and NO themselves, and looks which one is the same as the message of your friend.
+**Always!** The lock is public. So the thief locks YES and NO themselves, and looks which one is the same as the message of your friend. They never opened your lock, and they never needed to.
 
 That's why real programs add something random to the message. It's called *padding*.
 
@@ -208,21 +210,38 @@ So **never use your own program for a real secret**. It works, and you understan
 
 Ron Rivest, Adi Shamir and Leonard Adleman published this idea in 1977. It's called RSA, after their names. But Clifford Cocks had already found it in 1973! Cocks worked for a British intelligence service, so it stayed a secret. It only came out in 1997.
 
-## Extra challenge
+## How sure is this?
 
+- **Exact:** every message comes back. Mathematicians have proved that, for every two different prime numbers.
+- **From real sources:** the history, the size of real keys, and the largest number that people have cracked.
+- **Our choice:** the small numbers 55, 3 and 27.
+
+**Left out:**
+
+- **A proof that it's safe.** There is none! Nobody knows a fast way to find the two prime numbers. But nobody has proved that there is no such way.
+- **Quantum computers.** A quantum computer that is large enough could find them fast. So people are already changing to [other kinds of locks](https://en.wikipedia.org/wiki/Post-quantum_cryptography).
+- **Padding,** and many other things that a real program needs.
+
+So the maths is sure, but the secret is not. It's safe as long as nobody finds something better. And a mistake like the one in step 7 breaks it today.
+
+## Extra challenges
+
+- **Not hidden at all:** lock the number 10 with 55 and 3. What do you see? How many of the 55 messages have this problem?
 - **A signature:** you can also use your keys the other way around. What do you know if somebody locks a message with their *private* key?
 
 <details>
-<summary>The answer</summary>
+<summary>Some answers</summary>
 
+- **Not hidden at all:** 10 stays 10! It's the same for 9 of the 55 messages: 0, 1, 10, 11, 21, 34, 44, 45 and 54. A large key has such numbers too, but they are so rare that you never meet one by accident. Only 0 and 1 are easy to find. That's one more reason to add something random.
 - **A signature:** everybody can open it, so it isn't secret. But only that person could have made it. So you know who it comes from!
 
 </details>
 
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
 ## Where this comes from
 
 - **The idea and its history:** [RSA cryptosystem](https://en.wikipedia.org/wiki/RSA_cryptosystem) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+- **The largest numbers that people have cracked:** [RSA numbers](https://en.wikipedia.org/wiki/RSA_numbers) on Wikipedia.
 
 **Next:** [The queue that explodes](../3_the_queue_that_explodes/the_queue_that_explodes.md)

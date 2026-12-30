@@ -62,7 +62,7 @@ public class TheQueueThatExplodesTest {
         assertEquals(4, meanInside(0.8), 1e-9);
         assertEquals(4, little(perHour(48), waiting(perHour(48), SERVICE).add(SERVICE)), 1e-9);
         assertEquals(4, new WaitingLine(perHour(48), SERVICE, 1).peopleInside(), 1e-9);
-        // In the picture: three and eight people are waiting
+        // About three and eight people are waiting
         assertEquals(3, new WaitingLine(perHour(48), SERVICE, 1).peopleWaiting(), 0.5);
         assertEquals(8, new WaitingLine(perHour(54), SERVICE, 1).peopleWaiting(), 0.5);
     }
