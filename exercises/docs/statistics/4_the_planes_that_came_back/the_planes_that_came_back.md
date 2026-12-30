@@ -11,7 +11,7 @@
 
 In the Second World War, many planes of the Allies were shot down. Armor protects a plane, but it's heavy, so you can't put it everywhere. Abraham Wald, a mathematician who had fled to America, thought about the holes in the planes that came back.
 
-Guess first: which part would you make stronger?
+**Guess first:** you can put armor on one part. Which one do you choose: **the wings**, **the body**, **the tail** or **the engines**?
 
 ## Step 1: a plane
 
@@ -150,6 +150,19 @@ Always ask: **who can I not see?**
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** Wald's work, and that bad funds disappear.
+- **Our choice:** all numbers of the plane and the funds.
+
+**Left out:**
+
+- **What we don't know about Wald.** He really found out how to calculate where planes are weak, using only those that came back. A colleague, Allen Wallis, wrote about it in 1980: the army wanted to protect the parts with the most holes. Most of the rest of the famous story is guesswork from later, and so is the well-known picture of a plane with red dots.
+- **Real hits.** They don't come in a neat number from 0 to 5, and a hit in a wing can also reach the fuel.
+- **Real funds.** They are not all equally good. In 1996, researchers looked at funds in the United States. If you forget the ones that are gone, the others look about 0.9 points per year better. In our program, it is 2 points.
+
+So the percentages are only true for our plane and our funds. But the lesson is always the same: first ask what you can't see.
+
 ## Extra challenges
 
 - **Armor:** it makes the chance that a hit is the end 4 times smaller, for one part. How many planes come back, for each choice?
@@ -158,22 +171,16 @@ Always ask: **who can I not see?**
 <details>
 <summary>Some answers</summary>
 
-- **Good luck:** about 5% per year, like all others. It was luck, so it doesn't stay. The next exercise is about that.
+- **Armor:** without it, 81.8% of the planes come back. With armor on the wings, it's 83.0%, on the tail 83.2%, on the body 83.9%, and on the engines **89.7%**. So the part with the fewest holes helps the most.
+- **Good luck:** in our program, they made about 12% per year. In the next 5 years, they make about 5% per year, like all others. It was luck, so it doesn't stay. The next exercise is about that.
 
 </details>
 
-## How sure is this?
-
-The story about the holes in the wings is famous, but a part of it is a legend. Wald really wrote about how to find out where planes are weak, using only those that came back. But his texts don't say what the army should do. And the well-known picture of a plane with red dots was made much later. Our numbers are invented, and real planes don't get a neat 0 to 5 hits.
-
-Real funds do disappear, and mostly the bad ones. How much that changes the average is different for every country and time.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **What Wald did, and what we don't know:** [The Legend of Abraham Wald](https://www.ams.org/samplings/feature-column/fc-2016-06) by the American Mathematical Society.
-- **The mistake:** [Survivorship bias](https://en.wikipedia.org/wiki/Survivorship_bias) on Wikipedia, also about funds.
-- **Our choice:** all numbers of the plane and the funds.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+- **The mistake:** [Survivorship bias](https://en.wikipedia.org/wiki/Survivorship_bias) on Wikipedia, also about funds, and the study from 1996.
 
 **Next:** [Does the camera work?](../5_does_the_camera_work/does_the_camera_work.md)

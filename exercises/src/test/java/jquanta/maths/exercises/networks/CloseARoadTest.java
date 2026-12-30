@@ -63,4 +63,20 @@ public class CloseARoadTest {
         traffic.untilNobodyChanges();
         assertEquals(65, traffic.mean().si() / 60, 1e-9);
     }
+
+    /** The guess: on a quiet Sunday, the bridge helps. */
+    @Test
+    public void testQuietSunday() {
+        assertEquals(41, minutes(NEW, 2000), 1e-9);
+        assertEquals(55, minutes(OLD, 2000), 1e-9);
+    }
+
+    /** The answer of the extra challenge: the better roads help, until there are twice as many cars. */
+    @Test
+    public void testBetterNarrowRoads() {
+        assertEquals(41, minutes(better(NEW), DRIVERS), 1e-9);
+        assertEquals(55, minutes(better(OLD), DRIVERS), 1e-9);
+        assertEquals(81, minutes(better(NEW), 2 * DRIVERS), 1e-9);
+        assertEquals(65, minutes(better(OLD), 2 * DRIVERS), 1e-9);
+    }
 }

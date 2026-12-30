@@ -79,6 +79,12 @@ public class DoesTheCameraWork {
                     100 * trial.withCamera(), 100 * trial.withoutCamera(), 100 * trial.camera());
         }
 
+        for (int years : new int[] {1, 3, 10}) {
+            System.out.printf("Count for %d years first: %.0f%% fewer accidents, without any camera%n",
+                    years, 100 * countLonger(years, random));
+        }
+        System.out.printf("The safest roads had 0 accidents, and next year %.1f%n", safestNextYear(random));
+
         LinearFit<Dimensionless, Dimensionless> line = nextYear(new Random(1));
         for (int accidents : new int[] {0, 2, 6}) {
             System.out.printf("After a year with %d, expect %.1f%n", accidents, line.predict(Dimensionless.ofSi(accidents)).si());
@@ -115,6 +121,37 @@ public class DoesTheCameraWork {
             sum += decrease(worst(roads(random), CAMERAS), effect, random);
         }
         return sum / COUNTRIES;
+    }
+
+    /** Choose the worst roads after counting for so many years. How much do the accidents go down by themselves? */
+    static double countLonger(int years, Random random) {
+        double before = 0;
+        double after = 0;
+        for (int i = 0; i < COUNTRIES; i++) {
+            List<Road> counted = new ArrayList<>();
+            for (Road road : roads(random)) {
+                int accidents = 0;
+                for (int year = 0; year < years; year++) {
+                    accidents += road.danger().year(random);
+                }
+                counted.add(new Road(road.danger(), accidents));
+            }
+            for (Road road : worst(counted, CAMERAS)) {
+                before += (double) road.lastYear() / years;
+                after += road.danger().year(random);
+            }
+        }
+        return 1 - after / before;
+    }
+
+    /** The 50 roads with the fewest accidents had none at all. How many do they have in the next year? */
+    static double safestNextYear(Random random) {
+        double after = 0;
+        for (int i = 0; i < COUNTRIES; i++) {
+            after += roads(random).stream().sorted(Comparator.comparingInt(Road::lastYear)).limit(CAMERAS)
+                    .mapToInt(road -> road.danger().year(random)).average().orElseThrow();
+        }
+        return after / COUNTRIES;
     }
 
     /** Take twice as many bad roads as there are cameras. Chance decides which ones get a camera. */

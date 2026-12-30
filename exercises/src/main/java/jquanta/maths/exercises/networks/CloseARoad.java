@@ -65,7 +65,16 @@ public class CloseARoad {
             System.out.printf("%d drivers: %.1f min without, %.1f min with the shortcut%n", drivers,
                     minutes(OLD, drivers), minutes(NEW, drivers));
         }
+        for (int drivers : new int[] {DRIVERS, 2 * DRIVERS}) {
+            System.out.printf("With narrow roads that are twice as fast, %d drivers: %.1f min with the bridge, %.1f min without%n",
+                    drivers, minutes(better(NEW), drivers), minutes(better(OLD), drivers));
+        }
         drawDrivers().show();
+    }
+
+    /** The same roads, but every car makes a narrow one only half as much slower. */
+    static List<Road> better(List<Road> roads) {
+        return roads.stream().map(road -> new Road(road.from(), road.to(), road.empty(), road.perCar().scaleBy(0.5))).toList();
     }
 
     static Road narrow(Place from, Place to) {

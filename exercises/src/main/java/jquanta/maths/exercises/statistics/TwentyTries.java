@@ -2,6 +2,7 @@ package jquanta.maths.exercises.statistics;
 
 import jquanta.common.Probability;
 import jquanta.common.charts.SimpleChart;
+import jquanta.maths.stats.ConfidenceInterval;
 import jquanta.maths.stats.Sample;
 import jquanta.maths.stats.WelchTest;
 import org.djunits.quantity.Duration;
@@ -56,8 +57,12 @@ public class TwentyTries {
         for (int food = 1; food <= FOODS; food++) {
             Experiment experiment = experiment(GROUP, random);
             Probability p = experiment.pValue(5000, random);
-            System.out.printf("Food %d: %.0f minutes longer, p = %s%s%n", food, experiment.difference().getInUnit(Duration.Unit.min), p,
-                    p.value() < LIMIT.value() ? "  <-- Significant!" : "");
+            System.out.printf("Food %d: %.0f minutes longer, p = %s%s%n", food,
+                    experiment.difference().getInUnit(Duration.Unit.min), p, p.value() < LIMIT.value() ? "  <-- Significant!" : "");
+            if (p.value() < LIMIT.value()) {
+                System.out.println("  With this food: " + minutes(experiment.withFood())
+                        + ", and without: " + minutes(experiment.without()));
+            }
         }
 
         System.out.println("One food that does nothing is significant: " + found(1, LIMIT, random));
@@ -67,6 +72,10 @@ public class TwentyTries {
         System.out.println("Try the winner again: " + found(1, LIMIT, random));
         System.out.println("Look after every 10 students, and stop if it works: " + stopWhenItWorks(random));
         System.out.println("The chocolate study, with 18 measurements: " + LIMIT.atLeastOnce(18));
+        for (int students : new int[] {GROUP, 45}) {
+            System.out.println("A food that gives 30 minutes, with " + students + " students in each group, is found: "
+                    + foundIfItWorks(new Duration(30, Duration.Unit.min), students, random));
+        }
         draw().show();
     }
 
@@ -81,6 +90,24 @@ public class TwentyTries {
 
     static Experiment experiment(int students, Random random) {
         return new Experiment(sleep(students, random), sleep(students, random));
+    }
+
+    /** Between which two values is the real mean, probably? */
+    static String minutes(Sample<Duration> nights) {
+        ConfidenceInterval<Duration> interval = nights.meanInterval(new Probability(0.95));
+        return "%.0f to %.0f minutes".formatted(interval.low().getInUnit(Duration.Unit.min),
+                interval.high().getInUnit(Duration.Unit.min));
+    }
+
+    /** This food really works! How often is that significant? */
+    static Probability foundIfItWorks(Duration extra, int students, Random random) {
+        int found = 0;
+        for (int i = 0; i < STUDIES; i++) {
+            Sample<Duration> withFood = Sample.of(sleep(students, random).values().stream()
+                    .map(night -> night.add(extra)).toList());
+            found += WelchTest.pValue(withFood, sleep(students, random)).value() < LIMIT.value() ? 1 : 0;
+        }
+        return Probability.of(found, STUDIES);
     }
 
     /** How often do you find at least one food that "works", if you try so many of them? */
@@ -119,7 +146,8 @@ public class TwentyTries {
         chart.setYAxis("At least one seems to work (%)");
         for (int foods = 1; foods <= 60; foods++) {
             chart.addPoint("Limit of 5%", foods, 100 * LIMIT.atLeastOnce(foods).value());
-            chart.addPoint("5% divided by the number of foods", foods, 100 * new Probability(LIMIT.value() / foods).atLeastOnce(foods).value());
+            chart.addPoint("5% divided by the number of foods", foods,
+                    100 * new Probability(LIMIT.value() / foods).atLeastOnce(foods).value());
         }
         return chart;
     }

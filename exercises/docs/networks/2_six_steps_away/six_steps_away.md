@@ -11,7 +11,7 @@
 
 In the 1960s, the American psychologist Stanley Milgram gave letters to people in the middle of the United States. The letters were for somebody in Boston, far away. But you could only give a letter to a person that you really knew, who gave it to somebody they knew, and so on. 64 letters arrived. They needed only about six steps.
 
-Guess first: 100 people stand in a large circle, and everybody only knows the people close by. How many friendships must you change, before everybody is close to everybody?
+**Guess first:** 100 people stand in a large circle, and everybody only knows the people close by. Now some friendships move to a random place in the circle. How many of them must move, to make the average way from one person to another *half as long*: **5%**, **25%**, **50%** or **75%**?
 
 ## Step 1: a ring
 
@@ -71,7 +71,7 @@ A graph never changes, but `without` and `with` give you a new one:
 graph = graph.without(link).with(new Link<>(link.from(), friend));
 ```
 
-Do that for **10** of the 200 friendships, so 5%. What is the average number of steps now? Guess first!
+Do that for **10** of the 200 friendships, so 5%. What is the average number of steps now?
 
 <details>
 <summary>Hint: choose 10 different friendships</summary>
@@ -83,7 +83,7 @@ Put all links in a list, mix them with `Collections.shuffle`, and take the first
 <details>
 <summary>The answer</summary>
 
-About **6 steps**, so less than half! And 190 of the 200 friendships are still the same.
+About **6 steps**, so less than half! Only **5%** of the friendships moved, and the other 190 are still the same.
 
 The number is a bit different each time. Do it 100 times and take the mean, and you get about 6.2.
 
@@ -163,24 +163,40 @@ In the real world, you know many more than four people. In 2016, Facebook calcul
 
 </details>
 
+## How sure is this?
+
+- **Exact:** the numbers of the ring, before anybody moves. After that, luck decides, so yours are a little bit different.
+- **From real sources:** the letters, and the 3.6 people of Facebook.
+- **Our choice:** 100 people who know four others.
+
+**Left out:**
+
+- **Real friendships.** They are not a ring, of course. The ring only shows that a *few* shortcuts are enough.
+- **Finding the way.** Your computer sees the whole network, and takes the shortest way. The people with a letter had to guess which friend was the best choice.
+- **Lost letters.** 232 of the 296 never arrived, probably also because people didn't feel like it. A long chain has more chances to break. So the letters that arrived took fewer steps than normal.
+
+So nobody knows if it is exactly six. But later research, with e-mail and with Facebook, found small numbers too.
+
 ## Extra challenges
 
 - **Only add:** nobody moves away, but 10 people make an extra friend. Does that work just as well?
 - **Bad news travels fast:** with the flu, a shortcut isn't good news. Put an outbreak from [More friends than you](../1_more_friends_than_you/more_friends_than_you.md) in the ring. What changes after 10 moves?
 - **Your own steps:** choose a famous person. How many steps are you away from them? Every step must be two people who really met.
 
-## How sure is this?
+<details>
+<summary>Some answers</summary>
 
-The numbers of the ring are exact. The others depend on luck, so yours are a little bit different.
+- **Only add:** yes, and even a tiny bit better: 5.9 steps instead of 6.2. The shortcuts do the work, and here nobody loses a friend.
+- **Bad news travels fast:** we made this flu easier to catch, with a chance of 30% per day, because everybody has only four friends. In the ring, it takes about 32 days before half of the people have been ill. After 10 moves, it takes only 16 days.
 
-Real friendships are not a ring, of course. The model only shows that a *few* shortcuts are enough. And there are doubts about the famous letters: most of them never arrived. 232 of the 296 got lost on the way, probably also because people didn't feel like it. The longest chains have the largest chance to break, so the real number of steps was higher. But later research, with e-mail and with Facebook, found small numbers too.
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
-- **The letters, the e-mails and Facebook:** [Small-world experiment](https://en.wikipedia.org/wiki/Small-world_experiment) on Wikipedia.
+- **The letters and the e-mails:** [Small-world experiment](https://en.wikipedia.org/wiki/Small-world_experiment) on Wikipedia.
+- **Facebook:** [Three and a half degrees of separation](https://research.facebook.com/blog/2016/2/three-and-a-half-degrees-of-separation/), by its own researchers, 2016.
 - **The ring in which some links move:** Duncan Watts and Steven Strogatz published it in 1998. See [Watts–Strogatz model](https://en.wikipedia.org/wiki/Watts%E2%80%93Strogatz_model) on Wikipedia.
-- **Our choice:** 100 people who know four others.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Close a road](../3_close_a_road/close_a_road.md)

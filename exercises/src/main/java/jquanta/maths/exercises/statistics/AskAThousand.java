@@ -69,6 +69,8 @@ public class AskAThousand {
 
         System.out.println("If one side answers less often: " + shyVoters(1_000_000, random).share());
 
+        System.out.println("In a school of 800 students, ask " + enough(800, 0.05) + " for a margin of 5 points");
+
         drawMargin().show();
         drawPolls(random).show();
     }
@@ -128,6 +130,18 @@ public class AskAThousand {
             }
         }
         return new Poll(yes, asked);
+    }
+
+    /**
+     * How many of these people must you ask for this margin? If you ask a large part of them, less luck is left, so the margin gets
+     * smaller. We take a share of 50%, because that has the largest margin.
+     */
+    static int enough(int people, double margin) {
+        int asked = 1;
+        while (1.96 * Math.sqrt(0.5 * 0.5 / asked * (people - asked) / (people - 1.0)) > margin) {
+            asked++;
+        }
+        return asked;
     }
 
     static SimpleChart drawMargin() {

@@ -44,4 +44,14 @@ public class SixStepsAwayTest {
         assertEquals(0.42, meanKnowing(10, random), 0.02);
         assertEquals(0.03, meanKnowing(200, random), 0.01);
     }
+
+    /** The answers of the extra challenges. */
+    @Test
+    public void testExtraFriendsAndTheFlu() {
+        Random random = new Random(4);
+        assertEquals(5.9, meanStepsWithExtra(10, random), 0.3);
+        assertEquals(210, withExtra(10, random).links().size());
+        assertEquals(32, daysUntilHalfIsIll(0, random), 2);
+        assertEquals(16, daysUntilHalfIsIll(10, random), 1.5);
+    }
 }

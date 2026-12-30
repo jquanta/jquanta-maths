@@ -16,6 +16,8 @@ import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.stream.IntStream;
 
 /**
  * Solution: how do you connect eleven cities with as little cable as possible? And what if somebody cuts it?
@@ -56,8 +58,12 @@ public class TheCheapestCable {
         WeightedGraph<City, Length> safe = with(network, backup);
         System.out.printf("Safe: %.1f km, cables that you can't miss: %d%n", km(safe.total()), safe.graph().bridges().size());
         WeightedGraph<City, Length> tour = tour();
-        System.out.printf("The skating tour: %.1f km, cables that you can't miss: %d%n", km(tour.total()), tour.graph().bridges().size());
+        System.out.printf("The skating tour: %.1f km, cables that you can't miss: %d%n", km(tour.total()),
+                tour.graph().bridges().size());
         System.out.printf("The shortest ring: %.1f km, %s%n", shortestRing().weight().si() / 1000, shortestRing().nodes());
+        WeightedGraph<City, Length> best = shortestSafe();
+        System.out.printf("The shortest safe network of all shapes: %.1f km. Is it the tour? %s%n", km(best.total()),
+                Set.copyOf(best.graph().links()).equals(Set.copyOf(tour().graph().links())));
         System.out.printf("From Stavoren to Sloten: %.1f km through the tree, %.1f km in the safe network%n",
                 km(network.shortestPath(City.STAVOREN, City.SLOTEN).orElseThrow().weight()),
                 km(safe.shortestPath(City.STAVOREN, City.SLOTEN).orElseThrow().weight()));
@@ -148,6 +154,91 @@ public class TheCheapestCable {
             }
         }
         return shortest;
+    }
+
+    /** The shortest network of any shape that one cut never splits. Begins with the skating tour, and looks for a better one. */
+    static WeightedGraph<City, Length> shortestSafe() {
+        AnyShape search = new AnyShape();
+        search.go();
+        return WeightedGraph.undirected(search.best);
+    }
+
+    /** Takes every cable or leaves it out. But it stops as soon as the network can't get shorter than the best one so far. */
+    private static final class AnyShape {
+
+        /** The shortest cable first. */
+        private final List<WeightedLink<City, Length>> cables = allCables().stream()
+                .sorted(Comparator.comparingDouble((WeightedLink<City, Length> cable) -> cable.weight().si())).toList();
+
+        /** For every cable: take it, leave it out, or null if we didn't decide yet. */
+        private final Boolean[] take = new Boolean[cables.size()];
+
+        private List<WeightedLink<City, Length>> best = tour().links();
+        private double bestLength = tour().total().si();
+
+        void go() {
+            if (atLeast() >= bestLength - 1e-6) {
+                return;
+            }
+            List<WeightedLink<City, Length>> taken = IntStream.range(0, take.length).filter(i -> take[i] == Boolean.TRUE)
+                    .mapToObj(cables::get).toList();
+            City alone = Arrays.stream(City.values()).filter(city -> cablesOf(city, taken) < 2).findFirst().orElse(null);
+            if (alone == null && isSafe(taken)) {
+                best = taken;
+                bestLength = taken.stream().mapToDouble(cable -> cable.weight().si()).sum();
+                return;
+            }
+            for (int i = 0; i < take.length; i++) {
+                if (take[i] == null && (alone == null || touches(cables.get(i), alone))) {
+                    take[i] = true;
+                    go();
+                    take[i] = false;
+                    go();
+                    take[i] = null;
+                    return;
+                }
+            }
+        }
+
+        /**
+         * Every city needs two cables. So add up all that a city has, or else the two shortest that it can still get. Every cable
+         * has two ends, so half of that is less than any network from here.
+         */
+        private double atLeast() {
+            double sum = 0;
+            for (City city : City.values()) {
+                int ends = 0;
+                for (int i = 0; i < take.length; i++) {
+                    if (take[i] == Boolean.TRUE && touches(cables.get(i), city)) {
+                        sum += cables.get(i).weight().si();
+                        ends++;
+                    }
+                }
+                for (int i = 0; i < take.length && ends < 2; i++) {
+                    if (take[i] == null && touches(cables.get(i), city)) {
+                        sum += cables.get(i).weight().si();
+                        ends++;
+                    }
+                }
+                if (ends < 2) {
+                    return Double.POSITIVE_INFINITY;
+                }
+            }
+            return sum / 2;
+        }
+
+        private static boolean touches(WeightedLink<City, Length> cable, City city) {
+            return cable.from() == city || cable.to() == city;
+        }
+
+        private static long cablesOf(City city, List<WeightedLink<City, Length>> cables) {
+            return cables.stream().filter(cable -> touches(cable, city)).count();
+        }
+
+        private static boolean isSafe(List<WeightedLink<City, Length>> cables) {
+            Graph<City> graph = WeightedGraph.undirected(cables).graph();
+            return graph.nodes().size() == City.values().length && graph.isConnected() && graph.bridges().isEmpty();
+        }
     }
 
     static WeightedGraph<City, Length> with(WeightedGraph<City, Length> network, List<WeightedLink<City, Length>> more) {

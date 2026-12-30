@@ -9,7 +9,7 @@
 - **Java:** a simulation, sorting, `Sample` and `LinearFit` from the library
 - **You get:** an empty file
 
-Guess first: if you put a camera there that is *broken*, and nobody notices, what happens to the number of accidents?
+**Guess first:** at the 50 roads with the most accidents, somebody puts a camera that is *broken*. It does nothing at all. How many accidents are there in the next year: **about the same**, **a bit fewer** or **about half as many**?
 
 ## Step 1: a road
 
@@ -63,7 +63,7 @@ Put a broken camera at those 50 roads. It changes nothing. Let another year pass
 <details>
 <summary>The answer</summary>
 
-**50%** of the accidents are gone! And the camera did nothing.
+**50%** of the accidents are gone, so **half**! And the camera did nothing.
 
 The danger stays the same, but bad luck doesn't come back every year. This is called **regression to the mean**: after something extreme, something more normal usually follows.
 
@@ -85,7 +85,7 @@ How can you find out what the cameras *really* do, if you can't see the hidden n
 <details>
 <summary>The answer</summary>
 
-Take the 100 worst roads, and toss a coin. Half of them get a camera, and the others don't. All of them had the same bad luck, so the only difference is the camera.
+Take the 100 worst roads, and toss a coin. Half of them get a camera, and the others don't. Both groups had about the same bad luck, so the only difference is the camera.
 
 </details>
 
@@ -132,7 +132,7 @@ Here, `lastYear` and `thisYear` are arrays of `double`. Which number do you expe
 
 One accident more last year is only 0.40 more this year. The other 0.60 is luck.
 
-It works in both directions. A road without accidents is *not* safe: expect 1.3.
+It works in both directions. A road without accidents is *not* safe: next year, there is about one.
 
 </details>
 
@@ -157,6 +157,19 @@ Maybe the drink does help! But you can only know that with a control group.
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** what real cameras do, and the way to pick the accidents of one year.
+- **Our choice:** the 1000 roads, from 0 to 4 accidents per year, and cameras that take away 20%.
+
+**Left out:**
+
+- **Busy roads.** On a road with 100 accidents per year, luck counts much less than on ours.
+- **Drivers who choose another road.** Then the accidents don't disappear, but move.
+- **Everything else that changes.** Cars get safer, and one winter has more ice than another.
+
+And real speed cameras? They do help. Researchers know about regression to the mean, and corrected for it. On British roads where you may drive 30 miles per hour, one study found **22%** fewer accidents with injuries. For 77 cameras in London, it was **12%**. So the cameras work, but less than you think if you only compare before and after.
+
 ## Extra challenges
 
 - **Wait longer:** choose the 50 worst roads after counting for 3 years, or for 10. How much do the accidents go down by themselves now?
@@ -166,25 +179,18 @@ Maybe the drink does help! But you can only know that with a control group.
 <details>
 <summary>Some answers</summary>
 
-- **Wait longer:** much less. In more years, good and bad luck cancel each other out, so you find the roads that are really dangerous.
-- **The safest roads:** they had no accidents at all, so it can only get worse.
+- **Wait longer:** much less. After 1 year of counting, 50% disappears by itself. After 3 years, it's 33%, and after 10 years, 18%. In more years, good and bad luck cancel each other out, so you find the roads that are really dangerous.
+- **The safest roads:** they had no accidents at all, so it can only get worse. The next year, they have about 0.9 each. The line of step 5 says 1.3, because one straight line can't be right everywhere.
 
 </details>
 
-## How sure is this?
-
-In our town, luck is very important, because one road has only a few accidents per year. On a busy road with 100 accidents, luck counts much less.
-
-And real speed cameras? They do help. Researchers know about regression to the mean, and corrected for it. One study looked at British roads where you may drive 30 miles per hour, and found **22%** fewer accidents with injuries after a camera. So the cameras work, but less than you think if you only compare before and after.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Speed cameras:** Mountain, Hirst and Maher, [Are speed enforcement cameras more effective than other speed management measures?](https://eprints.whiterose.ac.uk/2461/), 2005.
-- **Why you must correct for luck:** [Regression to the mean](https://road-safety.transport.ec.europa.eu/eu-road-safety-policy/priorities/safe-road-use/safe-speed/archive/regression-mean_en) by the European Commission.
+- **Why you must correct for luck, and the cameras in London:** [Regression to the mean](https://road-safety.transport.ec.europa.eu/eu-road-safety-policy/priorities/safe-road-use/safe-speed/archive/regression-mean_en) by the European Commission.
 - **The pilots:** a story of Daniel Kahneman. See [Regression toward the mean](https://en.wikipedia.org/wiki/Regression_toward_the_mean) on Wikipedia.
 - **Picking the accidents of a year:** [Poisson distribution](https://en.wikipedia.org/wiki/Poisson_distribution) on Wikipedia.
-- **Our choice:** the roads, and cameras that take away 20%.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Twenty tries](../6_twenty_tries/twenty_tries.md)

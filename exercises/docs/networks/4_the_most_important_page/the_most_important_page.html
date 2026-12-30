@@ -175,9 +175,15 @@ network</li>
 </ul>
 <p>In 1996, two students in California, Larry Page and Sergey Brin, had
 an idea. If somebody puts a link to your page on theirs, they think that
-it&#39;s worth a visit. So a link is a kind of vote. Their search engine was
-better than all others, and they called it Google.</p>
+it&#39;s worth a visit. So a link is a kind of vote. They built a search
+engine with it, and called it Google.</p>
 <p>But who may vote? And can you cheat?</p>
+<p><strong>Guess first:</strong> in the picture, nobody has a link to
+the cats or to the dogs. Then the cats get five links, from five new
+pages that their owner made. The dogs get one link, from the
+encyclopedia. Which page is more important now: <strong>the
+cats</strong>, <strong>the dogs</strong>, or <strong>both the
+same</strong>?</p>
 <h2 id="step-1-count-the-links">Step 1: count the links</h2>
 <p>Here is a very small web:</p>
 <table>
@@ -422,9 +428,9 @@ puts one link to it, next to the two that it has already.</p>
 </tr>
 </tbody>
 </table>
-<p>One good link beats five bad ones. Nobody has a link to the farm, so
-the surfer is almost never there. And a page that nobody visits has no
-vote to give.</p>
+<p>So <strong>the dogs</strong> win. One good link beats five bad ones.
+Nobody has a link to the farm, so the surfer is almost never there. And
+a page that nobody visits has no vote to give.</p>
 </details>
 
 <h2 id="step-6-a-larger-farm">Step 6: a larger farm</h2>
@@ -454,6 +460,25 @@ cats worth then?</p>
 All that work for nothing.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> the ranks of this small web.</li>
+<li><strong>From real sources:</strong> the idea, the 85%, and what
+Google does against farms.</li>
+<li><strong>Our choice:</strong> the nine pages and their links.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>The size of the real web.</strong> In a web of only nine
+pages, a farm of nine is as large as everything else together. The real
+web has billions of pages, so one farm page is worth almost nothing
+there. People who cheated made farms of thousands of pages.</li>
+<li><strong>Everything else that Google looks at.</strong> It still uses
+PageRank, but also many other things, such as the words on the page and
+where you are. Most of them are secret, also because of the farms.</li>
+</ul>
+<p>So your program shows how the idea works, but it can&#39;t tell you which
+page is first in Google today.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Another surfer:</strong> what if the surfer is bored in half
@@ -470,21 +495,18 @@ does your program do? What should it do?</li>
 
 <ul>
 <li><strong>Another surfer:</strong> the more often they jump, the more
-equal all pages get. With only jumps, everybody has the same.</li>
+equal all pages get. If they jump in half of the steps, the encyclopedia
+is still first with 18.7%, and the cats go up to 5.6%. With only 1%, the
+news is first, with 25.4%, and the cats have 0.1%. So the number one
+depends on how bored you think that people are!</li>
 <li><strong>A dead end:</strong> <code>random.nextInt(0)</code> throws
 an exception. The surfer can only jump to a random page. That&#39;s what the
 library does too.</li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The ranks of this small web are exact. But in a web of only nine
-pages, a farm of nine is as large as everything else together. The real
-web has billions of pages, so one farm page is worth almost nothing
-there. People who cheated made farms of thousands of pages.</p>
-<p>Google still uses PageRank, but also hundreds of other things, such
-as the words on the page and where you are. Most of them are secret,
-precisely because of the farms.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The idea, the 85% and the link farms:</strong> <a href="https://en.wikipedia.org/wiki/PageRank">PageRank</a> on
@@ -493,10 +515,7 @@ Wikipedia.</li>
 PageRank</a> by Ahrefs, a company that studies search engines.</li>
 <li><strong>What Google does against farms:</strong> <a href="https://developers.google.com/search/blog/2022/12/december-22-link-spam-update">Link
 spam update</a> by Google, from 2022.</li>
-<li><strong>Our choice:</strong> the nine pages and their links.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../5_the_airport_that_closes/the_airport_that_closes.html">The
 airport that closes</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>

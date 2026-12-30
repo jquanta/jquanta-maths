@@ -50,7 +50,7 @@ public class MoreFriendsThanYou {
         Warning warning = warning(school, random);
         System.out.printf("A tenth is ill after %.1f days for random students, and %.1f days for their friends%n",
                 warning.randomGroup(), warning.friendsGroup());
-        System.out.printf("Ill in the end: %.1f%% without vaccines, %.1f%% if random students get them, %.1f%% if their friends do%n",
+        System.out.printf("Ill in the end: %.1f%% without vaccines, %.1f%% if random students get them, %.1f%% for their friends%n",
                 100 * illInTheEnd(school, Who.NOBODY, random), 100 * illInTheEnd(school, Who.RANDOM, random),
                 100 * illInTheEnd(school, Who.FRIENDS, random));
         drawOutbreak(school, random).show();
@@ -118,6 +118,10 @@ public class MoreFriendsThanYou {
 
     /** One random student brings the flu. Who gets ill on which day? The place in the list is the day. */
     static List<Set<Integer>> outbreak(Graph<Integer> school, Set<Integer> vaccinated, Random random) {
+        return outbreak(school, vaccinated, CATCH, random);
+    }
+
+    static List<Set<Integer>> outbreak(Graph<Integer> school, Set<Integer> vaccinated, Probability catchIt, Random random) {
         int first = random.nextInt(school.nodes().size());
         while (vaccinated.contains(first)) {
             first = random.nextInt(school.nodes().size());
@@ -130,7 +134,7 @@ public class MoreFriendsThanYou {
             for (Set<Integer> ill : days.subList(Math.max(0, day - ILL_DAYS), day)) {
                 for (int student : ill) {
                     for (int friend : school.neighbors(student)) {
-                        if (!safe.contains(friend) && random.nextDouble() < CATCH.value()) {
+                        if (!safe.contains(friend) && random.nextDouble() < catchIt.value()) {
                             today.add(friend);
                             safe.add(friend);
                         }

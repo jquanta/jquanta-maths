@@ -9,7 +9,9 @@
 - **Java:** types with units, shuffling, a simulation
 - **You get:** an empty file
 
-"Scientists discover: this food makes you sleep longer!" You see news like that every week, and a year later, it often turns out to be wrong. Not because somebody lied, but because of the way they looked for it. In this exercise, you make that mistake yourself, on purpose.
+"Scientists discover: this food makes you sleep longer!" You see news like that all the time, and sometimes it turns out to be wrong. Nobody has to lie for that. It can come from the way they looked for it. In this exercise, you make that mistake yourself, on purpose.
+
+**Guess first:** you test twenty kinds of food that do nothing. For each of them, the chance that it *seems* to work is only 5%. How large is the chance that at least one of the twenty seems to work: **5%**, **25%**, **65%** or **95%**?
 
 ## Step 1: an experiment
 
@@ -73,7 +75,7 @@ For the first food, we get 57.5%. So luck alone gives a difference like this mor
 
 </details>
 
-If the p-value is below **5%**, people call the result *significant*. The British statistician Ronald Fisher suggested that limit a hundred years ago, and it's still used everywhere.
+If the p-value is below **5%**, people call the result *significant*. The British statistician Ronald Fisher suggested that limit a hundred years ago, and many scientists still use it.
 
 ## Step 3: twenty foods
 
@@ -107,7 +109,7 @@ With 20 foods, it's about **64%**! And calculated:
 new Probability(0.05).atLeastOnce(20)
 ```
 
-That's 64.2%. So most of the time, you find something that isn't there.
+That's 64.2%, so about **65%**. Most of the time, you find something that isn't there.
 
 </details>
 
@@ -149,7 +151,7 @@ So decide *before* you begin how many people you ask. Many scientists now write 
 
 ## Step 7: chocolate
 
-In 2015, newspapers in many countries wrote that chocolate helps you lose weight. There was a real experiment, with 15 people. The journalist John Bohannon had set it up to show how easy it is to fool everybody. He measured **18 things**: weight, sleep, cholesterol, and so on.
+In 2015, newspapers in many countries wrote that chocolate helps you lose weight. There was a real experiment, with 15 people. The journalist John Bohannon had set it up to show how easy it is to fool everybody. The team measured **18 things**: weight, sleep, cholesterol, and so on.
 
 How large was the chance that at least one of them was significant?
 
@@ -162,6 +164,20 @@ If it hadn't been the weight, the news would have been: chocolate makes you slee
 
 </details>
 
+## How sure is this?
+
+- **Exact:** the 64.2%, the 4.9% and the 60.3%, if the tests have nothing to do with each other.
+- **From real sources:** the limit of 5%, and the experiment with chocolate.
+- **Our choice:** the foods, the students and how long they sleep.
+
+**Left out:**
+
+- **Tests that belong together.** If you measure 18 things about the *same* people, they are connected. Somebody who sleeps badly may also be tired and eat more. Then the chance is different, but the problem stays.
+- **Real nights.** In our world, everybody sleeps equally well on average. Real people are different, and that makes a small group even less sure.
+- **Foods that work.** Here, we know that nothing works. A real scientist doesn't know that.
+
+A significant result is not always nonsense! It's a reason to look again. If several experiments with many people all find the same, you can trust it.
+
 ## Extra challenges
 
 - **A food that works:** let one food give you 30 minutes extra. How often do you find it, with 15 students in each group? And how many students do you need, to find it 80% of the time?
@@ -171,22 +187,16 @@ If it hadn't been the weight, the news would have been: chocolate makes you slee
 <details>
 <summary>Some answers</summary>
 
-- **A food that works:** with 15 students, you miss it most of the time. You need about 45 in each group.
+- **A food that works:** with 15 students in each group, you find it only 35% of the time. For 80%, you need about 45 in each group. So a small experiment finds things that aren't there, *and* misses things that are.
 - **What does it mean?** no! 4% is the chance of a result like this *if the food does nothing*. That's not the chance *that* it does nothing. If almost no food works, then most of the significant results are still luck.
+- **How large?** You see how much you don't know. For our food 18, the mean is probably from 483 to 525 minutes with the food, and from 428 to 475 minutes without. Each mean can easily be 20 minutes wrong, so you don't know if the food does a little or a lot. But the truth in our world is 480 for both, and both intervals miss it! You chose the strangest of twenty experiments, so you also got the strangest luck.
 
 </details>
 
-## How sure is this?
-
-The chance of 64.2% is exact, if the 20 tests have nothing to do with each other. If you measure 20 things about the *same* people, that's not true. Somebody who sleeps badly may also be tired and eat more. Then the chance is different, but the problem stays.
-
-A significant result is not always nonsense! It's a reason to look again. If several experiments with many people all find the same, you can trust it.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The chocolate:** John Bohannon, [I fooled millions into thinking chocolate helps weight loss. Here's how](https://gizmodo.com/i-fooled-millions-into-thinking-chocolate-helps-weight-1707251800), 2015.
 - **Trying many things:** [Multiple comparisons problem](https://en.wikipedia.org/wiki/Multiple_comparisons_problem) and [Data dredging](https://en.wikipedia.org/wiki/Data_dredging) on Wikipedia.
 - **The limit of 5%:** [Statistical significance](https://en.wikipedia.org/wiki/Statistical_significance) on Wikipedia.
-- **Our choice:** the foods, the students and how long they sleep.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.

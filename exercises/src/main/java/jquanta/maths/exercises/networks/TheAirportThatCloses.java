@@ -38,17 +38,56 @@ public class TheAirportThatCloses {
         System.out.println("Grid: " + grid() + ", " + grid().averageSteps() + " steps on average");
         System.out.println("Hubs: " + hubs + ", " + hubs.averageSteps() + " steps on average");
         System.out.println("The largest hubs have " + Centrality.DEGREE.order(hubs).stream().limit(5).map(hubs::degree).toList()
-                + " routes, and " + hubs.nodes().stream().filter(airport -> hubs.degree(airport) == 1).count() + " airports have one");
+                + " routes, and " + hubs.nodes().stream().filter(airport -> hubs.degree(airport) == 1).count()
+                + " airports have one");
 
         for (int closed : new int[] {1, CLOSED, 2 * CLOSED}) {
-            System.out.printf("%d closed: grid %.1f%% by accident and %.1f%% by attack, hubs %.1f%% by accident and %.1f%% by attack%n", closed,
-                    100 * accident(Kind.GRID, closed, random), 100 * attack(Kind.GRID, closed, random),
+            System.out.printf("%d closed: grid %.1f%% by accident, %.1f%% by attack, hubs %.1f%% by accident, %.1f%% by attack%n",
+                    closed, 100 * accident(Kind.GRID, closed, random), 100 * attack(Kind.GRID, closed, random),
                     100 * accident(Kind.HUBS, closed, random), 100 * attack(Kind.HUBS, closed, random));
         }
         System.out.printf("With a second route everywhere: %.1f%% by attack, for %.0f routes more%n",
                 100 * attack(Kind.BACKUP, CLOSED, random), moreRoutes(random));
         System.out.printf("Close one whole row of the grid: %.1f%%%n", 100 * together(grid().withoutNodes(row(SIDE / 2))));
+        System.out.printf("A smarter attack on the hubs: %.1f%% if you count again each time, %.1f%% with the shortest ways%n",
+                100 * smartAttack(random), 100 * betweennessAttack(random));
+        System.out.printf("Guard the 5 largest hubs: %.1f%% after the attack%n", 100 * guarded(5, random));
         draw(random).show();
+    }
+
+    /** Close one airport, count the routes of all others again, and then choose the next one. */
+    static double smartAttack(Random random) {
+        double sum = 0;
+        for (int i = 0; i < TRIES; i++) {
+            Graph<Integer> graph = hubs(random);
+            for (int closed = 0; closed < CLOSED; closed++) {
+                graph = graph.withoutNodes(Centrality.DEGREE.order(graph).subList(0, 1));
+            }
+            sum += together(graph);
+        }
+        return sum / TRIES;
+    }
+
+    /** Close the airports that are most often on the shortest way between two others. */
+    static double betweennessAttack(Random random) {
+        double sum = 0;
+        // Finding all shortest ways takes long, so fewer tries
+        int tries = TRIES / 4;
+        for (int i = 0; i < tries; i++) {
+            Graph<Integer> graph = hubs(random);
+            sum += together(graph.withoutNodes(Centrality.BETWEENNESS.order(graph).subList(0, CLOSED)));
+        }
+        return sum / tries;
+    }
+
+    /** Nobody can close the largest ones, because there is a guard. So the attack takes the 20 after those. */
+    static double guarded(int guards, Random random) {
+        double sum = 0;
+        for (int i = 0; i < TRIES; i++) {
+            Graph<Integer> graph = hubs(random);
+            sum += together(graph.withoutNodes(Centrality.DEGREE.order(graph).subList(guards, guards + CLOSED)));
+        }
+        return sum / TRIES;
     }
 
     /** Every airport has routes to the nearest ones: north, east, south and west. */
@@ -99,7 +138,8 @@ public class TheAirportThatCloses {
 
     static double moreRoutes(Random random) {
         return IntStream.range(0, TRIES).mapToObj(_ -> hubs(random))
-                .mapToLong(graph -> graph.nodes().stream().filter(airport -> graph.degree(airport) == 1).count()).average().orElseThrow();
+                .mapToLong(graph -> graph.nodes().stream().filter(airport -> graph.degree(airport) == 1).count())
+                .average().orElseThrow();
     }
 
     enum Kind {

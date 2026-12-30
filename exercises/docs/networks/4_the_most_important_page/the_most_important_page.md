@@ -9,9 +9,11 @@
 - **Java:** a `Map`, a simulation, a drawing
 - **You get:** an empty file, and the library to make a network
 
-In 1996, two students in California, Larry Page and Sergey Brin, had an idea. If somebody puts a link to your page on theirs, they think that it's worth a visit. So a link is a kind of vote. Their search engine was better than all others, and they called it Google.
+In 1996, two students in California, Larry Page and Sergey Brin, had an idea. If somebody puts a link to your page on theirs, they think that it's worth a visit. So a link is a kind of vote. They built a search engine with it, and called it Google.
 
 But who may vote? And can you cheat?
+
+**Guess first:** in the picture, nobody has a link to the cats or to the dogs. Then the cats get five links, from five new pages that their owner made. The dogs get one link, from the encyclopedia. Which page is more important now: **the cats**, **the dogs**, or **both the same**?
 
 ## Step 1: count the links
 
@@ -142,7 +144,7 @@ Who counts more links? And who has the higher PageRank?
 | Cats | 5 | 5.6% |
 | Dogs | 1 | **7.3%** |
 
-One good link beats five bad ones. Nobody has a link to the farm, so the surfer is almost never there. And a page that nobody visits has no vote to give.
+So **the dogs** win. One good link beats five bad ones. Nobody has a link to the farm, so the surfer is almost never there. And a page that nobody visits has no vote to give.
 
 </details>
 
@@ -170,6 +172,19 @@ Only **1.7%**, exactly what they had when they began. All that work for nothing.
 
 </details>
 
+## How sure is this?
+
+- **Exact:** the ranks of this small web.
+- **From real sources:** the idea, the 85%, and what Google does against farms.
+- **Our choice:** the nine pages and their links.
+
+**Left out:**
+
+- **The size of the real web.** In a web of only nine pages, a farm of nine is as large as everything else together. The real web has billions of pages, so one farm page is worth almost nothing there. People who cheated made farms of thousands of pages.
+- **Everything else that Google looks at.** It still uses PageRank, but also many other things, such as the words on the page and where you are. Most of them are secret, also because of the farms.
+
+So your program shows how the idea works, but it can't tell you which page is first in Google today.
+
 ## Extra challenges
 
 - **Another surfer:** what if the surfer is bored in half of the steps? Or only in 1%? Which pages win, and which ones lose?
@@ -179,24 +194,17 @@ Only **1.7%**, exactly what they had when they began. All that work for nothing.
 <details>
 <summary>Some answers</summary>
 
-- **Another surfer:** the more often they jump, the more equal all pages get. With only jumps, everybody has the same.
+- **Another surfer:** the more often they jump, the more equal all pages get. If they jump in half of the steps, the encyclopedia is still first with 18.7%, and the cats go up to 5.6%. With only 1%, the news is first, with 25.4%, and the cats have 0.1%. So the number one depends on how bored you think that people are!
 - **A dead end:** `random.nextInt(0)` throws an exception. The surfer can only jump to a random page. That's what the library does too.
 
 </details>
 
-## How sure is this?
-
-The ranks of this small web are exact. But in a web of only nine pages, a farm of nine is as large as everything else together. The real web has billions of pages, so one farm page is worth almost nothing there. People who cheated made farms of thousands of pages.
-
-Google still uses PageRank, but also hundreds of other things, such as the words on the page and where you are. Most of them are secret, precisely because of the farms.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The idea, the 85% and the link farms:** [PageRank](https://en.wikipedia.org/wiki/PageRank) on Wikipedia.
 - **How Google uses it now:** [The evolution of Google PageRank](https://ahrefs.com/blog/google-pagerank/) by Ahrefs, a company that studies search engines.
 - **What Google does against farms:** [Link spam update](https://developers.google.com/search/blog/2022/12/december-22-link-spam-update) by Google, from 2022.
-- **Our choice:** the nine pages and their links.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [The airport that closes](../5_the_airport_that_closes/the_airport_that_closes.md)

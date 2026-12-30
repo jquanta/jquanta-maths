@@ -177,9 +177,12 @@ to people in the middle of the United States. The letters were for
 somebody in Boston, far away. But you could only give a letter to a
 person that you really knew, who gave it to somebody they knew, and so
 on. 64 letters arrived. They needed only about six steps.</p>
-<p>Guess first: 100 people stand in a large circle, and everybody only
-knows the people close by. How many friendships must you change, before
-everybody is close to everybody?</p>
+<p><strong>Guess first:</strong> 100 people stand in a large circle, and
+everybody only knows the people close by. Now some friendships move to a
+random place in the circle. How many of them must move, to make the
+average way from one person to another <em>half as long</em>:
+<strong>5%</strong>, <strong>25%</strong>, <strong>50%</strong> or
+<strong>75%</strong>?</p>
 <h2 id="step-1-a-ring">Step 1: a ring</h2>
 <p>Give the 100 people the numbers 0 to 99. Everybody knows the two
 nearest people on the left, and the two nearest on the right. So 0 knows
@@ -238,7 +241,7 @@ ring.</p>
 give you a new one:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>graph <span class="op">=</span> graph<span class="op">.</span><span class="fu">without</span><span class="op">(</span>link<span class="op">).</span><span class="fu">with</span><span class="op">(</span><span class="kw">new</span> Link<span class="op">&lt;&gt;(</span>link<span class="op">.</span><span class="fu">from</span><span class="op">(),</span> friend<span class="op">));</span></span></code></pre></div>
 <p>Do that for <strong>10</strong> of the 200 friendships, so 5%. What
-is the average number of steps now? Guess first!</p>
+is the average number of steps now?</p>
 <details>
 <summary>Hint: choose 10 different friendships</summary>
 
@@ -251,8 +254,9 @@ not friends already: <code>graph.hasLink(one, other)</code>.</p>
 <details>
 <summary>The answer</summary>
 
-<p>About <strong>6 steps</strong>, so less than half! And 190 of the 200
-friendships are still the same.</p>
+<p>About <strong>6 steps</strong>, so less than half! Only
+<strong>5%</strong> of the friendships moved, and the other 190 are
+still the same.</p>
 <p>The number is a bit different each time. Do it 100 times and take the
 mean, and you get about 6.2.</p>
 </details>
@@ -376,6 +380,29 @@ Facebook calculated it for its 1.6 billion users. The average number of
 people <em>between</em> two of them was only 3.6.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> the numbers of the ring, before anybody
+moves. After that, luck decides, so yours are a little bit
+different.</li>
+<li><strong>From real sources:</strong> the letters, and the 3.6 people
+of Facebook.</li>
+<li><strong>Our choice:</strong> 100 people who know four others.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Real friendships.</strong> They are not a ring, of course.
+The ring only shows that a <em>few</em> shortcuts are enough.</li>
+<li><strong>Finding the way.</strong> Your computer sees the whole
+network, and takes the shortest way. The people with a letter had to
+guess which friend was the best choice.</li>
+<li><strong>Lost letters.</strong> 232 of the 296 never arrived,
+probably also because people didn&#39;t feel like it. A long chain has more
+chances to break. So the letters that arrived took fewer steps than
+normal.</li>
+</ul>
+<p>So nobody knows if it is exactly six. But later research, with e-mail
+and with Facebook, found small numbers too.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Only add:</strong> nobody moves away, but 10 people make an
@@ -387,27 +414,32 @@ friends than you</a> in the ring. What changes after 10 moves?</li>
 steps are you away from them? Every step must be two people who really
 met.</li>
 </ul>
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The numbers of the ring are exact. The others depend on luck, so
-yours are a little bit different.</p>
-<p>Real friendships are not a ring, of course. The model only shows that
-a <em>few</em> shortcuts are enough. And there are doubts about the
-famous letters: most of them never arrived. 232 of the 296 got lost on
-the way, probably also because people didn&#39;t feel like it. The longest
-chains have the largest chance to break, so the real number of steps was
-higher. But later research, with e-mail and with Facebook, found small
-numbers too.</p>
+<details>
+<summary>Some answers</summary>
+
+<ul>
+<li><strong>Only add:</strong> yes, and even a tiny bit better: 5.9
+steps instead of 6.2. The shortcuts do the work, and here nobody loses a
+friend.</li>
+<li><strong>Bad news travels fast:</strong> we made this flu easier to
+catch, with a chance of 30% per day, because everybody has only four
+friends. In the ring, it takes about 32 days before half of the people
+have been ill. After 10 moves, it takes only 16 days.</li>
+</ul>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
-<li><strong>The letters, the e-mails and Facebook:</strong> <a href="https://en.wikipedia.org/wiki/Small-world_experiment">Small-world
+<li><strong>The letters and the e-mails:</strong> <a href="https://en.wikipedia.org/wiki/Small-world_experiment">Small-world
 experiment</a> on Wikipedia.</li>
+<li><strong>Facebook:</strong> <a href="https://research.facebook.com/blog/2016/2/three-and-a-half-degrees-of-separation/">Three
+and a half degrees of separation</a>, by its own researchers, 2016.</li>
 <li><strong>The ring in which some links move:</strong> Duncan Watts and
 Steven Strogatz published it in 1998. See <a href="https://en.wikipedia.org/wiki/Watts%E2%80%93Strogatz_model">Watts–Strogatz
 model</a> on Wikipedia.</li>
-<li><strong>Our choice:</strong> 100 people who know four others.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../3_close_a_road/close_a_road.html">Close a road</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>

@@ -24,6 +24,8 @@ public class TwentyTriesTest {
             if (food == 18) {
                 assertEquals(53, experiment.difference().getInUnit(Duration.Unit.min), 0.5);
                 assertEquals("0.2%", p.toString());
+                assertEquals("483 to 525 minutes", minutes(experiment.withFood()));
+                assertEquals("428 to 475 minutes", minutes(experiment.without()));
             }
         }
     }
@@ -52,5 +54,13 @@ public class TwentyTriesTest {
     @Test
     public void testStopWhenItWorks() {
         assertEquals(0.19, stopWhenItWorks(new Random(1)).value(), 0.02);
+    }
+
+    /** The answers of the extra challenge about a food that really gives 30 minutes. */
+    @Test
+    public void testFoodThatWorks() {
+        Duration extra = new Duration(30, Duration.Unit.min);
+        assertEquals(0.35, foundIfItWorks(extra, GROUP, new Random(1)).value(), 0.02);
+        assertEquals(0.80, foundIfItWorks(extra, 45, new Random(1)).value(), 0.02);
     }
 }

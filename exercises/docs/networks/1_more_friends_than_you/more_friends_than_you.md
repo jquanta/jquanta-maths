@@ -1,6 +1,6 @@
 # More friends than you
 
-**Your friends probably have more friends than you do. That's true for almost everybody. How is that possible?**
+**Your friends probably have more friends than you do. That's true for most people. How is that possible?**
 
 ![Eight girls as dots, with lines between friends. Sue and Alice in the middle have four lines, Betty and Tina at the ends have one](girls.svg)
 
@@ -10,6 +10,8 @@
 - **You get:** an empty file, and the library to make a network
 
 Don't worry, it's not about you. It's about how friendship works. And if you understand it, you can see an outbreak of the flu coming, days before it is everywhere.
+
+**Guess first:** a school has 1000 students, and 300 vaccines against the flu. You can give them to 300 random students. Or you ask random students for the name of one friend, and give them to 300 of those *friends*. How many students get ill in the second way, compared with the first: **just as many**, **about half as many** or **less than a fifth**?
 
 ## Step 1: eight girls
 
@@ -173,9 +175,23 @@ There are 300 vaccines for 1000 students. Who gets them: random students, or fri
 | 300 random students | about 3% |
 | 300 friends of random students | about 0.2% |
 
-That is the mean over all outbreaks, with the ones that stop right away. With the same number of vaccines, the friends protect the school much better. If a very popular student can't get ill, the flu loses its fastest way.
+That is the mean over all outbreaks, with the ones that stop right away. With the same number of vaccines, the friends protect the school much better: **less than a fifth** gets ill. If a very popular student can't get ill, the flu loses its fastest way.
 
 </details>
+
+## How sure is this?
+
+- **Exact:** the numbers of the eight girls. And in any network, the mean of the friends is never lower than the other mean: that is proved. For one person, it can be the other way around.
+- **From real sources:** the friendships of the eight girls, and the flu at Harvard.
+- **Our choice:** the school, the 5%, the four days and the 300 vaccines.
+
+**Left out:**
+
+- **Classes.** In a real school, most of your friends are in your own class. In our school, they can be anybody.
+- **Normal numbers of friends.** Hardly anybody has a hundred. So in a real school, the difference between the two means is smaller.
+- **Vaccines that don't always work.** Ours do.
+
+So the paradox is certain, but the number of days is not. At Harvard, everything went slower than in our school, and the friends were two weeks earlier instead of a few days. That was only one outbreak, at one university.
 
 ## Extra challenges
 
@@ -186,24 +202,19 @@ That is the mean over all outbreaks, with the ones that stop right away. With th
 <details>
 <summary>Some answers</summary>
 
-- **Is it always true?** Sit in a circle, and be friends with the two next to you. Everybody has 2 friends, and so do their friends. As soon as some have more friends than others, the friends win.
+- **Is it always true?** Sit in a circle, and be friends with the two next to you. Everybody has 2 friends, and so do their friends. As soon as two friends don't have the same number of friends, the friends win.
+- **Online:** yes, usually. Popular people have more followers, so you probably follow a few of them. Researchers checked it on Twitter in 2013, and it was true for more than 98% of the users.
 - **The one in the middle:** it's Pam, with only three friends! Everybody who wants to reach Carol or Tina needs her.
 
 </details>
 
-## How sure is this?
-
-The numbers of the eight girls are exact. The mean of the friends can never be lower than the other mean, in any network: that is proved. But for one person, it can be the other way around.
-
-The school of 1000 is a model. In a real school, friends are mostly in the same class. They also differ less: hardly anybody has a hundred friends. So the difference between the two means is smaller there. We also chose how easily you catch the flu. At Harvard, everything went slower than in our school, and the friends were two weeks earlier instead of a few days. But that was only one outbreak, at one university.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
-- **The paradox and the eight girls:** Scott Feld, [Why your friends have more friends than you do](https://www.cs.umd.edu/~gasarch/Feld-FriendsFriends-1991.pdf), 1991. The friendships are from a study by James Coleman, from 1961.
+- **The paradox and the eight girls:** Scott Feld, [Why your friends have more friends than you do](https://www.jstor.org/stable/2781907), American Journal of Sociology, 1991. The friendships are from a study by James Coleman, from 1961.
 - **The flu at Harvard:** Nicholas Christakis and James Fowler, [Social network sensors for early detection of contagious outbreaks](https://pmc.ncbi.nlm.nih.gov/articles/PMC2939797), 2010.
 - **More about it:** [Friendship paradox](https://en.wikipedia.org/wiki/Friendship_paradox) on Wikipedia.
-- **Our choice:** the school, the 5%, the four days and the 300 vaccines.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+- **Twitter:** Nathan Hodas, Farshad Kooti and Kristina Lerman, [Friendship paradox redux: your friends are more interesting than you](https://arxiv.org/abs/1304.3480), 2013.
 
 **Next:** [Six steps away](../2_six_steps_away/six_steps_away.md)

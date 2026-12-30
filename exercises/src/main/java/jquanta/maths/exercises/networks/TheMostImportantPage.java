@@ -54,18 +54,24 @@ public class TheMostImportantPage {
         System.out.println("So many farm pages beat one good link: " + farmPagesNeeded());
         Graph<String> circle = circle(FARM);
         System.out.println("If the cats link back to the farm: " + PageRank.of(circle).ranks().get("Cats"));
-        System.out.println("If Google ignores the farm: " + PageRank.of(WEB.with(new Link<>("Encyclopedia", "Dogs"))).ranks().get("Cats"));
+        System.out.println("If Google ignores the farm: "
+                + PageRank.of(WEB.with(new Link<>("Encyclopedia", "Dogs"))).ranks().get("Cats"));
+
+        print("A surfer who jumps in half of the steps", PageRank.of(WEB, new Probability(0.5)).ranks());
+        print("A surfer who jumps in 1% of the steps", PageRank.of(WEB, new Probability(0.99)).ranks());
 
         draw(WEB, PageRank.of(WEB).ranks()).show();
     }
 
     static void print(String title, Map<String, Probability> ranks) {
         System.out.println(title + ":");
-        order(ranks).stream().filter(page -> !page.startsWith("Farm")).forEach(page -> System.out.println("  " + page + " " + ranks.get(page)));
+        order(ranks).stream().filter(page -> !page.startsWith("Farm"))
+                .forEach(page -> System.out.println("  " + page + " " + ranks.get(page)));
     }
 
     static List<String> order(Map<String, Probability> ranks) {
-        return ranks.keySet().stream().sorted(Comparator.comparingDouble((String page) -> ranks.get(page).value()).reversed()).toList();
+        return ranks.keySet().stream()
+                .sorted(Comparator.comparingDouble((String page) -> ranks.get(page).value()).reversed()).toList();
     }
 
     /** Step 1: only count. */

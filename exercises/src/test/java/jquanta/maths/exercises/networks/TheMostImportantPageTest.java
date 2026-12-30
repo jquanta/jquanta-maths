@@ -59,4 +59,16 @@ public class TheMostImportantPageTest {
         assertEquals("Cats", order(circle).getFirst());
         assertEquals(PageRank.of(WEB).ranks().get("Cats").value(), PageRank.of(WITH_DOGS).ranks().get("Cats").value(), 1e-9);
     }
+
+    /** The answer of the extra challenge about another surfer. */
+    @Test
+    public void testAnotherSurfer() {
+        Map<String, Probability> jumper = PageRank.of(WEB, new Probability(0.5)).ranks();
+        assertEquals(0.187, jumper.get("Encyclopedia").value(), 0.0006);
+        assertEquals(0.056, jumper.get("Cats").value(), 0.0006);
+        Map<String, Probability> clicker = PageRank.of(WEB, new Probability(0.99)).ranks();
+        assertEquals("News", order(clicker).getFirst());
+        assertEquals(0.254, clicker.get("News").value(), 0.0006);
+        assertEquals(0.001, clicker.get("Cats").value(), 0.0006);
+    }
 }

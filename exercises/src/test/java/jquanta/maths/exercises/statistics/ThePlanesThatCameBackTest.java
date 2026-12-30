@@ -42,4 +42,21 @@ public class ThePlanesThatCameBackTest {
         assertEquals(0.070, meanReturn(funds, true).si(), 0.003);
         assertEquals(0.050, meanReturn(funds, false).si(), 0.003);
     }
+
+    /** The answers of the extra challenge about armor. The simulation finds the same without armor. */
+    @Test
+    public void testArmor() {
+        assertEquals(BACK.size() / (double) ALL.size(), backWithArmor(null).value(), 0.002);
+        double[] back = {0.830, 0.839, 0.832, 0.897};
+        for (Part part : Part.values()) {
+            assertEquals(back[part.ordinal()], backWithArmor(part).value(), 0.0006);
+        }
+    }
+
+    @Test
+    public void testGoodLuckDoesNotStay() {
+        Random random = new Random(2);
+        assertEquals(0.12, tenBest(funds(random)), 0.006);
+        assertEquals(0.05, nextYears(10, 5, random), 0.002);
+    }
 }

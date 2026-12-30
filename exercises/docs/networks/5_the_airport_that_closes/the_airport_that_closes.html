@@ -179,6 +179,11 @@ small airport closes for a day, it isn&#39;t even in the news.</p>
 <p>Airlines like <em>hubs</em>: large airports where you change planes.
 The internet has them too, and so have power grids, a little. Is that a
 good way to build something that we can&#39;t do without?</p>
+<p><strong>Guess first:</strong> a network has 400 airports, and a few
+of them are large hubs. You close the 20 airports with the most routes,
+so 5%. Which part of the other airports is still connected:
+<strong>three quarters</strong>, <strong>half</strong> or <strong>a
+third</strong>?</p>
 <h2 id="step-1-two-networks">Step 1: two networks</h2>
 <p>Make two networks of 400 airports, with a <code>Graph</code> from the
 library:</p>
@@ -287,7 +292,7 @@ else.</p>
 <h2 id="step-4-an-attack">Step 4: an attack</h2>
 <p>Now somebody chooses the airports: the 20 with the most routes.
 <code>Centrality.DEGREE.order(graph)</code> puts them in order for you.
-Guess first, for both networks.</p>
+What happens to both networks?</p>
 <details>
 <summary>The answer</summary>
 
@@ -312,8 +317,8 @@ Guess first, for both networks.</p>
 </tr>
 </tbody>
 </table>
-<p>The same network, the same number of airports, and now two thirds
-can&#39;t reach the largest group anymore.</p>
+<p>It&#39;s the same network and the same number of airports, but now only
+<strong>a third</strong> is still connected.</p>
 </details>
 
 <p>Draw a <a href="../../charts_and_drawings.html">chart</a> for 0% to
@@ -358,6 +363,28 @@ you don&#39;t always <em>need</em> a hub. On a normal day, they look like a
 waste of money, and that&#39;s why they are often missing.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>From real sources:</strong> the fire at Heathrow. The
+pattern is real too: strong against bad luck, weak against a planned
+attack. Researchers found it in maps of the real internet and of the
+web.</li>
+<li><strong>Our choice:</strong> both networks, the second route in 30%
+of the cases, and the attacks.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Routes between hubs.</strong> Real large airports have
+direct routes to each other, much more often than in our model.</li>
+<li><strong>Another airport close by.</strong> If one closes, some
+planes can land there.</li>
+<li><strong>Trouble that spreads.</strong> In a power grid, a line that
+fails pushes its power to other lines. Then those can fail as well. And
+power grids look less like our hubs than people once thought.</li>
+</ul>
+<p>So the percentages belong only to our model. But if a few points hold
+everything together, the order in which you lose them makes all the
+difference.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>A smarter attack:</strong> after every airport that you
@@ -370,17 +397,23 @@ routes?</li>
 <li><strong>Protect a few:</strong> you can guard five airports, so that
 nobody can close them. Which ones? How much does it help?</li>
 </ul>
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>Our airports are invented, and so are the attacks. Real networks are
-different in important ways. Large airports have direct routes to each
-other, much more often than in our model. If one closes, planes can also
-land at another airport close by. Power grids look less like our hubs
-than people once thought. And there, a line that fails pushes its power
-to the other lines, which can then fail as well. &quot;Still connected&quot;
-doesn&#39;t tell anything about that.</p>
-<p>So the percentages belong to our model. But the pattern has been
-found in many networks, also in maps of the real internet and the web:
-strong against bad luck, and weak against a planned attack.</p>
+<details>
+<summary>Some answers</summary>
+
+<ul>
+<li><strong>A smarter attack:</strong> yes, but only a little: 29% is
+still connected, instead of 33%.</li>
+<li><strong>Another list:</strong> no. With this list, about 39% is
+still connected. The number of routes is easier to count, and here it&#39;s
+also the better list for an attacker.</li>
+<li><strong>Protect a few:</strong> guard the five largest hubs. Then
+the attack closes the 20 airports after those, and about 74% is still
+connected, instead of 33%. So you don&#39;t have to guard everything.</li>
+</ul>
+</details>
+
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Bad luck and attacks:</strong> Réka Albert, Hawoong Jeong
@@ -389,11 +422,8 @@ of complex networks</a>, 2000.</li>
 <li><strong>Heathrow:</strong> <a href="https://www.pbs.org/newshour/world/londons-heathrow-airport-shut-down-by-fire-disrupting-travel-for-hundreds-of-thousands">London&#39;s
 Heathrow airport shut down by fire</a> by PBS News.</li>
 <li><strong>How hubs grow:</strong> <a href="https://en.wikipedia.org/wiki/Barab%C3%A1si%E2%80%93Albert_model">Barabási–Albert
-model</a> on Wikipedia. Our second route in 30% of the cases is our own
-choice.</li>
+model</a> on Wikipedia.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../6_the_cheapest_cable/the_cheapest_cable.html">The cheapest
 cable</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>

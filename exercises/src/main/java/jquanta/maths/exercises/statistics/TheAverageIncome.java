@@ -3,6 +3,7 @@ package jquanta.maths.exercises.statistics;
 import jquanta.common.Probability;
 import jquanta.common.charts.SimpleChart;
 import jquanta.maths.stats.Sample;
+import org.djunits.quantity.Dimensionless;
 import org.djunits.quantity.Length;
 
 import java.util.ArrayList;
@@ -61,6 +62,11 @@ public class TheAverageIncome {
         System.out.printf("The mean wealth of a Dutch household is %.0f euros, and that is %.1f times the median%n",
                 DUTCH_WEALTH / DUTCH_HOUSEHOLDS, DUTCH_WEALTH / DUTCH_HOUSEHOLDS / DUTCH_MEDIAN_WEALTH);
 
+        for (List<Income> street : List.of(STREET, withPlayer)) {
+            System.out.printf("The middle half is %.0f euros wide, and the standard deviation is %.0f euros%n",
+                    euros(street).iqr().si(), euros(street).stdDev().si());
+        }
+
         drawPlayer().show();
     }
 
@@ -105,6 +111,11 @@ public class TheAverageIncome {
             below += income.compareTo(mean) < 0 ? 1 : 0;
         }
         return Probability.of(below, incomes.size());
+    }
+
+    /** The same incomes for the library. */
+    static Sample<Dimensionless> euros(List<Income> incomes) {
+        return Sample.ofNumbers(incomes.stream().mapToDouble(Income::euros).toArray());
     }
 
     static Sample<Length> heights() {

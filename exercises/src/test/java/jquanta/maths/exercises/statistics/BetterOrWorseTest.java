@@ -4,6 +4,8 @@ import jquanta.maths.exercises.statistics.BetterOrWorse.Result;
 import jquanta.maths.exercises.statistics.BetterOrWorse.Treatment;
 import org.junit.jupiter.api.Test;
 
+import java.util.Random;
+
 import static jquanta.maths.exercises.statistics.BetterOrWorse.*;
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -39,5 +41,13 @@ public class BetterOrWorseTest {
     public void testImpossible() {
         assertThrows(IllegalArgumentException.class, () -> new Result(2, 1));
         assertThrows(IllegalArgumentException.class, () -> new Result(0, 0));
+    }
+
+    /** The answer of the extra challenge: a coin makes the comparison fair. */
+    @Test
+    public void testChanceDecides() {
+        assertEquals(700, PATIENTS);
+        assertEquals(343, LARGE_STONES);
+        assertEquals(0.96, operationWins(new Random(2)).value(), 0.01);
     }
 }

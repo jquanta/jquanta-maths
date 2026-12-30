@@ -57,4 +57,12 @@ public class AskAThousandTest {
         assertThrows(IllegalArgumentException.class, () -> new Poll(-1, 1));
         assertThrows(IllegalArgumentException.class, () -> new Poll(0, 0));
     }
+
+    /** The answers of the extra challenges about a school, and about ten polls together. */
+    @Test
+    public void testHowManyAreEnough() {
+        assertEquals(260, enough(800, 0.05));
+        assertEquals(385, enough(340_000_000, 0.05));
+        assertEquals(0.01, new Poll(4000, 10 * 1000).margin(), 0.0005);
+    }
 }

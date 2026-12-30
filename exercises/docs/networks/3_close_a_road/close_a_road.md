@@ -14,7 +14,9 @@ Every morning, 4000 people drive from home to work. There are two routes, one th
 - **A narrow road** gets slower with every car. It takes 1 minute for every 100 cars on it.
 - **A wide road** is longer, and always takes 45 minutes. It has room for everybody.
 
-The route through the north has the narrow road first. The one through the south has the wide road first.
+The route through the north has the narrow road first. The one through the south has the wide road first. The new road is a bridge between the north and the south.
+
+**Guess first:** on a quiet Sunday, only 2000 people drive to work. What does the new bridge do to their time: **longer**, **no difference** or **shorter**?
 
 ## Step 1: roads with a time
 
@@ -83,7 +85,7 @@ When nobody can do better alone, it's called a *Nash equilibrium*, after the Ame
 
 ## Step 3: the shortcut
 
-The city builds a bridge from the north to the south. It takes only 1 minute, however many cars there are. Guess first: how long does everybody drive now?
+The city builds a bridge from the north to the south. It takes only 1 minute, however many cars there are. How long do you think everybody drives now?
 
 Add the road, and do step 2 again.
 
@@ -127,7 +129,7 @@ Is the bridge always a bad idea? Do it with 500 drivers, with 1000, and so on un
 
 ![Two lines that cross at almost 3000 drivers. Before that, the shortcut is faster. After that, it is slower, until the lines meet at almost 9000 drivers](drivers.png)
 
-- **Fewer than about 2900 drivers:** the bridge helps. On a quiet Sunday, it's great.
+- **Fewer than about 2900 drivers:** the bridge helps. With 2000 drivers, it takes 41 minutes instead of 55. So on a quiet Sunday, it is **shorter**.
 - **From about 2900 to 8800 drivers:** the bridge makes it worse for everybody.
 - **More than 8800 drivers:** the bridge doesn't matter anymore. The narrow roads are so full that nobody wants to take two of them.
 
@@ -141,6 +143,20 @@ So whoever tests a new road on a quiet day, finds out nothing about the busy one
 - **New York, 1990:** on Earth Day, 42nd Street was closed. Everybody expected chaos, but there were fewer traffic jams than usual.
 - **Seoul:** the city took away a highway through the center and got its river back. The traffic around it went faster.
 
+## How sure is this?
+
+- **Exact:** the minutes, for these five roads.
+- **From real sources:** the paradox and the three cities.
+- **Our choice:** the bridge of 1 minute, and drivers who know everything.
+
+**Left out:**
+
+- **Wide roads that get full.** In real life, they get slower too.
+- **What people don't know.** Nobody knows the time of every route before they leave.
+- **People who don't drive.** If it takes too long, some of them stay at home or take the train.
+
+So nobody can prove that a real city got faster *only* because of a closed road. In all three cities, more things changed at the same time, or it was only for one day. But it's not a rare trick with special numbers either. In 1983, two scientists calculated that in their model, a random new road makes it worse about as often as not.
+
 ## Extra challenges
 
 - **A toll:** the bridge stays open, but you have to pay. How many minutes must the toll be worth to a driver, so that the bridge doesn't harm anybody?
@@ -151,22 +167,16 @@ So whoever tests a new road on a quiet day, finds out nothing about the busy one
 <summary>Some answers</summary>
 
 - **A toll:** 24 minutes is enough. Then the bridge takes 41 + 24 = 65 minutes for the first driver, just as long as the old way.
+- **A better narrow road:** yes, everybody is happy. With 4000 drivers, it takes 41 minutes now, and it would take 55 without the bridge. But with 8000 drivers, it takes 81 minutes again, just as before all the work. And without the bridge, it would take only 65.
 
 </details>
 
-## How sure is this?
-
-The calculation is exact, but the roads are simple. In real life, a wide road also gets slower when it's full. People don't know all travel times, and some of them stay at home or take the train. So nobody can prove that a real city got faster *only* because of a closed road. In all three cities, more things changed at the same time, or it was only for one day.
-
-But it's not a rare trick with special numbers. Two scientists calculated in 1983 that, if you add a random road, the paradox happens about as often as not.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The paradox, and the three cities:** [Braess's paradox](https://en.wikipedia.org/wiki/Braess%27s_paradox) on Wikipedia. It uses almost the same numbers as we do.
 - **More about it:** [Removing roads and traffic lights speeds urban travel](https://www.scientificamerican.com/article/removing-roads-and-traffic-lights/) in Scientific American.
 - **When nobody can do better alone:** [Nash equilibrium](https://en.wikipedia.org/wiki/Nash_equilibrium) on Wikipedia.
-- **Our choice:** the bridge of 1 minute.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [The most important page](../4_the_most_important_page/the_most_important_page.md)

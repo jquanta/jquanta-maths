@@ -72,4 +72,12 @@ public class TheCheapestCableTest {
         assertEquals(0, tour().graph().bridges().size());
         assertEquals(tour().total().si(), shortestRing().weight().si(), 1e-6);
     }
+
+    /** And no other shape is shorter, if one cut may never split the network. */
+    @Test
+    public void testNoSafeNetworkIsShorter() {
+        WeightedGraph<City, Length> best = shortestSafe();
+        assertEquals(tour().total().si(), best.total().si(), 1e-6);
+        assertEquals(Set.copyOf(tour().graph().links()), Set.copyOf(best.graph().links()));
+    }
 }

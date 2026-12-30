@@ -51,4 +51,13 @@ public class TheAirportThatClosesTest {
         assertEquals(185, moreRoutes(random), 8);
         assertEquals(0.93, attack(Kind.BACKUP, CLOSED, random), 0.02);
     }
+
+    /** The answers of the extra challenges. */
+    @Test
+    public void testOtherAttacksAndGuards() {
+        Random random = new Random(4);
+        assertEquals(0.29, smartAttack(random), 0.04);
+        assertEquals(0.39, betweennessAttack(random), 0.06);
+        assertEquals(0.74, guarded(5, random), 0.03);
+    }
 }

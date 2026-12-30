@@ -11,7 +11,7 @@
 
 Before an election, the news is full of polls. Somebody asks about 1000 people what they will vote, and says something about a whole country. Can that be right? And if one party is 2 points ahead, is it really winning?
 
-Guess first: how many people must you ask in the United States, if 1000 is enough in Denmark?
+**Guess first:** in Denmark, 1000 people are enough for a good poll. The United States has 57 times as many people. How many must you ask there, for a poll that is just as good: **1000**, **7500** or **57,000**?
 
 ## Step 1: one poll
 
@@ -62,7 +62,7 @@ How often is a poll good enough? Let's say: at most 3 points away from the truth
 | Denmark | 95% |
 | The United States | 95% |
 
-There is **no difference** between Denmark and the United States! Only the village is better, because there you ask half of all people.
+There is **no difference** between Denmark and the United States, so **1000** is enough in both! Only the village is better, because there you ask half of all people.
 
 </details>
 
@@ -138,6 +138,19 @@ This really happened. In 1936, an American magazine got answers from 2.4 million
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** the formula for the margin, the poll of 1936, and how many people live in the two countries (rounded).
+- **Our choice:** the village, the Greens, their 40%, and how many of them answer.
+
+**Left out:**
+
+- **The question.** How you ask it can push people to an answer.
+- **People who don't tell the truth,** and people who change their mind before the election.
+- **Repairs.** If too few young people answer, the makers of a poll can count each of them double. That helps, but only if they know what went wrong.
+
+A margin of error only tells you about luck. So a real poll is less precise than its margin says.
+
 ## Extra challenges
 
 - **A small party:** a party has 5% of the votes. How large is the margin for it, with 1000 people? Is that a lot?
@@ -149,20 +162,16 @@ This really happened. In 1936, an American magazine got answers from 2.4 million
 
 - **A small party:** 1.4 points. That sounds small, but the party can have 3.6% or 6.4%, and that is almost twice as much.
 - **Many polls:** it's as good as one poll of 10,000 people, so about 1 point. It doesn't help if all of them make the same mistake.
+- **Your school:** 260 students, if about half of them say yes. For a whole country, you need 385. In a small school, every student that you ask is also one less that you don't know. So you may multiply the margin by √((people − asked) ÷ (people − 1)). For a country, that is almost exactly 1, so it changes nothing.
 
 </details>
 
-## How sure is this?
-
-The luck in this exercise is all that a margin of error tells. Real polls also have the problem of step 5, and many others. The question can push people to an answer, some people don't tell the truth, and some change their mind before the election. The people who make polls try to correct for this, for example by counting young people double if too few of them answered. So a real poll is less precise than its margin says.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The margin of a lead:** [5 key things to know about the margin of error in election polls](https://www.pewresearch.org/short-read/2016/09/08/understanding-the-margin-of-error-in-election-polls/) by Pew Research Center.
 - **The poll of 1936:** [The Literary Digest](https://en.wikipedia.org/wiki/The_Literary_Digest) on Wikipedia.
 - **The formula:** [Margin of error](https://en.wikipedia.org/wiki/Margin_of_error) on Wikipedia.
-- **Our choice:** the Greens, their 40%, and how many of them answer. The numbers of people are rounded.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Better or worse?](../3_better_or_worse/better_or_worse.md)

@@ -1,5 +1,6 @@
 package jquanta.maths.exercises.networks;
 
+import jquanta.common.Probability;
 import jquanta.common.charts.SimpleChart;
 import jquanta.common.charts.SimpleDrawing;
 import jquanta.maths.graphs.Graph;
@@ -9,6 +10,7 @@ import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 /**
  * Solution: how can everybody on Earth be only a few steps away from you?
@@ -20,6 +22,9 @@ public class SixStepsAway {
     static final int PEOPLE = 100;
 
     static final int TRIES = 100;
+
+    /** How likely you catch the flu from an ill friend, each day. */
+    static final Probability CATCH = new Probability(0.3);
 
     public static void main(String[] args) {
         Graph<Integer> ring = ring(PEOPLE);
@@ -36,6 +41,9 @@ public class SixStepsAway {
             System.out.printf("%d people: %.1f steps in the ring, %.1f after moving 5%%%n",
                     people, ring(people).averageSteps(), connected(people, people / 10, random).averageSteps());
         }
+        System.out.printf("Nobody moves, but 10 people make an extra friend: %.1f steps%n", meanStepsWithExtra(10, random));
+        System.out.printf("Half of the people have been ill after %.0f days in the ring, and %.0f days after 10 moves%n",
+                daysUntilHalfIsIll(0, random), daysUntilHalfIsIll(10, random));
         draw(ring, "The ring").show();
         draw(connected(PEOPLE, 10, random), "Ten friendships moved").show();
         drawCollapse(random).show();
@@ -85,6 +93,46 @@ public class SixStepsAway {
             sum += connected(people, moved, random).averageSteps();
         }
         return sum / TRIES;
+    }
+
+    /** Nobody moves away. So many extra friendships come, between two random people. */
+    static Graph<Integer> withExtra(int extra, Random random) {
+        Graph<Integer> graph = ring(PEOPLE);
+        while (graph.links().size() < 2 * PEOPLE + extra) {
+            int one = random.nextInt(PEOPLE);
+            int other = random.nextInt(PEOPLE);
+            if (one != other && !graph.hasLink(one, other)) {
+                graph = graph.with(new Link<>(one, other));
+            }
+        }
+        return graph;
+    }
+
+    static double meanStepsWithExtra(int extra, Random random) {
+        double sum = 0;
+        for (int i = 0; i < TRIES; i++) {
+            sum += withExtra(extra, random).averageSteps();
+        }
+        return sum / TRIES;
+    }
+
+    /** The flu of the first exercise, but easier to catch. Counts only the outbreaks that reach half of the people. */
+    static double daysUntilHalfIsIll(int moved, Random random) {
+        double sum = 0;
+        int outbreaks = 0;
+        while (outbreaks < 5 * TRIES) {
+            List<Set<Integer>> days = MoreFriendsThanYou.outbreak(connected(PEOPLE, moved, random), Set.of(), CATCH, random);
+            int ill = 0;
+            for (int day = 0; day < days.size(); day++) {
+                ill += days.get(day).size();
+                if (2 * ill >= PEOPLE) {
+                    sum += day;
+                    outbreaks++;
+                    break;
+                }
+            }
+        }
+        return sum / outbreaks;
     }
 
     /** Take two friends of the same person. How often do they know each other too? */

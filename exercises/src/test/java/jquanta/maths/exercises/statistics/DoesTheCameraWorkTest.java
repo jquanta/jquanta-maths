@@ -57,4 +57,15 @@ public class DoesTheCameraWorkTest {
         assertThrows(IllegalArgumentException.class, () -> new Danger(-1));
         assertThrows(IllegalArgumentException.class, () -> new Danger(Double.NaN));
     }
+
+    /** The answers of the extra challenges: count for more years, and look at the safest roads. */
+    @Test
+    public void testExtraChallenges() {
+        Random random = new Random(2);
+        assertEquals(0.50, countLonger(1, random), 0.01);
+        assertEquals(0.33, countLonger(3, random), 0.01);
+        assertEquals(0.18, countLonger(10, random), 0.01);
+        assertEquals(0, roads(random).stream().mapToInt(DoesTheCameraWork.Road::lastYear).sorted().limit(CAMERAS).sum());
+        assertEquals(0.9, safestNextYear(random), 0.05);
+    }
 }

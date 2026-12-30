@@ -45,4 +45,19 @@ public class TheAverageIncomeTest {
     public void testImpossible() {
         assertThrows(IllegalArgumentException.class, () -> new Income(-1));
     }
+
+    /** The answer of the extra challenge about the middle half. */
+    @Test
+    public void testMiddleHalf() {
+        assertEquals(11_000, euros(STREET).iqr().si(), 0.5);
+        assertEquals(14_250, euros(WITH_PLAYER).iqr().si(), 0.5);
+        assertEquals(9_300, euros(STREET).stdDev().si(), 50);
+        assertEquals(1_570_000, euros(WITH_PLAYER).stdDev().si(), 1000);
+    }
+
+    /** The answer of the guess: with equal shares, the household in the middle has less than half of the mean. */
+    @Test
+    public void testLessThanHalf() {
+        assertEquals(0.41, DUTCH_MEDIAN_WEALTH / (DUTCH_WEALTH / DUTCH_HOUSEHOLDS), 0.005);
+    }
 }

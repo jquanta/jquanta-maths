@@ -54,10 +54,17 @@ public class ThePlanesThatCameBack {
                     part, part.size, share(back, part), share(all, part), fatal(back, part));
         }
 
+        System.out.println("Without armor, " + backWithArmor(null) + " comes back");
+        for (Part part : Part.values()) {
+            System.out.println("With armor for the " + part + ", " + backWithArmor(part) + " comes back");
+        }
+
         List<Fund> funds = funds(random);
         System.out.printf("The funds that still exist made %.1f%% per year, and all funds %.1f%%. %d are gone%n",
                 100 * meanReturn(funds, true).si(), 100 * meanReturn(funds, false).si(),
                 funds.stream().filter(fund -> !fund.exists()).count());
+        System.out.printf("The 10 best funds made %.1f%% per year. In the next 5 years, they make %.1f%%%n",
+                100 * tenBest(funds), 100 * nextYears(10, 5, random));
         drawFunds(new Random(1)).show();
     }
 
@@ -116,6 +123,22 @@ public class ThePlanesThatCameBack {
         return new Probability(Math.clamp(1 - survived / oneHit, 0, 1));
     }
 
+    /**
+     * How many planes come back, if one part has armor? Then a hit there is the end 4 times less often. You don't need a simulation
+     * for this: a plane with three hits must survive one hit, and another one, and another one.
+     */
+    static Probability backWithArmor(Part armor) {
+        double oneHitIsTheEnd = 0;
+        for (Part part : Part.values()) {
+            oneHitIsTheEnd += part.size.value() * part.fatal.value() / (part == armor ? 4 : 1);
+        }
+        double back = 0;
+        for (int hits = 0; hits <= MOST_HITS; hits++) {
+            back += Math.pow(1 - oneHitIsTheEnd, hits) / (MOST_HITS + 1);
+        }
+        return new Probability(back);
+    }
+
     /** What an investment fund made in every year. After its last year, it is gone. */
     record Fund(List<Double> years, boolean exists) {
 
@@ -149,6 +172,17 @@ public class ThePlanesThatCameBack {
     static Dimensionless meanReturn(List<Fund> funds, boolean onlyExisting) {
         return Sample.ofNumbers(funds.stream().filter(fund -> fund.exists() || !onlyExisting)
                 .flatMap(fund -> fund.years().stream()).mapToDouble(Double::doubleValue).toArray()).mean();
+    }
+
+    /** What the 10 best funds that still exist made per year. */
+    static double tenBest(List<Fund> funds) {
+        return funds.stream().filter(Fund::exists).mapToDouble(Fund::perYear).map(made -> -made).sorted().limit(10)
+                .map(made -> -made).average().orElseThrow();
+    }
+
+    /** A good past changes nothing: a new year is 5% plus luck for every fund, also the best ones. The mean of many tries. */
+    static double nextYears(int funds, int years, Random random) {
+        return random.doubles(1000L * funds * years).map(_ -> 0.05 + 0.10 * random.nextGaussian()).average().orElseThrow();
     }
 
     /** For every year: what did the funds make, that still exist at the end? And what did all funds make that were open then? */
