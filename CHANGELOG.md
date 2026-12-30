@@ -18,6 +18,10 @@ Not released yet.
 - The exercises about statistics and networks have answers for the extra challenges now. Is the ring of the Elfstedentocht the shortest safe network of any shape? How much does armor on an engine help? And how many students must you ask in a school of 800?
 - A secret that everybody may see tells you about the largest numbers that people have cracked, in 2026.
 
+### Uses
+
+- JQuanta Common 0.7.0. The charts and animations work as before.
+
 ## 0.2.0 (29 December 2026)
 
 Seven exercises about color, six about statistics, six about networks, six about information, two about voting and fair shares, three about queues and the best choice, and the first types that only maths needs.

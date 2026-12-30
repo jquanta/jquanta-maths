@@ -45,7 +45,7 @@
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
         <maven.compiler.release>25</maven.compiler.release>
-        <jquanta-common.version>0.6.1</jquanta-common.version>
+        <jquanta-common.version>0.7.0</jquanta-common.version>
         <djunits.version>6.1.0</djunits.version>
         <commons-statistics.version>1.3</commons-statistics.version>
     </properties>
@@ -135,7 +135,7 @@
                     <plugin>
                         <groupId>org.apache.maven.plugins</groupId>
                         <artifactId>maven-source-plugin</artifactId>
-                        <version>3.3.1</version>
+                        <version>3.5.0</version>
                         <executions>
                             <execution>
                                 <id>jar-no-fork</id>
