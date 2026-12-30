@@ -11,6 +11,8 @@
 
 First draw a star on paper, in one go. Look at what your pen does: it goes straight ahead, it turns, it goes straight ahead again...
 
+**Guess first:** how far does it turn at each point? **36**, **72**, **108** or **144** degrees?
+
 ## Step 1: a turtle
 
 Imagine a small turtle on the paper, that pulls a pen behind it. It only knows where it is, and in which direction it looks. And it can do two things: walk forward, and turn left.
@@ -101,6 +103,8 @@ Now the star with five points. How far does the turtle turn at each point? Try i
 
 *Twice*. So it turns 2 × 360 = 720 degrees in total, in 5 parts. That's **144 degrees** for each point.
 
+Did you guess 36? That's the sharp corner *inside* a point. The turtle turns on the outside again, and 180 − 36 = 144.
+
 </details>
 
 Write a method that draws a star with any number of points, and any number of rounds.
@@ -172,10 +176,21 @@ Only 6 has no star that you can draw in one go. You know the star with six point
 
 </details>
 
+## How sure is this?
+
+- **Exact:** the angles, and the number of different stars. That's geometry, so it's true for every star, on paper and on Mars.
+- **Our choice:** the turtle, and lines with a length of 1.
+
+**Left out:**
+
+- **Rounding:** your computer can't write every number exactly. So your turtle doesn't come back at 0, but at something like 0.0000000000000001. You can't see that in a drawing, but `x == 0` can be `false`.
+- **Real robots:** their wheels slip, and they never turn exactly 144 degrees. In the extra challenges, you find out how much that matters.
+
 ## Extra challenges
 
 - **A spiral:** let each line be a bit longer than the one before, and turn 91 degrees each time. Then try 89, 119 and 144.
 - **A circle:** your turtle can't walk in a curve. Can you still draw a circle?
+- **A robot with a mistake:** a real robot draws your star with lines of 1 meter. But it always turns 1 degree too far: 145 degrees. How far from the start is it after 5 lines? And what do you see if it never stops?
 - **Your own drawing:** a house, your name, or a snowflake. Use a new name in `addPoint` for another color.
 
 <details>
@@ -183,14 +198,15 @@ Only 6 has no star that you can draw in one go. You know the star with six point
 
 - **A spiral:** with 90 degrees it would be a tidy square spiral. That one degree more makes the whole drawing turn slowly.
 - **A circle:** take 360 very small steps, and turn 1 degree each time. It's really a shape with 360 sides, but nobody sees that.
+- **A robot with a mistake:** it's 4.6 centimeters from the start, so the star doesn't close. If it goes on, it draws a beautiful star with 72 points! That's because 145/360 is the same as 29/72: 72 points in 29 rounds.
 
 </details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Stars like these:** [Star polygon](https://en.wikipedia.org/wiki/Star_polygon) on Wikipedia.
 - **The turtle:** [Turtle graphics](https://en.wikipedia.org/wiki/Turtle_graphics) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [When do you stop looking?](../6_when_do_you_stop_looking/when_do_you_stop_looking.md)

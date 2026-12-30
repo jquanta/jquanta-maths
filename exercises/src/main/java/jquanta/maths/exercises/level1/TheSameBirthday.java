@@ -36,6 +36,10 @@ public class TheSameBirthday {
 
         // When everything works: remove the // in front of the next line
         // drawChart(random);
+
+        // Step 7: remove the // in front of these lines
+        // drawBirths().show();
+        // System.out.println("The birthday of a random baby: " + randomRealBirthday(random));
     }
 
     /**
@@ -74,6 +78,13 @@ public class TheSameBirthday {
     }
 
     /**
+     * Step 7: chooses a random baby out of all babies in Births.UNITED_STATES, and gives back its birthday.
+     */
+    static MonthDay randomRealBirthday(Random random) {
+        return null; // TODO
+    }
+
+    /**
      * Draws both chances for groups of 1 to 80 people. This method is finished already.
      */
     static void drawChart(Random random) {
@@ -85,5 +96,22 @@ public class TheSameBirthday {
             chart.addPoint("One of them has your birthday", people, 100 * sameAsYou(people).value());
         }
         chart.show();
+    }
+
+    /**
+     * Draws how many babies were born on every day of the year. This method is finished already.
+     */
+    static SimpleChart drawBirths() {
+        SimpleChart chart = new SimpleChart("Babies born in the United States, 2000 to 2014");
+        chart.setXAxis("Day of the year (1 is 1 January)");
+        chart.setYAxis("Babies per day");
+        int day = 1;
+        for (Births births : Births.UNITED_STATES) {
+            // 29 February was there only 4 times in these 15 years, so it can't be compared with the others
+            if (!births.day().equals(MonthDay.of(2, 29))) {
+                chart.addPoint("Average of 15 years", day++, births.babies() / 15.0);
+            }
+        }
+        return chart;
     }
 }

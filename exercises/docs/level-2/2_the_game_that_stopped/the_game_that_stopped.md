@@ -11,7 +11,7 @@
 
 This question is more than 500 years old. Smart people gave very different answers. Christiaan Huygens wrote a book about questions like this one.
 
-Guess first: how many of the 64 coins are yours?
+**Guess first:** how many of the 64 coins are fair for you: **32**, **43**, **48** or **all 64**?
 
 ## Step 1: how was it solved before?
 
@@ -213,6 +213,17 @@ The longer the game, the less that first point is worth. With Pacioli, you would
 
 In 1657, Huygens used this idea as the start of his book: a game is worth as much as the *fair share* of what you can still get. Today we call that the *expected value*. Insurance companies use it every day, to decide how much you must pay.
 
+## How sure is this?
+
+- **From real sources:** Pacioli, Tartaglia, Pascal, Fermat and Huygens.
+- **Our choice:** the 64 coins, a game until 3 points, and the dinner.
+
+**Left out:**
+
+- **Somebody plays better.** With a coin, you both have the same chance for every point. In a game like tennis, that's different. At 2–1, your share is 75% if you are equally good. But if you win only 45% of the points it's 70%, and if you win 60% of them it's 84%.
+
+The 48 coins are exact, *if* you agree that only the future counts. That's a choice, and maths can't make it for you. You could also give the coins back, 32 each, because nobody won. But everybody should agree on it before the game starts!
+
 ## Extra challenges
 
 - **An unfair coin:** it gives heads only 1 out of 3 times. How large is your share at 2–1 now?
@@ -226,12 +237,11 @@ In 1657, Huygens used this idea as the start of his book: a game is worth as muc
 
 </details>
 
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
 ## Where this comes from
 
 - **The history:** [Problem of points](https://en.wikipedia.org/wiki/Problem_of_points) on Wikipedia.
 - **The book:** [Christiaan Huygens](https://en.wikipedia.org/wiki/Christiaan_Huygens) on Wikipedia.
-- **Our choice:** the 64 coins, the coin, and the dinner.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Is the test right?](../3_is_the_test_right/is_the_test_right.md)

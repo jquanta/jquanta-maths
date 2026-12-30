@@ -9,16 +9,18 @@
 - **Java:** your own type that can calculate
 - **You get:** an empty file
 
+**Guess first:** you start with 0, and let Java add 0.1 ten times. Is the result **less** than 1, **exactly** 1, or **more** than 1?
+
 ## Step 1: is it broken?
 
 Work in `exercises/src/main/java/jquanta/maths/exercises/level1/ExactNumbers.java`. Print `0.1 + 0.2`.
 
-Then start with 0, and add 0.1 ten times. Is the result equal to 1? Let Java check it, with `sum == 1`.
+Then start with 0, and add 0.1 ten times. Was your guess right? Let Java check it as well, with `sum == 1`.
 
 <details>
 <summary>The answer</summary>
 
-`0.1 + 0.2` gives 0.30000000000000004. Ten times 0.1 gives 0.9999999999999999. So no, it's not equal to 1!
+`0.1 + 0.2` gives 0.30000000000000004. Ten times 0.1 gives 0.9999999999999999. So it's a tiny bit **less** than 1! The first sum was too large, and this one is too small.
 
 </details>
 
@@ -211,12 +213,67 @@ Now your program stops at 1/44, with the message *long overflow*. It still can't
 
 </details>
 
+## Step 7: the points that disappeared
+
+This really happened. In 1982, the stock exchange of Vancouver started a new *index*. That's one number that tells if all prices together go up or down. It began at 1000 points.
+
+About 3000 times per day, the index changed a little bit. After each change, the computer kept only three decimals, and threw the rest away. So 1000.4567 became 1000.456. Who cares about such a small piece?
+
+How much do you lose with one change, on average? And in one day?
+
+<details>
+<summary>The answer</summary>
+
+You lose something between 0 and 0.001. So on average it's 0.0005. Times 3000, that's **1.5 points per day**. And it always goes down, never up!
+
+</details>
+
+The index ran like this until November 1983. That's about 475 days on which people could buy and sell. Play it yourself. Each change is a random number between −0.05 and 0.05. Keep two indexes, with the same changes: one with all decimals, and one that throws the rest away. How far apart are they in the end?
+
+<details>
+<summary>Hint: throw the rest away</summary>
+
+`Math.floor` makes a whole number out of a `double`, and throws the rest away. To keep three decimals, first multiply by 1000:
+
+```java
+index = Math.floor((index + change) * 1000) / 1000;
+```
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+About **710 points** apart, and they started at 1000!
+
+The real mistake was almost as large. One Friday, the index was at 524.811. That weekend, they repaired it, and it became 1098.892. So 574 points had disappeared. That's less than ours, so on most days there were probably fewer than 3000 changes.
+
+</details>
+
+How can you repair it, and still keep only three decimals?
+
+<details>
+<summary>The answer</summary>
+
+*Round* it: 1000.4567 becomes 1000.457. Use `Math.round` in place of `Math.floor`. Now you are sometimes too high and sometimes too low, and that evens out. After 475 days, the mistake is less than 2 points, and usually less than 1.
+
+</details>
+
 ## So which one should you use?
 
 - **Something that you measure**, such as a length or a temperature: a `double`. You never measure with 16 digits, so you don't notice the mistake.
 - **Something that you count or share**, such as money: an exact type. A bank doesn't want to lose a cent.
 
-Small mistakes can become big ones. In 1982, the stock exchange of Vancouver started a new index, at 1000 points. After each change, the computer threw away everything behind the third decimal. That happened about 3000 times per day. In November 1983, the index was at 524.811. Then they corrected it, and it became 1098.892!
+## How sure is this?
+
+- **From real sources:** the camels are an old puzzle. The 3000 changes per day and the two numbers of the index are real.
+- **Our choice:** the 475 days are our own estimate, and the size of the changes too. That size hardly matters for the points that you lose.
+
+**Left out:**
+
+- **How the index really worked:** it was calculated from the prices of many companies. We only added random changes.
+
+What Java does with 0.1 is not random at all: you get exactly the same digits on every computer. And don't be too afraid of a `double`. If you add 0.1 a million times, you get 100000.0000013. That's good enough for almost everything.
 
 ## Extra challenges
 
@@ -233,12 +290,12 @@ Small mistakes can become big ones. In 1982, the stock exchange of Vancouver sta
 
 </details>
 
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
 ## Where this comes from
 
 - **The camels:** the [17-animal inheritance puzzle](https://en.wikipedia.org/wiki/17-animal_inheritance_puzzle) on Wikipedia.
 - **The index:** the [Vancouver Stock Exchange](https://en.wikipedia.org/wiki/Vancouver_Stock_Exchange) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 The library, JQuanta Common, has a `Fraction` as well: `jquanta.common.Fraction`. Compare it with yours. It can go a bit further, because it looks for the *smallest* denominator that fits both. In level 2, you can use it.
 

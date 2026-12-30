@@ -11,6 +11,8 @@
 
 The square has sides of 2, and the circle just fits inside. So its radius is 1, and its area is π × 1 × 1 = π. How can you find that area, if you only throw dots? Think about it first.
 
+**Guess first:** after a while, you throw 100 times more dots. How much better does your answer get: **100 times**, **10 times**, **twice**, or **not at all**?
+
 ## Step 1: dots in a square
 
 Make a type `Point`, with a method that makes a random one in the square. Put the middle of the square at 0, 0. Between which numbers are x and y then?
@@ -154,13 +156,25 @@ In 1654, Christiaan Huygens proved that the inside one gets closer to the circle
 
 Don't take the middle of the two. Let the inside one count twice:
 
-(2 × 3.1410320 + 3.1427146) ÷ 3 = 3.1415928
+(2 × 3.14103195 + 3.14271460) ÷ 3 = 3.1415928
 
 The real one is 3.1415927. Only the last digit is wrong!
 
 So 4 small steps and a good idea give you a much better answer than a million dots.
 
 </details>
+
+## How sure is this?
+
+- **Exact:** the borders of Archimedes. The real π is always between them.
+- **From real sources:** what Archimedes and Huygens found.
+- **Our choice:** the heart, and the number of dots.
+
+**Left out:**
+
+- **Real luck:** your computer doesn't throw anything. It calculates its random numbers, with a trick that looks like luck. For this exercise, that's good enough.
+
+With dots, you are never sure. A million dots give you two or three good digits. And ten digits? If you throw 100 million dots every second, you have to wait about **54,000 years**.
 
 ## Extra challenges
 
@@ -175,11 +189,11 @@ So 4 small steps and a good idea give you a much better answer than a million do
 
 </details>
 
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
 ## Where this comes from
 
 - **Archimedes and Huygens:** [Approximations of π](https://en.wikipedia.org/wiki/Approximations_of_%CF%80) on Wikipedia.
 - **The method:** [Monte Carlo method](https://en.wikipedia.org/wiki/Monte_Carlo_method) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Shuffle the cards](../5_shuffle_the_cards/shuffle_the_cards.md)

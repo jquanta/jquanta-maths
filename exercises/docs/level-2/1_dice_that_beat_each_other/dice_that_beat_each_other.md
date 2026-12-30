@@ -17,7 +17,9 @@ These are the numbers on the six sides:
 | Blue | 1, 1, 6, 6, 8, 8 |
 | Green | 3, 3, 5, 5, 7, 7 |
 
-Add up the sides: it's 30 for each die. So on average, they all roll a 5. Guess first: is one of them the best? And would you like to choose first, or after your friend?
+Add up the sides: it's 30 for each die. So on average, they all roll a 5.
+
+**Guess first:** which one is the best: **red**, **blue**, **green**, or **none** of them? And would you like to choose first, or after your friend?
 
 ## Step 1: a die is not a list
 
@@ -106,7 +108,7 @@ Then you sort with `list.sort(weakToStrong)`, and `list.getLast()` is the best. 
 
 Java gives you an answer, without any warning. But it only depends on the order of your list, so it means nothing! Java believes you when you say that your dice can be sorted. That's your own responsibility.
 
-So ask yourself first: *is there really an order?* For a length or an age, there is. For dice like these, or for football teams, there isn't.
+So ask yourself first: *is there really an order?* For a length or an age, there is. For dice like these, there isn't. And for teams in a sport, you can't be sure: A can win from B, B from C, and C from A.
 
 </details>
 
@@ -153,6 +155,17 @@ Red against blue has turned around! Blue now beats both others, so the circle is
 
 Take three normal dice and some stickers. Let somebody else choose first, and be very polite about it. Play 25 rolls.
 
+## How sure is this?
+
+- **Exact:** all chances in steps 2, 3 and 6. You counted every case, so there is no luck in them.
+- **Our choice:** the numbers on the three dice. There are many other sets that go around in a circle.
+
+**Left out:**
+
+- **Real dice:** a die with stickers is never perfect. One side can come up a bit more often.
+
+And a chance is not a promise. If you have the better die and roll 25 times, you still lose in 29% of the games. To win *most* rolls with a chance of 95%, you need 219 of them. So don't be sad if the trick fails the first time.
+
 ## Extra challenges
 
 - **Four dice:** Bradley Efron made four dice: A has 4, 4, 4, 4, 0, 0, B has only threes, C has 6, 6, 2, 2, 2, 2, and D has 5, 5, 5, 1, 1, 1. Who beats whom, and how often?
@@ -166,10 +179,10 @@ Take three normal dice and some stickers. Let somebody else choose first, and be
 
 </details>
 
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
 ## Where this comes from
 
 - **Dice like these, and the four of Efron:** [Intransitive dice](https://en.wikipedia.org/wiki/Intransitive_dice) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [The game that stopped](../2_the_game_that_stopped/the_game_that_stopped.md)

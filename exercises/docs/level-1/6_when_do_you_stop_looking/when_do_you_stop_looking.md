@@ -11,7 +11,9 @@
 
 You want to rent a room in a city where everybody is looking for one. You can visit twenty. But if you don't say yes at once, somebody else takes it. And if you do say yes, you never see the others.
 
-If you say yes too early, a better room probably comes later. If you wait too long, the best one is gone. And you only want the very best! Guess first: how large is your chance, if you are smart about it?
+If you say yes too early, a better room probably comes later. If you wait too long, the best one is gone. And you only want the very best!
+
+**Guess first:** how large is your chance to get the best room, if you are smart about it? About **5%**, **15%**, **40%** or **80%**?
 
 ## Step 1: a room that keeps a secret
 
@@ -203,32 +205,41 @@ So the famous 37% is only right if nothing but the very best is good enough. If 
 ## In real life
 
 - **Too soon:** scientists have let people play this game many times. They often stopped too early. But if they were happy with a good one, maybe that wasn't so silly!
-- **Kepler:** the astronomer Johannes Kepler looked for a wife from 1611 to 1613, and considered eleven women.
+- **Kepler:** the astronomer Johannes Kepler looked for a wife from 1611 to 1613, and thought about eleven women before he chose.
 - **Another name:** in books, you find it as the *secretary problem*. Then somebody looks for the best person for a job. The first name was the *fiancée problem*.
+
+## How sure is this?
+
+- **From real sources:** the puzzle, Kepler, and the people who stop too soon.
+- **Our choice:** the twenty rooms, and that you must take the last one if you said no to all others.
+
+The chances are exact, but the puzzle is stricter than life.
+
+**Left out:**
+
+- **You don't know how many rooms there are.** Does that matter? Suppose that you skip 7, but there are only 10 rooms. Then your chance is 27%, and it could be 40%. With 40 rooms it's 32%, and it could be 38%. So a wrong guess costs you something, but your plan still works.
+- **You know something already:** what a room costs, and what is normal in your city. Then you don't need to skip so many.
+- **The order isn't always random.** Perhaps the best rooms are gone first.
 
 ## Extra challenges
 
 - **Two rooms:** what is your chance if there are only two? Does it matter what you do?
 - **One of the best three:** you are happy with place 1, 2 or 3. How many of the 20 rooms do you only look at now?
-- **You may go back:** somebody else takes a room only half of the time. So you may ask for the best room that you saw, but with a chance of 50% it's gone. Does that change your plan?
+- **You may go back:** no better room came, so you go back to the best one that you saw. With a chance of 50%, it's still free. How many rooms do you only look at now?
 
 <details>
 <summary>Some answers</summary>
 
 - **Two rooms:** always 50%. The first room tells you nothing about the second one.
 - **One of the best three:** 5 rooms, and then it works in 65% of all tries.
+- **You may go back:** 12 rooms, and then you get the best one in 62% of all tries. It's not so bad anymore if the best one is among the first rooms, so you can look around for longer.
 
 </details>
 
-## How sure is this?
-
-The answer is exact, but the puzzle is stricter than life. Here, you know how many rooms there are, they come in a completely random order, and you can only compare them. In real life, you know something already: what a room costs, and what is normal in your city. If you know that, you don't need to skip so many.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The puzzle, its history, and people who stop too soon:** [Secretary problem](https://en.wikipedia.org/wiki/Secretary_problem) on Wikipedia. It became famous in 1960, when Martin Gardner wrote about it in Scientific American.
-- **Our choice:** the twenty rooms.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Dice that beat each other](../../level-2/1_dice_that_beat_each_other/dice_that_beat_each_other.md), the first exercise of level 2.

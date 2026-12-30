@@ -9,6 +9,8 @@
 - **Java:** `char`, loops, and types that keep a secret
 - **You get:** an empty file
 
+**Guess first:** Caesar moved all letters by the same number. You can also mix up the whole alphabet. Then there are so many keys that a fast computer needs billions of years to try them all. Who can still read your secret: **nobody**, only a **very fast computer**, or **you, with a pencil**?
+
 At the end, you can read this, and your computer does all the work:
 
 ```text
@@ -214,11 +216,50 @@ Try it with a message of your own, such as `A ZOO IN TOKYO HAS SIX LIONS` with k
 <details>
 <summary>The answer</summary>
 
-There is no E in it at all, so your computer guesses the wrong key: 17. Counting works only if the text is long enough. So short secrets are safer than long ones!
+There is no E in it at all, so your computer guesses the wrong key: 17. Counting works only if the text is long enough.
 
 </details>
 
-## Step 6: more keys
+## Step 6: how long must it be?
+
+So when is a secret long enough? Test it! You need a long English text for that. There is one in this project: the Universal Declaration of Human Rights, with 8675 letters. This gives you a random piece of it:
+
+```java
+String all = Text.ENGLISH.letters().replace(" ", "");
+int start = random.nextInt(all.length() - length);
+String piece = all.substring(start, start + length);
+```
+
+You need `import jquanta.maths.exercises.information.Text;`.
+
+Encrypt 10,000 random pieces with a random key. How often does your computer find the right letter for the E? Try pieces of 10, 20, 50, 100, 200 and 500 letters. Guess first: how good is it with 100 letters?
+
+<details>
+<summary>Hint: does your program stop?</summary>
+
+If the most common letter is an E, `guessKey` makes a key 0, and your type refuses that. So don't guess the key. Compare the letters: is `mostCommonLetter(secret)` the same as `move('E', key)`?
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+| Letters | Right, about |
+|---|---|
+| 10 | 25% |
+| 20 | 32% |
+| 50 | 47% |
+| 100 | 59% |
+| 200 | 72% |
+| 500 | 88% |
+
+Even with 100 letters, it goes wrong in 4 out of 10 times! The E is the most common letter, but it's only 12% of all letters. In a short piece, a T or an O can win by luck.
+
+So a short secret is safer against *this* trick. But a cleverer trick needs far fewer letters. You find it in the extra challenges.
+
+</details>
+
+## Step 7: more keys
 
 You don't have to move all letters by the same number. You can also mix up the whole alphabet: the A becomes a Q, the B becomes an F, and so on. How many different keys are there then?
 
@@ -236,14 +277,27 @@ For the A, you can choose from 26 letters. For the B there are 25 left, then 24,
 
 There are 26 × 25 × 24 × ... × 1 keys, which is a 4 with 26 zeros. Trying them all takes almost 13 billion years.
 
-So is it safe? No! The E is still the most common letter, whatever you call it. And after "T" and "H" there is often an "E". With paper, a pencil and some patience, you can break it in an evening.
+So is it safe? No! The E is still the most common letter, whatever you call it. And after "T" and "H" there is often an "E". So all you need is paper, a pencil and some patience. Newspapers even print secrets like this as a puzzle!
 
 A huge number of keys is not enough. There must be no pattern left either. Modern codes, such as the one for your chat messages, are made to look completely random.
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** the key of Caesar, the book of Al-Kindi, and the long English text.
+- **Our choice:** the secret notes, and a computer that tries a billion keys per second.
+
+**Left out:**
+
+- **Other texts:** in a chat with your friends, people use other words than in a declaration. So your numbers in step 6 will be a bit different there.
+- **The spaces:** we left them in our secrets. That makes it easier, because a word of one letter is probably an A or an I. Real spies took them out.
+
+The secrets on this page are only for fun. Never use them for something that must stay secret: your own program just showed how fast they break.
+
 ## Extra challenges
 
+- **Use all letters:** give each letter points: as many as its number in the long text. An E gets more than 1000 points, and a Z almost nothing. Now try all 25 keys, and add up the points of the text that comes out. The key with the most points wins. How many letters do you need now?
 - **Twice as safe?** Encrypt a message with key 3, and then the result with key 5. Is it harder to break now?
 - **Your own language:** what is the most common letter in a long text in another language? Count it!
 - **Change the key all the time:** use a word as the key. The B is one place after the A, so it's key 1. With the word BED, the first letter moves 1 place, the second 4, the third 3, the fourth 1 again, and so on. Why does counting letters not work anymore?
@@ -251,19 +305,22 @@ A huge number of keys is not enough. There must be no pattern left either. Moder
 <details>
 <summary>The answers</summary>
 
+- **Use all letters:** with 10 letters, you find the right key in 81% of all tries, and with 20 letters in 98%. An E can be missing, but all other letters give you a hint as well. Try it with the zoo in Tokyo: now your computer finds key 7!
 - **Twice as safe?** No, it's the same as key 8. (And with 3 and 23, you get your message back!)
 - **Your own language:** in Dutch, German and French it's the E as well.
-- **Change the key all the time:** the same letter becomes another letter each time. So the E is hidden in different places. It took about 300 years before somebody could break this one.
+- **Change the key all the time:** the same letter becomes another letter each time. So the E is hidden in different places. It took about 300 years before somebody wrote down how you can break this one.
 
 </details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Caesar and his key of 3:** the [Caesar cipher](https://en.wikipedia.org/wiki/Caesar_cipher) on Wikipedia.
 - **Al-Kindi:** [Frequency analysis](https://en.wikipedia.org/wiki/Frequency_analysis) on Wikipedia.
 - **The most common letters:** [Letter frequency](https://en.wikipedia.org/wiki/Letter_frequency) on Wikipedia.
+- **Secrets as a puzzle:** [Cryptogram](https://en.wikipedia.org/wiki/Cryptogram) on Wikipedia.
+- **The long text:** the [Universal Declaration of Human Rights](https://www.un.org/en/about-us/universal-declaration-of-human-rights) of the United Nations.
 - **A word as the key:** the [Vigenère cipher](https://en.wikipedia.org/wiki/Vigen%C3%A8re_cipher) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Draw a star](../5_draw_a_star/draw_a_star.md)
