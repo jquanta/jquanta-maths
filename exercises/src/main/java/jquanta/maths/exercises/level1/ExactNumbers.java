@@ -1,5 +1,7 @@
 package jquanta.maths.exercises.level1;
 
+import java.util.Random;
+
 /**
  * Solution: 0.1 + 0.2 is not 0.3, says Java. Can you make numbers that are always right?
  *
@@ -83,6 +85,26 @@ public class ExactNumbers {
         } catch (ArithmeticException e) {
             System.out.println("And then + 1/44: " + e.getMessage());
         }
+
+        System.out.println("Index after 475 days: " + playStockExchange(475, new Random()));
+    }
+
+    /** The same index three times: with all decimals, with the rest thrown away, and with the rest rounded. */
+    record Index(double exact, double thrownAway, double rounded) {
+    }
+
+    /** Every change is a random number between -0.05 and 0.05. After each one, only three decimals are kept. */
+    static Index playStockExchange(int days, Random random) {
+        double exact = 1000;
+        double thrownAway = 1000;
+        double rounded = 1000;
+        for (int i = 0; i < 3000 * days; i++) {
+            double change = 0.1 * (random.nextDouble() - 0.5);
+            exact = exact + change;
+            thrownAway = Math.floor((thrownAway + change) * 1000) / 1000;
+            rounded = Math.round((rounded + change) * 1000) / 1000.0;
+        }
+        return new Index(exact, thrownAway, rounded);
     }
 
     static double tenTimes(double number) {

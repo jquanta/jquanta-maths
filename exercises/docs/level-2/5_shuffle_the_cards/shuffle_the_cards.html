@@ -171,8 +171,11 @@ order?</strong></p>
 <li><strong>You get:</strong> an empty file</li>
 </ul>
 <p>This is called a <em>riffle shuffle</em>: you cut the cards into two
-halves, and let them fall into each other. Guess first: how often must
-you do that, until the order is really random?</p>
+halves, and let them fall into each other.</p>
+<p><strong>Guess first:</strong> how often must you do that, until the
+order is really random? <strong>2</strong>, <strong>3</strong>,
+<strong>7</strong>, <strong>20</strong> or <strong>100</strong>
+times?</p>
 <h2 id="step-1-cards-that-cant-get-lost">Step 1: cards that can&#39;t get
 lost</h2>
 <p>Make a type for a card, with an <code>enum</code> for the suits and
@@ -341,10 +344,104 @@ times. Does your table agree?</p>
 
 <p>It fits well: after seven times, you are close to the 1 of a random
 deck. But it&#39;s not a proof. Your program only looks at neighbors, and
-there could be another pattern that you don&#39;t see.</p>
+there could be another pattern that you don&#39;t see. Let&#39;s look for
+one!</p>
 </details>
 
-<h2 id="step-6-a-mistake-that-looks-right">Step 6: a mistake that looks
+<h2 id="step-6-a-better-detective">Step 6: a better detective</h2>
+<p>After five shuffles, only 2 pairs are together. That looks good. But
+here is a better detective.</p>
+<p>Take the shuffled cards, and look for the <em>old</em> order: first
+the ace of clubs, then the 2 of clubs, the 3 of clubs, and so on. Go
+through the cards from top to bottom. Is the next one above the card
+that you just found? Then start again at the top. That&#39;s a new
+<em>round</em>.</p>
+<p>With six cards in the order 1, 4, 2, 5, 3, 6, you need two rounds. In
+the first you find 1, 2 and 3, and in the second 4, 5 and 6.</p>
+<p>A new deck needs only one round. How many do you need after one
+shuffle? And after two? Think first. Then write a method
+<code>rounds</code>, and make the same table as in step 5.</p>
+<details>
+<summary>Hint: think of your two hands</summary>
+
+<p>After one shuffle, the cards of your left hand are still in the old
+order, with other cards in between. The same is true for your right
+hand. So you need one round for each hand.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th>Shuffles</th>
+<th>Rounds</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>1</td>
+<td>2.0</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4.0</td>
+</tr>
+<tr>
+<td>3</td>
+<td>7.9</td>
+</tr>
+<tr>
+<td>4</td>
+<td>14.1</td>
+</tr>
+<tr>
+<td>5</td>
+<td>19.6</td>
+</tr>
+<tr>
+<td>6</td>
+<td>23.0</td>
+</tr>
+<tr>
+<td>7</td>
+<td>24.7</td>
+</tr>
+<tr>
+<td>10</td>
+<td>26.3</td>
+</tr>
+<tr>
+<td>Really random</td>
+<td>26.5</td>
+</tr>
+</tbody>
+</table>
+<p>After five shuffles, this detective still sees a big difference: 19.6
+and not 26.5. After seven, there is only a little bit left.</p>
+</details>
+
+<p>Each shuffle can at most <em>double</em> the number of rounds. So
+after five shuffles, how many can there be at most? And how many rounds
+does a deck need that is exactly upside down? What does that tell
+you?</p>
+<details>
+<summary>The answer</summary>
+
+<p>At most 2 × 2 × 2 × 2 × 2 = <strong>32</strong> rounds. But upside
+down, every card needs its own round: <strong>52</strong>! So you can
+shuffle five times as often as you like, but that order never comes. And
+neither does any other order with more than 32 rounds.</p>
+<p>If the cards are really mixed, <em>every</em> order must be possible.
+So now you have a proof: five shuffles are not enough.</p>
+</details>
+
+<h2 id="step-7-a-mistake-that-looks-right">Step 7: a mistake that looks
 right</h2>
 <p>You can also write your own version of
 <code>Collections.shuffle</code>. This looks like a good idea: go
@@ -393,6 +490,25 @@ each order. This is called the <em>Fisher–Yates shuffle</em>, and
 <code>Collections.shuffle</code> works in the same way.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>From real sources:</strong> the rules for a person, and the
+advice to shuffle seven times. Scientists tested the rules with real
+people, and they fit well.</li>
+<li><strong>Exact:</strong> the perfect shuffles, the number of orders,
+and the proof with the 32 rounds.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>You:</strong> perhaps you drop the cards in larger groups.
+Then you need more shuffles.</li>
+<li><strong>Your game:</strong> it doesn&#39;t always matter if there is a
+bit of the old order left. For many games, four shuffles are
+enough.</li>
+</ul>
+<p>There is no moment when the cards are suddenly mixed. Each shuffle
+makes the old order harder to see. After seven, you can hardly see it
+anymore, and that&#39;s what &quot;enough&quot; means here.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Real cards:</strong> shuffle new cards three times, and look
@@ -410,19 +526,20 @@ our rules, so your number will be different.</li>
 </ul>
 </details>
 
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The seven times:</strong> <a href="https://en.wikipedia.org/wiki/Shuffling">Shuffling</a> on
 Wikipedia.</li>
 <li><strong>The rules for a person:</strong> <a href="https://en.wikipedia.org/wiki/Gilbert%E2%80%93Shannon%E2%80%93Reeds_model">Gilbert–Shannon–Reeds
-model</a> on Wikipedia.</li>
+model</a> on Wikipedia. In 1992, Dave Bayer and Persi Diaconis <a href="https://doi.org/10.1214/aoap/1177005705">found the exact
+chance</a> of every order, after any number of shuffles like these.</li>
 <li><strong>The perfect shuffle:</strong> <a href="https://en.wikipedia.org/wiki/Faro_shuffle">Faro shuffle</a> on
 Wikipedia.</li>
 <li><strong>The fair one:</strong> <a href="https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle">Fisher–Yates
 shuffle</a> on Wikipedia.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../6_how_many_teeth/how_many_teeth.html">How many teeth?</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>

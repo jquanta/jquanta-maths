@@ -169,17 +169,21 @@ can you make numbers that are always right?</strong></p>
 <li><strong>Java:</strong> your own type that can calculate</li>
 <li><strong>You get:</strong> an empty file</li>
 </ul>
+<p><strong>Guess first:</strong> you start with 0, and let Java add 0.1
+ten times. Is the result <strong>less</strong> than 1,
+<strong>exactly</strong> 1, or <strong>more</strong> than 1?</p>
 <h2 id="step-1-is-it-broken">Step 1: is it broken?</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/maths/exercises/level1/ExactNumbers.java</code>.
 Print <code>0.1 + 0.2</code>.</p>
-<p>Then start with 0, and add 0.1 ten times. Is the result equal to 1?
-Let Java check it, with <code>sum == 1</code>.</p>
+<p>Then start with 0, and add 0.1 ten times. Was your guess right? Let
+Java check it as well, with <code>sum == 1</code>.</p>
 <details>
 <summary>The answer</summary>
 
 <p><code>0.1 + 0.2</code> gives 0.30000000000000004. Ten times 0.1 gives
-0.9999999999999999. So no, it&#39;s not equal to 1!</p>
+0.9999999999999999. So it&#39;s a tiny bit <strong>less</strong> than 1! The
+first sum was too large, and this one is too small.</p>
 </details>
 
 <p>Your computer is not broken. Try to write 1/3 as a decimal number:
@@ -358,6 +362,58 @@ type should stop instead. Java has methods that check this for you:
 overflow</em>. It still can&#39;t do it, but at least it&#39;s honest.</p>
 </details>
 
+<h2 id="step-7-the-points-that-disappeared">Step 7: the points that
+disappeared</h2>
+<p>This really happened. In 1982, the stock exchange of Vancouver
+started a new <em>index</em>. That&#39;s one number that tells if all prices
+together go up or down. It began at 1000 points.</p>
+<p>About 3000 times per day, the index changed a little bit. After each
+change, the computer kept only three decimals, and threw the rest away.
+So 1000.4567 became 1000.456. Who cares about such a small piece?</p>
+<p>How much do you lose with one change, on average? And in one day?</p>
+<details>
+<summary>The answer</summary>
+
+<p>You lose something between 0 and 0.001. So on average it&#39;s 0.0005.
+Times 3000, that&#39;s <strong>1.5 points per day</strong>. And it always
+goes down, never up!</p>
+</details>
+
+<p>The index ran like this until November 1983. That&#39;s about 475 days on
+which people could buy and sell. Play it yourself. Each change is a
+random number between −0.05 and 0.05. Keep two indexes, with the same
+changes: one with all decimals, and one that throws the rest away. How
+far apart are they in the end?</p>
+<details>
+<summary>Hint: throw the rest away</summary>
+
+<p><code>Math.floor</code> makes a whole number out of a
+<code>double</code>, and throws the rest away. To keep three decimals,
+first multiply by 1000:</p>
+<div class="sourceCode" id="cb10"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>index <span class="op">=</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">floor</span><span class="op">((</span>index <span class="op">+</span> change<span class="op">)</span> <span class="op">*</span> <span class="dv">1000</span><span class="op">)</span> <span class="op">/</span> <span class="dv">1000</span><span class="op">;</span></span></code></pre></div>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<p>About <strong>710 points</strong> apart, and they started at
+1000!</p>
+<p>The real mistake was almost as large. One Friday, the index was at
+524.811. That weekend, they repaired it, and it became 1098.892. So 574
+points had disappeared. That&#39;s less than ours, so on most days there
+were probably fewer than 3000 changes.</p>
+</details>
+
+<p>How can you repair it, and still keep only three decimals?</p>
+<details>
+<summary>The answer</summary>
+
+<p><em>Round</em> it: 1000.4567 becomes 1000.457. Use
+<code>Math.round</code> in place of <code>Math.floor</code>. Now you are
+sometimes too high and sometimes too low, and that evens out. After 475
+days, the mistake is less than 2 points, and usually less than 1.</p>
+</details>
+
 <h2 id="so-which-one-should-you-use">So which one should you use?</h2>
 <ul>
 <li><strong>Something that you measure</strong>, such as a length or a
@@ -366,11 +422,23 @@ you don&#39;t notice the mistake.</li>
 <li><strong>Something that you count or share</strong>, such as money:
 an exact type. A bank doesn&#39;t want to lose a cent.</li>
 </ul>
-<p>Small mistakes can become big ones. In 1982, the stock exchange of
-Vancouver started a new index, at 1000 points. After each change, the
-computer threw away everything behind the third decimal. That happened
-about 3000 times per day. In November 1983, the index was at 524.811.
-Then they corrected it, and it became 1098.892!</p>
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>From real sources:</strong> the camels are an old puzzle.
+The 3000 changes per day and the two numbers of the index are real.</li>
+<li><strong>Our choice:</strong> the 475 days are our own estimate, and
+the size of the changes too. That size hardly matters for the points
+that you lose.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>How the index really worked:</strong> it was calculated from
+the prices of many companies. We only added random changes.</li>
+</ul>
+<p>What Java does with 0.1 is not random at all: you get exactly the
+same digits on every computer. And don&#39;t be too afraid of a
+<code>double</code>. If you add 0.1 a million times, you get
+100000.0000013. That&#39;s good enough for almost everything.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Times:</strong> add a method <code>times</code>, and let
@@ -398,6 +466,8 @@ the largest one that fits each time.</li>
 </ul>
 </details>
 
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The camels:</strong> the <a href="https://en.wikipedia.org/wiki/17-animal_inheritance_puzzle">17-animal
@@ -405,8 +475,6 @@ inheritance puzzle</a> on Wikipedia.</li>
 <li><strong>The index:</strong> the <a href="https://en.wikipedia.org/wiki/Vancouver_Stock_Exchange">Vancouver
 Stock Exchange</a> on Wikipedia.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p>The library, JQuanta Common, has a <code>Fraction</code> as well:
 <code>jquanta.common.Fraction</code>. Compare it with yours. It can go a
 bit further, because it looks for the <em>smallest</em> denominator that

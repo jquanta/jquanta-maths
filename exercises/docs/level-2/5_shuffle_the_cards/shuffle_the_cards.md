@@ -9,7 +9,9 @@
 - **Java:** enums, and a type that can't lose a card
 - **You get:** an empty file
 
-This is called a *riffle shuffle*: you cut the cards into two halves, and let them fall into each other. Guess first: how often must you do that, until the order is really random?
+This is called a *riffle shuffle*: you cut the cards into two halves, and let them fall into each other.
+
+**Guess first:** how often must you do that, until the order is really random? **2**, **3**, **7**, **20** or **100** times?
 
 ## Step 1: cards that can't get lost
 
@@ -137,11 +139,59 @@ Mathematicians looked at this in a much stricter way, with the same rules for th
 <details>
 <summary>The answer</summary>
 
-It fits well: after seven times, you are close to the 1 of a random deck. But it's not a proof. Your program only looks at neighbors, and there could be another pattern that you don't see.
+It fits well: after seven times, you are close to the 1 of a random deck. But it's not a proof. Your program only looks at neighbors, and there could be another pattern that you don't see. Let's look for one!
 
 </details>
 
-## Step 6: a mistake that looks right
+## Step 6: a better detective
+
+After five shuffles, only 2 pairs are together. That looks good. But here is a better detective.
+
+Take the shuffled cards, and look for the *old* order: first the ace of clubs, then the 2 of clubs, the 3 of clubs, and so on. Go through the cards from top to bottom. Is the next one above the card that you just found? Then start again at the top. That's a new *round*.
+
+With six cards in the order 1, 4, 2, 5, 3, 6, you need two rounds. In the first you find 1, 2 and 3, and in the second 4, 5 and 6.
+
+A new deck needs only one round. How many do you need after one shuffle? And after two? Think first. Then write a method `rounds`, and make the same table as in step 5.
+
+<details>
+<summary>Hint: think of your two hands</summary>
+
+After one shuffle, the cards of your left hand are still in the old order, with other cards in between. The same is true for your right hand. So you need one round for each hand.
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+| Shuffles | Rounds |
+|---|---|
+| 0 | 1 |
+| 1 | 2.0 |
+| 2 | 4.0 |
+| 3 | 7.9 |
+| 4 | 14.1 |
+| 5 | 19.6 |
+| 6 | 23.0 |
+| 7 | 24.7 |
+| 10 | 26.3 |
+| Really random | 26.5 |
+
+After five shuffles, this detective still sees a big difference: 19.6 and not 26.5. After seven, there is only a little bit left.
+
+</details>
+
+Each shuffle can at most *double* the number of rounds. So after five shuffles, how many can there be at most? And how many rounds does a deck need that is exactly upside down? What does that tell you?
+
+<details>
+<summary>The answer</summary>
+
+At most 2 × 2 × 2 × 2 × 2 = **32** rounds. But upside down, every card needs its own round: **52**! So you can shuffle five times as often as you like, but that order never comes. And neither does any other order with more than 32 rounds.
+
+If the cards are really mixed, *every* order must be possible. So now you have a proof: five shuffles are not enough.
+
+</details>
+
+## Step 7: a mistake that looks right
 
 You can also write your own version of `Collections.shuffle`. This looks like a good idea: go through all cards, and swap each of them with a random card.
 
@@ -167,6 +217,18 @@ Swap each card only with itself, or with a card that comes *after* it. Then ther
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** the rules for a person, and the advice to shuffle seven times. Scientists tested the rules with real people, and they fit well.
+- **Exact:** the perfect shuffles, the number of orders, and the proof with the 32 rounds.
+
+**Left out:**
+
+- **You:** perhaps you drop the cards in larger groups. Then you need more shuffles.
+- **Your game:** it doesn't always matter if there is a bit of the old order left. For many games, four shuffles are enough.
+
+There is no moment when the cards are suddenly mixed. Each shuffle makes the old order harder to see. After seven, you can hardly see it anymore, and that's what "enough" means here.
+
 ## Extra challenges
 
 - **Real cards:** shuffle new cards three times, and look for the old order. How many pairs do you find?
@@ -180,13 +242,13 @@ Swap each card only with itself, or with a card that comes *after* it. Then ther
 
 </details>
 
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
 ## Where this comes from
 
 - **The seven times:** [Shuffling](https://en.wikipedia.org/wiki/Shuffling) on Wikipedia.
-- **The rules for a person:** [Gilbert–Shannon–Reeds model](https://en.wikipedia.org/wiki/Gilbert%E2%80%93Shannon%E2%80%93Reeds_model) on Wikipedia.
+- **The rules for a person:** [Gilbert–Shannon–Reeds model](https://en.wikipedia.org/wiki/Gilbert%E2%80%93Shannon%E2%80%93Reeds_model) on Wikipedia. In 1992, Dave Bayer and Persi Diaconis [found the exact chance](https://doi.org/10.1214/aoap/1177005705) of every order, after any number of shuffles like these.
 - **The perfect shuffle:** [Faro shuffle](https://en.wikipedia.org/wiki/Faro_shuffle) on Wikipedia.
 - **The fair one:** [Fisher–Yates shuffle](https://en.wikipedia.org/wiki/Fisher%E2%80%93Yates_shuffle) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [How many teeth?](../6_how_many_teeth/how_many_teeth.md)

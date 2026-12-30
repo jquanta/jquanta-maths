@@ -1,5 +1,7 @@
 package jquanta.maths.exercises.level1;
 
+import java.util.Random;
+
 import org.junit.jupiter.api.Test;
 
 import static jquanta.maths.exercises.level1.SecretMessages.*;
@@ -60,5 +62,36 @@ public class SecretMessagesTest {
         }
         double secondsPerYear = 365.25 * 24 * 3600;
         assertEquals(12.8e9, keys / 1e9 / secondsPerYear, 0.05e9);
+    }
+
+    @Test
+    public void testLongText() {
+        assertEquals(8675, LONG_TEXT.length());
+        long numberOfE = LONG_TEXT.chars().filter(letter -> letter == 'E').count();
+        long numberOfZ = LONG_TEXT.chars().filter(letter -> letter == 'Z').count();
+        assertEquals(0.12, (double) numberOfE / LONG_TEXT.length(), 0.005);
+        assertTrue(numberOfE > 1000 && numberOfZ < 20, numberOfE + " and " + numberOfZ);
+    }
+
+    @Test
+    public void testHowLongASecretMustBe() {
+        Random random = new Random(26);
+        int[] lengths = {10, 20, 50, 100, 200, 500};
+        double[] withE = {25, 32, 47, 59, 71.5, 88};
+        double[] withAllLetters = {81, 98, 100, 100, 100, 100};
+        for (int i = 0; i < lengths.length; i++) {
+            double e = 100 * luckWithE(lengths[i], 20_000, random).value();
+            double all = 100 * luckWithAllLetters(lengths[i], 5_000, random).value();
+
+            assertEquals(withE[i], e, 1.5);
+            assertEquals(withAllLetters[i], all, 2);
+        }
+    }
+
+    @Test
+    public void testAllLettersReadTheSecretWithoutE() {
+        // The message where counting only the E gives the wrong key
+        assertEquals(new Key(7), guessWithAllLetters(encrypt("A ZOO IN TOKYO HAS SIX LIONS", new Key(7))));
+        assertEquals(new Key(11), guessWithAllLetters(SECOND));
     }
 }

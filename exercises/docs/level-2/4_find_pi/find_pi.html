@@ -175,6 +175,10 @@ numbers</li>
 <p>The square has sides of 2, and the circle just fits inside. So its
 radius is 1, and its area is π × 1 × 1 = π. How can you find that area,
 if you only throw dots? Think about it first.</p>
+<p><strong>Guess first:</strong> after a while, you throw 100 times more
+dots. How much better does your answer get: <strong>100 times</strong>,
+<strong>10 times</strong>, <strong>twice</strong>, or <strong>not at
+all</strong>?</p>
 <h2 id="step-1-dots-in-a-square">Step 1: dots in a square</h2>
 <p>Make a type <code>Point</code>, with a method that makes a random one
 in the square. Put the middle of the square at 0, 0. Between which
@@ -357,12 +361,29 @@ sides?</p>
 <summary>The answer</summary>
 
 <p>Don&#39;t take the middle of the two. Let the inside one count twice:</p>
-<p>(2 × 3.1410320 + 3.1427146) ÷ 3 = 3.1415928</p>
+<p>(2 × 3.14103195 + 3.14271460) ÷ 3 = 3.1415928</p>
 <p>The real one is 3.1415927. Only the last digit is wrong!</p>
 <p>So 4 small steps and a good idea give you a much better answer than a
 million dots.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> the borders of Archimedes. The real π is
+always between them.</li>
+<li><strong>From real sources:</strong> what Archimedes and Huygens
+found.</li>
+<li><strong>Our choice:</strong> the heart, and the number of dots.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Real luck:</strong> your computer doesn&#39;t throw anything. It
+calculates its random numbers, with a trick that looks like luck. For
+this exercise, that&#39;s good enough.</li>
+</ul>
+<p>With dots, you are never sure. A million dots give you two or three
+good digits. And ten digits? If you throw 100 million dots every second,
+you have to wait about <strong>54,000 years</strong>.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Your own shape:</strong> a ring, an egg or a letter. What is
@@ -381,6 +402,8 @@ So you can find π like this as well.</li>
 </ul>
 </details>
 
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Archimedes and Huygens:</strong> <a href="https://en.wikipedia.org/wiki/Approximations_of_%CF%80">Approximations
@@ -388,8 +411,6 @@ of π</a> on Wikipedia.</li>
 <li><strong>The method:</strong> <a href="https://en.wikipedia.org/wiki/Monte_Carlo_method">Monte Carlo
 method</a> on Wikipedia.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../5_shuffle_the_cards/shuffle_the_cards.html">Shuffle the
 cards</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>

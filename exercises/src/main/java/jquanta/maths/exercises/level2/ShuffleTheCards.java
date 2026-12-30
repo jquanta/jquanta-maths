@@ -49,6 +49,11 @@ public class ShuffleTheCards {
         }
         System.out.printf("Completely random: %.1f neighbors%n", averageRandomNeighbors(20_000, random));
 
+        for (int times = 0; times <= 10; times++) {
+            System.out.printf("%d times: %.1f rounds%n", times, averageRounds(times, 5000, random));
+        }
+        System.out.printf("Completely random: %.1f rounds%n", averageRandomRounds(5000, random));
+
         System.out.println("A wrong way to shuffle 3 cards: " + wrongShuffles());
     }
 
@@ -169,5 +174,43 @@ public class ShuffleTheCards {
             }
         }
         return orders;
+    }
+
+    /**
+     * How often you must go through the cards, to find all of them in the order of a new deck. You start with the first card.
+     * If the next one is before the card that you just found, you must start again at the top.
+     */
+    static int rounds(Deck deck) {
+        int rounds = 1;
+        for (int i = 1; i < 52; i++) {
+            int before = deck.cards().indexOf(NEW_DECK.cards().get(i - 1));
+            int now = deck.cards().indexOf(NEW_DECK.cards().get(i));
+            if (now < before) {
+                rounds++;
+            }
+        }
+        return rounds;
+    }
+
+    static double averageRounds(int times, int decks, Random random) {
+        double sum = 0;
+        for (int i = 0; i < decks; i++) {
+            Deck deck = NEW_DECK;
+            for (int j = 0; j < times; j++) {
+                deck = humanShuffle(deck, random);
+            }
+            sum += rounds(deck);
+        }
+        return sum / decks;
+    }
+
+    static double averageRandomRounds(int decks, Random random) {
+        double sum = 0;
+        for (int i = 0; i < decks; i++) {
+            List<Card> cards = new ArrayList<>(NEW_DECK.cards());
+            Collections.shuffle(cards, random);
+            sum += rounds(new Deck(cards));
+        }
+        return sum / decks;
     }
 }

@@ -56,6 +56,7 @@
 - **Solution:** on the branch `solutions`, with its tests.
 - **Photo:** the bird in A smaller photo is from [NASA](https://images.nasa.gov/details/KSC-00pp0154). We cut out a part and made it smaller. NASA has nothing to do with this project.
 - **Texts:** the Universal Declaration of Human Rights in three languages, and a piece of DNA. [Where they come from](exercises/src/main/resources/jquanta/maths/exercises/information/SOURCE.md) is next to them.
+- **Real data:** the birthdays of 62 million babies in the United States are in `exercises/src/main/resources/data`, with the [source](exercises/src/main/resources/data/united-states/social-security-administration/SOURCE.md) and the license (CC BY 4.0) next to them. The program in `tools` made the file.
 - **After changing the text:** `sh exercises/docs/make-html.sh` makes the pages again. The homepage has no `.md` version, so change that one directly.
 
 Free to use, change and share under the [BSD 3-Clause license](LICENSE).

@@ -59,4 +59,26 @@ public class FindPiTest {
         assertTrue(223.0 / 71 < polygons.inside() && polygons.outside() < 22.0 / 7);
         assertEquals(Math.PI, polygons.mix(), 2e-7);
     }
+
+    @Test
+    public void testHowSureIsThis() {
+        // The usual mistake with one dot is about 1.3, and it gets smaller with the root of the number of dots
+        double one = 4 * Math.sqrt(Math.PI / 4 * (1 - Math.PI / 4)) * Math.sqrt(2 / Math.PI);
+        assertEquals(0.0131, one / Math.sqrt(10_000), 0.0001);
+        assertEquals(one / Math.sqrt(10_000), FindPi.usualMistake(10_000, new Random(1)), 0.005);
+        // Ten digits, with 100 million dots in every second
+        double dots = Math.pow(one / 1e-10, 2);
+        assertEquals(54_000, dots / 1e8 / (365.25 * 24 * 3600), 1000);
+    }
+
+    @Test
+    public void testMixOnThePage() {
+        assertEquals(3.1415928, (2 * 3.14103195 + 3.14271460) / 3, 1e-7);
+        Polygons polygons = Polygons.HEXAGONS;
+        while (polygons.sides() < 96) {
+            polygons = polygons.doubled();
+        }
+        assertEquals(3.14103195, polygons.inside(), 5e-9);
+        assertEquals(3.14271460, polygons.outside(), 5e-9);
+    }
 }

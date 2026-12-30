@@ -46,4 +46,22 @@ public class DrawAStarTest {
         assertEquals(4, DrawAStar.differentStars(11));
         assertEquals(1, DrawAStar.differentStars(12));
     }
+
+    @Test
+    public void testOneDegreeTooMuch() {
+        assertEquals(0, DrawAStar.distanceFromStart(5, DrawAStar.degrees(144)), DELTA);
+        assertEquals(0.046, DrawAStar.distanceFromStart(5, DrawAStar.degrees(145)), 0.0005);
+        // 145/360 is 29/72, so it is a star with 72 points
+        assertEquals(145, DrawAStar.turn(72, 29).getInUnit(Angle.Unit.deg), DELTA);
+        assertEquals(72, DrawAStar.realPoints(72, 29));
+        for (int lines = 1; lines < 72; lines++) {
+            assertTrue(DrawAStar.distanceFromStart(lines, DrawAStar.degrees(145)) > 0.01);
+        }
+        assertEquals(0, DrawAStar.distanceFromStart(72, DrawAStar.degrees(145)), DELTA);
+    }
+
+    @Test
+    public void testJavaUsesRadians() {
+        assertEquals(0.894, Math.sin(90), 0.0005);
+    }
 }

@@ -50,6 +50,9 @@ public class ThreeDoors {
 
         System.out.println("A host who forgot: stay " + playWithForgetfulHost(Strategy.STAY, 100_000, random)
                 + ", switch " + playWithForgetfulHost(Strategy.SWITCH, 100_000, random));
+
+        System.out.println("A mean host: stay " + playWithMeanHost(Strategy.STAY, 100_000, random)
+                + ", switch " + playWithMeanHost(Strategy.SWITCH, 100_000, random));
     }
 
     static Door randomDoor(Random random) {
@@ -128,5 +131,18 @@ public class ThreeDoors {
             }
         }
         return Probability.of(wins, gamesThatCount);
+    }
+
+    /** This host only opens a door if you chose the car. If you chose a goat, you can't switch, and you get your goat. */
+    static Probability playWithMeanHost(Strategy strategy, int games, Random random) {
+        int wins = 0;
+        for (int i = 0; i < games; i++) {
+            Door car = randomDoor(random);
+            Door choice = randomDoor(random);
+            if (choice == car && wins(strategy, car, choice, hostOpens(car, choice, random))) {
+                wins++;
+            }
+        }
+        return Probability.of(wins, games);
     }
 }

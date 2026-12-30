@@ -82,6 +82,9 @@ public class DiceThatBeatEachOther {
             System.out.println("Red wins most of " + rolls + " rolls: " + winsMost(RED, BLUE, rolls, 100_000, random));
         }
 
+        System.out.println("Exactly, of 25 rolls: " + exactWinsMost(RED, BLUE, 25));
+        System.out.println("To win most of them with a chance of 95%, you need " + rollsNeeded(0.95) + " rolls");
+
         System.out.println("Two dice each. Red beats blue: " + beatsWithTwo(RED, BLUE) + ", and blue beats red: " + beatsWithTwo(BLUE, RED));
         System.out.println("Blue beats green: " + beatsWithTwo(BLUE, GREEN) + ", and green beats blue: " + beatsWithTwo(GREEN, BLUE));
         System.out.println("Green beats red: " + beatsWithTwo(GREEN, RED) + ", and red beats green: " + beatsWithTwo(RED, GREEN));
@@ -149,5 +152,32 @@ public class DiceThatBeatEachOther {
             }
         }
         return Probability.of(wins, 36 * 36);
+    }
+
+    /** The same as winsMost, without random numbers. chances[n] is the chance that you have won n of the rolls until now. */
+    static Probability exactWinsMost(Die mine, Die theirs, int rolls) {
+        double win = mine.beats(theirs).value();
+        double[] chances = new double[rolls + 1];
+        chances[0] = 1;
+        for (int roll = 1; roll <= rolls; roll++) {
+            for (int won = roll; won > 0; won--) {
+                chances[won] = chances[won] * (1 - win) + chances[won - 1] * win;
+            }
+            chances[0] = chances[0] * (1 - win);
+        }
+        double most = 0;
+        for (int won = rolls / 2 + 1; won <= rolls; won++) {
+            most += chances[won];
+        }
+        return new Probability(most);
+    }
+
+    /** How many rolls, always an odd number, until red wins most of them against blue with this chance? */
+    static int rollsNeeded(double chance) {
+        int rolls = 1;
+        while (exactWinsMost(RED, BLUE, rolls).value() < chance) {
+            rolls += 2;
+        }
+        return rolls;
     }
 }

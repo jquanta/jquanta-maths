@@ -9,6 +9,11 @@ Not released yet.
 ### The exercises
 
 - On two exercise pages, the names of data and of ready-made code are links now. One click shows you the numbers or the code on GitHub.
+- The exercises 1.1 to 1.6, 2.1, 2.2, 2.4 and 2.5 are clearer. Each one starts with a question that you can guess, and tells you how sure the answer is, and what we left out. Most have an extra challenge as well.
+- The same birthday has a new step with real birthdays: 62 million babies from the United States. Are all days really equal?
+- A computer that can't add has a new step about a stock exchange that lost half of its points by rounding down.
+- Secret messages has a new step: how long must a text be, before your computer can break it?
+- Shuffle the cards has a new step, with a proof that five shuffles are not enough.
 
 ## 0.2.0 (29 December 2026)
 

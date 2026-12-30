@@ -69,4 +69,13 @@ public class DiceThatBeatEachOtherTest {
             assertTrue(NORMAL_NUMBERS.get(i).beats(NORMAL_NUMBERS.get((i + 1) % 3)).value() > 0.5);
         }
     }
+
+    @Test
+    public void testHowSureIsThis() {
+        double[][] chances = {{1, 0.556}, {5, 0.603}, {25, 0.713}, {101, 0.869}};
+        for (double[] row : chances) {
+            assertEquals(row[1], exactWinsMost(RED, BLUE, (int) row[0]).value(), 0.001);
+        }
+        assertEquals(219, rollsNeeded(0.95));
+    }
 }

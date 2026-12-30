@@ -51,4 +51,29 @@ public class ShuffleTheCardsTest {
     public void testWrongShuffleIsNotFair() {
         assertEquals(Map.of("ABC", 4, "ACB", 5, "BAC", 5, "BCA", 5, "CAB", 4, "CBA", 4), ShuffleTheCards.wrongShuffles());
     }
+
+    @Test
+    public void testRounds() {
+        Random random = new Random(1);
+        assertEquals(1, ShuffleTheCards.rounds(ShuffleTheCards.NEW_DECK));
+        assertEquals(52, ShuffleTheCards.rounds(new Deck(ShuffleTheCards.NEW_DECK.cards().reversed())));
+        double[] rounds = {1, 2.0, 4.0, 7.9, 14.1, 19.6, 23.0, 24.7};
+        for (int times = 0; times < rounds.length; times++) {
+            assertEquals(rounds[times], ShuffleTheCards.averageRounds(times, 3000, random), 0.15);
+        }
+        assertEquals(26.5, ShuffleTheCards.averageRandomRounds(3000, random), 0.15);
+    }
+
+    @Test
+    public void testOneShuffleAtMostDoublesTheRounds() {
+        Random random = new Random(1);
+        for (int i = 0; i < 2000; i++) {
+            Deck deck = ShuffleTheCards.NEW_DECK;
+            for (int times = 1; times <= 6; times++) {
+                int before = ShuffleTheCards.rounds(deck);
+                deck = ShuffleTheCards.humanShuffle(deck, random);
+                assertTrue(ShuffleTheCards.rounds(deck) <= 2 * before);
+            }
+        }
+    }
 }

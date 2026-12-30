@@ -42,6 +42,14 @@ public class WhenDoYouStopLooking {
         }
         System.out.println("Two rooms: " + exact(2, 0) + " or " + exact(2, 1));
         System.out.println("You only want one of the best three of 20: only look at " + bestSkipForTopThree(random));
+        for (int skip : new int[]{7, 12}) {
+            System.out.printf("If you may go back, and only look at %d: %s, exactly %s%n", skip,
+                    simulateGoingBack(ROOMS, skip, TRIES, random), exactGoingBack(ROOMS, skip));
+        }
+        for (int rooms : new int[]{10, 30, 40}) {
+            System.out.printf("You skip 7, but there are %d rooms: %s. The best was %s%n", rooms, exact(rooms, 7),
+                    exact(rooms, bestSkip(rooms)));
+        }
         drawChances(random).show();
     }
 
@@ -148,5 +156,22 @@ public class WhenDoYouStopLooking {
             chart.addPoint("20 rooms", skip, 100 * simulate(ROOMS, skip, TRIES, random).value());
         }
         return chart;
+    }
+
+    /** Extra challenge: if nothing better came, you ask for the best room that you skipped. Half of the time, it is still free. */
+    static Probability simulateGoingBack(int rooms, int skip, int tries, Random random) {
+        int best = 0;
+        for (int i = 0; i < tries; i++) {
+            List<Room> row = randomRow(rooms, random);
+            boolean skippedTheBest = row.indexOf(new Room(1)) < skip;
+            if (skippedTheBest ? random.nextBoolean() : choose(row, skip).place() == 1) {
+                best++;
+            }
+        }
+        return Probability.of(best, tries);
+    }
+
+    static Probability exactGoingBack(int rooms, int skip) {
+        return new Probability(exact(rooms, skip).value() + 0.5 * skip / rooms);
     }
 }

@@ -59,4 +59,22 @@ public class ThreeDoorsTest {
         assertThrows(IllegalArgumentException.class, () -> Probability.of(0, 0));
         assertThrows(IllegalArgumentException.class, () -> Probability.of(9, 6));
     }
+
+    @Test
+    public void testMeanHost() {
+        assertEquals(1.0 / 3, playWithMeanHost(Strategy.STAY, GAMES, random).value(), 0.01);
+        assertEquals(0, playWithMeanHost(Strategy.SWITCH, GAMES, random).value());
+    }
+
+    @Test
+    public void testHowSureIsThis() {
+        // After 100,000 games, you are usually less than 0.3 percentage points away from the real chance
+        int close = 0;
+        for (int i = 0; i < 100; i++) {
+            if (Math.abs(play(Strategy.SWITCH, GAMES, random).value() - 2.0 / 3) < 0.003) {
+                close++;
+            }
+        }
+        assertTrue(close >= 87, "Only " + close + " of 100 times");
+    }
 }

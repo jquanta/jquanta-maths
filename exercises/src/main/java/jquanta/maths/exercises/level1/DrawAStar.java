@@ -37,9 +37,15 @@ public class DrawAStar {
         }
         System.out.println("6 points, 2 rounds, is really a shape with " + realPoints(6, 2) + " points");
 
+        for (int lines : new int[] {5, 72}) {
+            System.out.printf("1 degree too much, after %d lines: %.3f m from the start%n",
+                    lines, distanceFromStart(lines, degrees(145)));
+        }
+
         star(5, 2).show();
         star(7, 3).show();
         spiral(100, degrees(91)).show();
+        star(72, 29).show();
     }
 
     static Angle degrees(double value) {
@@ -87,5 +93,14 @@ public class DrawAStar {
             turtle = turtle.forward(i).turnLeft(turn);
         }
         return drawing;
+    }
+
+    /** Extra challenge: how far is the turtle from the start, after some lines of 1 meter? */
+    static double distanceFromStart(int lines, Angle turn) {
+        Turtle turtle = START;
+        for (int i = 0; i < lines; i++) {
+            turtle = turtle.forward(1).turnLeft(turn);
+        }
+        return Math.hypot(turtle.x(), turtle.y());
     }
 }

@@ -18,6 +18,7 @@ public class TheSameBirthday {
 
     static final int DAYS = 365;
     static final int GROUPS = 100_000;
+    static final int ALL_BABIES = Births.UNITED_STATES.stream().mapToInt(Births::babies).sum();
 
     public static void main(String[] args) {
         Random random = new Random();
@@ -34,6 +35,13 @@ public class TheSameBirthday {
         System.out.println("One of 252 others: " + sameAsYou(252).value() + ", and of 253: " + sameAsYou(253).value());
 
         drawChart(random);
+
+        drawBirths().show();
+        System.out.println("The birthday of a random baby: " + randomRealBirthday(random));
+        for (int people : new int[] {22, 23, 30}) {
+            System.out.printf("%d people with real birthdays: %s, exactly %.2f%% (and %.2f%% if all days were equal)%n", people,
+                    simulateReal(people, GROUPS, random), 100 * exactReal(people).value(), 100 * exact(people).value());
+        }
     }
 
     /** A random day in a year of 365 days. */
@@ -85,6 +93,51 @@ public class TheSameBirthday {
         return Probability.of(1, DAYS).atLeastOnce(others);
     }
 
+    /** Step 7: a random baby of all babies. So a day with many babies is chosen more often. */
+    static MonthDay randomRealBirthday(Random random) {
+        int baby = random.nextInt(ALL_BABIES);
+        for (Births births : Births.UNITED_STATES) {
+            if (baby < births.babies()) {
+                return births.day();
+            }
+            baby -= births.babies();
+        }
+        throw new IllegalStateException("There are not so many babies");
+    }
+
+    /** The same as simulate and hasSameBirthday, but with real birthdays. */
+    static Probability simulateReal(int people, int groups, Random random) {
+        int found = 0;
+        for (int i = 0; i < groups; i++) {
+            Set<MonthDay> birthdays = new HashSet<>();
+            boolean same = false;
+            for (int j = 0; j < people && !same; j++) {
+                same = !birthdays.add(randomRealBirthday(random));
+            }
+            if (same) {
+                found++;
+            }
+        }
+        return Probability.of(found, groups);
+    }
+
+    /**
+     * The exact chance if the days are not equally likely. The days come one by one, and nobody or one person has that day as
+     * birthday. different[n] is the chance that n people all have another birthday, if you only use the days until now.
+     */
+    static Probability exactReal(int people) {
+        double[] different = new double[people + 1];
+        different[0] = 1;
+        for (Births births : Births.UNITED_STATES) {
+            double chance = (double) births.babies() / ALL_BABIES;
+            for (int n = people; n > 0; n--) {
+                // Any of these n people can be the one with this birthday
+                different[n] += n * chance * different[n - 1];
+            }
+        }
+        return new Probability(different[people]).not();
+    }
+
     static void drawChart(Random random) {
         SimpleChart chart = new SimpleChart("Do two people have the same birthday?");
         chart.setXAxis("People");
@@ -94,5 +147,19 @@ public class TheSameBirthday {
             chart.addPoint("One of them has your birthday", people, 100 * sameAsYou(people).value());
         }
         chart.show();
+    }
+
+    static SimpleChart drawBirths() {
+        SimpleChart chart = new SimpleChart("Babies born in the United States, 2000 to 2014");
+        chart.setXAxis("Day of the year (1 is 1 January)");
+        chart.setYAxis("Babies per day");
+        int day = 1;
+        for (Births births : Births.UNITED_STATES) {
+            // 29 February was there only 4 times in these 15 years, so it can't be compared with the others
+            if (!births.day().equals(MonthDay.of(2, 29))) {
+                chart.addPoint("Average of 15 years", day++, births.babies() / 15.0);
+            }
+        }
+        return chart;
     }
 }

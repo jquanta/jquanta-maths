@@ -82,4 +82,24 @@ public class WhenDoYouStopLookingTest {
         assertEquals(0.653, topThree(ROOMS, 5, MANY, new Random(1)).value(), 0.005);
         assertEquals(5, bestSkipForTopThree(new Random(1)), 1);
     }
+
+    @Test
+    public void testGoingBack() {
+        Random random = new Random(1);
+        assertEquals(0.62, exactGoingBack(ROOMS, 12).value(), 0.005);
+        assertEquals(0.56, exactGoingBack(ROOMS, 7).value(), 0.005);
+        for (int skip = 1; skip < ROOMS; skip++) {
+            assertTrue(exactGoingBack(ROOMS, skip).value() <= exactGoingBack(ROOMS, 12).value());
+            assertEquals(exactGoingBack(ROOMS, skip).value(), simulateGoingBack(ROOMS, skip, MANY, random).value(), 0.006);
+        }
+    }
+
+    @Test
+    public void testHowSureIsThis() {
+        // You skip 7 rooms, but there are not 20 of them
+        assertEquals(0.265, exact(10, 7).value(), 0.0005);
+        assertEquals(0.399, exact(10, bestSkip(10)).value(), 0.0005);
+        assertEquals(0.316, exact(40, 7).value(), 0.0005);
+        assertEquals(0.376, exact(40, bestSkip(40)).value(), 0.001);
+    }
 }

@@ -75,4 +75,17 @@ public class TheGameThatStoppedTest {
         return shareOfThree(you - 1, second, third).plus(shareOfThree(you, second - 1, third))
                 .plus(shareOfThree(you, second, third - 1)).times(new Fraction(1, 3));
     }
+
+    @Test
+    public void testHowSureIsThis() {
+        // Your share at 2-1, if one of you wins a bit more often: you win the next one, or the one after that
+        assertEquals(0.70, atLeastOnce(0.45), 0.005);
+        assertEquals(0.75, atLeastOnce(0.50), 1e-12);
+        assertEquals(0.80, atLeastOnce(0.55), 0.005);
+        assertEquals(0.84, atLeastOnce(0.60), 1e-12);
+    }
+
+    private static double atLeastOnce(double chance) {
+        return new jquanta.common.Probability(chance).atLeastOnce(2).value();
+    }
 }

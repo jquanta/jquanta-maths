@@ -3,7 +3,13 @@ package jquanta.maths.exercises.level1;
 import jquanta.common.Probability;
 import org.junit.jupiter.api.Test;
 
+import java.time.Month;
+import java.time.MonthDay;
+import java.util.Comparator;
+import java.util.HashSet;
+import java.util.List;
 import java.util.Random;
+import java.util.Set;
 
 import static jquanta.maths.exercises.level1.TheSameBirthday.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -65,5 +71,52 @@ public class TheSameBirthdayTest {
     @Test
     public void testMoreThanAYearIsRefused() {
         assertThrows(IllegalArgumentException.class, () -> exact(367));
+    }
+
+    @Test
+    public void testAllBirths() {
+        List<Births> all = Births.UNITED_STATES;
+        assertEquals(366, all.size());
+        Set<MonthDay> days = new HashSet<>();
+        all.forEach(births -> assertTrue(days.add(births.day())));
+        assertEquals(62_187_024, ALL_BABIES);
+        assertEquals(babies(Month.FEBRUARY, 29), all.stream().mapToInt(Births::babies).min().orElseThrow());
+    }
+
+    @Test
+    public void testSpecialDays() {
+        List<Births> sorted = Births.UNITED_STATES.stream().sorted(Comparator.comparingInt(Births::babies)).toList();
+        assertEquals(List.of(MonthDay.of(2, 29), MonthDay.of(12, 25), MonthDay.of(1, 1), MonthDay.of(12, 24), MonthDay.of(7, 4)),
+                sorted.subList(0, 5).stream().map(Births::day).toList());
+        assertEquals(MonthDay.of(9, 12), sorted.getLast().day());
+
+        double normal = (ALL_BABIES - babies(Month.FEBRUARY, 29)) / 365.0;
+        assertEquals(11_350, normal / 15, 5);
+        assertEquals(0.57, babies(Month.DECEMBER, 25) / normal, 0.005);
+        assertEquals(1.12, babies(Month.SEPTEMBER, 12) / normal, 0.005);
+        // The busiest day has almost twice as many babies as Christmas
+        assertEquals(1.98, (double) babies(Month.SEPTEMBER, 12) / babies(Month.DECEMBER, 25), 0.01);
+    }
+
+    private static int babies(Month month, int day) {
+        return Births.UNITED_STATES.stream().filter(births -> births.day().equals(MonthDay.of(month, day)))
+                .mapToInt(Births::babies).findFirst().orElseThrow();
+    }
+
+    @Test
+    public void testRealBirthdays() {
+        assertEquals(50.79, 100 * exactReal(23).value(), 0.005);
+        assertEquals(50.73, 100 * exact(23).value(), 0.005);
+        assertTrue(exactReal(22).value() < 0.5);
+        assertEquals(exactReal(23).value(), simulateReal(23, GROUPS, random).value(), 0.01);
+        assertEquals(0, exactReal(1).value(), 1e-9);
+        // How often is 25 December chosen?
+        int christmas = 0;
+        for (int i = 0; i < 1_000_000; i++) {
+            if (randomRealBirthday(random).equals(MonthDay.of(12, 25))) {
+                christmas++;
+            }
+        }
+        assertEquals(1_000_000.0 * babies(Month.DECEMBER, 25) / ALL_BABIES, christmas, 200);
     }
 }

@@ -16,7 +16,7 @@ These are the rules of the show:
 3. The host knows where the car is. He *always* opens another door, and *always* one with a goat.
 4. You may stay with your door, or switch to the other closed one. Then you get what is behind it.
 
-Guess first, and write it down. Is it better to stay, better to switch, or does it make no difference?
+**Guess first:** is it better to **stay**, better to **switch**, or does it make **no difference**? Write it down.
 
 **Try it for real:** take three cups and a sweet. Somebody else is the host. Play 10 times and always stay. Then play 10 times and always switch.
 
@@ -252,10 +252,22 @@ So a probability is not only about what you see. It's also about *how you got to
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** the question, the story of the 10,000 letters, and what happened in the real show.
+- **Our choice:** the four rules at the top of this page. They are the usual rules of this puzzle.
+
+**Left out:**
+
+- **The real show.** Monty Hall was the host, and he said that he didn't have to follow these rules. Sometimes he opened your own door at once, or he offered you money to stop. Then nobody can calculate your chance, unless you know how the host thinks.
+
+With our rules, 1/3 and 2/3 are exact. A simulation is only close: after 100,000 games, you are usually less than 0.3 percentage points away.
+
 ## Extra challenges
 
 - **A hundred doors.** The host opens 98 of them. Can you still use an `enum` for `Door`? Which type would you make now, and which doors must it refuse?
 - **A coin decides.** You throw a coin to stay or to switch. How often do you win? Try to find it without your program first.
+- **A mean host.** He doesn't want to lose the car. So he only opens a door if you chose the car. If you chose a goat, the game is over at once. Tonight he opens a door for you, and you see a goat. Do you switch?
 - **A lazy host.** He knows where the car is. If he can choose between two goats, he always opens the door that is most to the left. Do you still win 2 out of 3 times by switching? And what do you know if he does *not* open the most left one that he could?
 
 <details>
@@ -263,16 +275,17 @@ So a probability is not only about what you see. It's also about *how you got to
 
 - **A hundred doors:** an `enum` with a hundred names is no fun. A `record Door(int number)` is better, if it refuses numbers below 1 and above 100. Switching wins 99 out of 100 times.
 - **A coin decides:** 1 out of 2 times. Half of the time you have a chance of 1/3, and half of the time 2/3.
+- **A mean host:** never! He only lets you switch if you have the car already. Then switching wins 0 out of 100 times.
 - **A lazy host:** yes, over all games it's still 2 out of 3. But if he skips a door, the car must be behind it. So sometimes you are completely sure!
 
 </details>
 
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
 ## Where this comes from
 
-- **The question:** Steve Selvin wrote about it in 1975. It's called the [Monty Hall problem](https://en.wikipedia.org/wiki/Monty_Hall_problem), after the host of an American show. The story of the 10,000 letters and the million doors are there as well.
-- **An old book about chance:** [Christiaan Huygens](https://en.wikipedia.org/wiki/Christiaan_Huygens) from The Hague wrote a small book about games of chance, which was published in 1657. In the same year he invented the pendulum clock.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+- **The question:** Steve Selvin wrote about it in 1975. It's called the [Monty Hall problem](https://en.wikipedia.org/wiki/Monty_Hall_problem), after the host of an American show. The story of the 10,000 letters, the million doors and what Monty Hall said about his show are there as well.
+- **An old book about chance:** [Christiaan Huygens](https://en.wikipedia.org/wiki/Christiaan_Huygens) from The Hague wrote a small book about games of chance, which was published in 1657. Around the same time, he also invented the [pendulum clock](https://en.wikipedia.org/wiki/Pendulum_clock).
 
 The library, JQuanta Common, has a `Probability` as well: `jquanta.common.Probability`. Compare it with yours. In the next exercises, you can use it.
 

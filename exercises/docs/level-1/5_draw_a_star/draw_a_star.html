@@ -174,6 +174,9 @@ be mixed up</li>
 </ul>
 <p>First draw a star on paper, in one go. Look at what your pen does: it
 goes straight ahead, it turns, it goes straight ahead again...</p>
+<p><strong>Guess first:</strong> how far does it turn at each point?
+<strong>36</strong>, <strong>72</strong>, <strong>108</strong> or
+<strong>144</strong> degrees?</p>
 <h2 id="step-1-a-turtle">Step 1: a turtle</h2>
 <p>Imagine a small turtle on the paper, that pulls a pen behind it. It
 only knows where it is, and in which direction it looks. And it can do
@@ -265,6 +268,8 @@ How many times does it go around before you are back?</p>
 
 <p><em>Twice</em>. So it turns 2 × 360 = 720 degrees in total, in 5
 parts. That&#39;s <strong>144 degrees</strong> for each point.</p>
+<p>Did you guess 36? That&#39;s the sharp corner <em>inside</em> a point.
+The turtle turns on the outside again, and 180 − 36 = 144.</p>
 </details>
 
 <p>Write a method that draws a star with any number of points, and any
@@ -361,6 +366,24 @@ with six points, of course. But that one is made of <em>two</em>
 triangles, so you have to lift your pen.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> the angles, and the number of different
+stars. That&#39;s geometry, so it&#39;s true for every star, on paper and on
+Mars.</li>
+<li><strong>Our choice:</strong> the turtle, and lines with a length of
+1.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Rounding:</strong> your computer can&#39;t write every number
+exactly. So your turtle doesn&#39;t come back at 0, but at something like
+0.0000000000000001. You can&#39;t see that in a drawing, but
+<code>x == 0</code> can be <code>false</code>.</li>
+<li><strong>Real robots:</strong> their wheels slip, and they never turn
+exactly 144 degrees. In the extra challenges, you find out how much that
+matters.</li>
+</ul>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>A spiral:</strong> let each line be a bit longer than the
@@ -368,6 +391,10 @@ one before, and turn 91 degrees each time. Then try 89, 119 and
 144.</li>
 <li><strong>A circle:</strong> your turtle can&#39;t walk in a curve. Can
 you still draw a circle?</li>
+<li><strong>A robot with a mistake:</strong> a real robot draws your
+star with lines of 1 meter. But it always turns 1 degree too far: 145
+degrees. How far from the start is it after 5 lines? And what do you see
+if it never stops?</li>
 <li><strong>Your own drawing:</strong> a house, your name, or a
 snowflake. Use a new name in <code>addPoint</code> for another
 color.</li>
@@ -381,9 +408,15 @@ spiral. That one degree more makes the whole drawing turn slowly.</li>
 <li><strong>A circle:</strong> take 360 very small steps, and turn 1
 degree each time. It&#39;s really a shape with 360 sides, but nobody sees
 that.</li>
+<li><strong>A robot with a mistake:</strong> it&#39;s 4.6 centimeters from
+the start, so the star doesn&#39;t close. If it goes on, it draws a
+beautiful star with 72 points! That&#39;s because 145/360 is the same as
+29/72: 72 points in 29 rounds.</li>
 </ul>
 </details>
 
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Stars like these:</strong> <a href="https://en.wikipedia.org/wiki/Star_polygon">Star polygon</a> on
@@ -391,8 +424,6 @@ Wikipedia.</li>
 <li><strong>The turtle:</strong> <a href="https://en.wikipedia.org/wiki/Turtle_graphics">Turtle graphics</a>
 on Wikipedia.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../6_when_do_you_stop_looking/when_do_you_stop_looking.html">When
 do you stop looking?</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>

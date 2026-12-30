@@ -2,14 +2,16 @@
 
 **How many people do you need in a room, until two of them probably have the same birthday?**
 
-![A room with 23 people. Two of them wear a party hat](birthday.svg)
+![A room full of people. Two of them wear a party hat](birthday.svg)
 
 - **Level:** 1, from about 13 years old
 - **Maths:** chance, and counting pairs
 - **Java:** a type for birthdays, a `Set`, and a probability from the library
-- **You get:** a program with empty methods
+- **You get:** a program with empty methods, and the birthdays of 62 million babies
 
-There are 365 days in a year. So how many people would it take? Guess first, and write it down: 23, 50, 100 or 183?
+There are 365 days in a year. So how many people would it take?
+
+**Guess first:** **23**, **50**, **100** or **183** people? Write it down.
 
 ## Step 1: a birthday is not a number
 
@@ -171,6 +173,83 @@ Now remove the `//` in `main`, and look at both chances in one chart.
 
 </details>
 
+## Step 7: real birthdays
+
+Until now, every day was equally likely. Is that true? In [`Births.UNITED_STATES`](https://github.com/jquanta/jquanta-maths/blob/master/exercises/src/main/resources/data/united-states/social-security-administration/births_per_day.csv), you find how many babies were born in the United States on every day of the year. It's for 15 years together: 62 million babies!
+
+Guess first: on which days are only a few babies born? Then remove the `//` in front of `drawBirths().show()`, and look for the deepest points. Which days are they?
+
+<details>
+<summary>Hint: which day is number 100?</summary>
+
+`LocalDate.ofYearDay(2027, 100)` tells you.
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+![A line that is around 11,000 babies per day for most of the year, and a bit higher in summer and September. It falls to 6400 on day 359, to 7700 on day 1 and to 8800 on day 185](births.png)
+
+- **Day 359** is Christmas, with only 6400 babies. On a normal day, there are 11,350.
+- **Day 1** is New Year's Day.
+- **Day 185** is 4 July, the national holiday of the United States.
+
+A baby doesn't know that it's Christmas. But some births are [planned](https://en.wikipedia.org/wiki/Caesarean_section): then a doctor takes the baby out on a day that people choose. And not many people choose a holiday.
+
+The busiest day is number 255: 12 September. Count back nine months. When did it start?
+
+Do you like puzzles? Then also find out what happens on day 45 and on day 304.
+
+</details>
+
+<details>
+<summary>Day 45 and day 304</summary>
+
+Day 45 is Valentine's Day, with *more* babies than the days around it. Day 304 is Halloween, with fewer.
+
+</details>
+
+So the days are not equal at all. What does that do to the chance for 23 people? Guess first: is it **larger**, **smaller**, or almost **the same**?
+
+Finish `randomRealBirthday`. It chooses one of the 62 million babies, and gives you its birthday. Then use it in `hasSameBirthday`: you only have to change one line.
+
+<details>
+<summary>Hint: how do you choose a baby?</summary>
+
+Put all babies in one long row: first the ones of 1 January, then the ones of 2 January, and so on. Take a random number in that row. Then walk along the days:
+
+- Is your number smaller than the number of babies on this day? Then it's one of them.
+- If not, subtract the babies of this day, and go to the next day.
+
+First add up all babies, so you know how long the row is.
+
+</details>
+
+<details>
+<summary>The answer</summary>
+
+```java
+static MonthDay randomRealBirthday(Random random) {
+    int baby = random.nextInt(ALL_BABIES);
+    for (Births births : Births.UNITED_STATES) {
+        if (baby < births.babies()) {
+            return births.day();
+        }
+        baby -= births.babies();
+    }
+    throw new IllegalStateException("There are not so many babies");
+}
+```
+
+It's still about **51%**! We also calculated it exactly: 50.79% with real birthdays, and 50.73% if all days are equal. Your simulation can't even see that difference.
+
+So it becomes a tiny bit *larger*. On a busy day, it's easier to find two people with the same birthday.
+
+We started with something that isn't true: *every day is equally likely*. But now you know that it hardly matters. That's what you should always check when you make something simpler.
+
+</details>
+
 ## Try it for real
 
 - **Your class:** ask everybody. If you have 30 people, the chance is 71%.
@@ -178,7 +257,16 @@ Now remove the `//` in `main`, and look at both chances in one chart.
 
 ## How sure is this?
 
-In real life, some days have more birthdays than others. Does that make the chance smaller? No, it makes it a little bit *larger*. If many birthdays are in the same weeks, it's easier to find two that are the same. Twins help as well. And we left out 29 February, which hardly matters.
+- **From real sources:** how many babies were born on every day of the year.
+- **Our choice:** in steps 2 to 6, all 365 days are equally likely, and 29 February doesn't exist.
+
+**Left out:**
+
+- **Twins:** they have the same birthday, of course. With twins in a class, the chance is larger.
+- **Other countries:** their busy days and holidays are different.
+- **Your class:** most of you were born in the same year or two. Then the weekends count as well: on a Saturday or Sunday, about a third fewer babies are born than on another day.
+
+All of these make the chance a bit larger, and never smaller. So with 23 people, you are always above a half.
 
 ## Extra challenges
 
@@ -195,10 +283,12 @@ In real life, some days have more birthdays than others. Does that make the chan
 
 </details>
 
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+
 ## Where this comes from
 
 - **The question, the 253 pairs, and days that are not equally likely:** the [Birthday problem](https://en.wikipedia.org/wiki/Birthday_problem) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+- **The 62 million babies:** counted by the Social Security Administration of the United States, and collected by [FiveThirtyEight](https://github.com/fivethirtyeight/data/tree/master/births), with the license CC BY 4.0. We added up the 15 years: [here is how](https://github.com/jquanta/jquanta-maths/blob/master/exercises/src/main/resources/data/united-states/social-security-administration/SOURCE.md).
+- **Fewer births on holidays:** [Birthday](https://en.wikipedia.org/wiki/Birthday) on Wikipedia.
 
 **Next:** [A computer that can't add](../3_a_computer_that_cant_add/a_computer_that_cant_add.md)

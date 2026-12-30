@@ -194,8 +194,11 @@ sorting</li>
 </tbody>
 </table>
 <p>Add up the sides: it&#39;s 30 for each die. So on average, they all roll
-a 5. Guess first: is one of them the best? And would you like to choose
-first, or after your friend?</p>
+a 5.</p>
+<p><strong>Guess first:</strong> which one is the best:
+<strong>red</strong>, <strong>blue</strong>, <strong>green</strong>, or
+<strong>none</strong> of them? And would you like to choose first, or
+after your friend?</p>
 <h2 id="step-1-a-die-is-not-a-list">Step 1: a die is not a list</h2>
 <p>Make a type <code>Die</code>, with a color and a list of six numbers.
 Let it refuse a list with another length.</p>
@@ -301,8 +304,9 @@ change, so a <code>new ArrayList&lt;&gt;(...)</code>.</p>
 the order of your list, so it means nothing! Java believes you when you
 say that your dice can be sorted. That&#39;s your own responsibility.</p>
 <p>So ask yourself first: <em>is there really an order?</em> For a
-length or an age, there is. For dice like these, or for football teams,
-there isn&#39;t.</p>
+length or an age, there is. For dice like these, there isn&#39;t. And for
+teams in a sport, you can&#39;t be sure: A can win from B, B from C, and C
+from A.</p>
 </details>
 
 <h2 id="step-5-the-trick">Step 5: the trick</h2>
@@ -391,6 +395,22 @@ trick, use one die each.</p>
 <h2 id="try-it-for-real">Try it for real</h2>
 <p>Take three normal dice and some stickers. Let somebody else choose
 first, and be very polite about it. Play 25 rolls.</p>
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> all chances in steps 2, 3 and 6. You counted
+every case, so there is no luck in them.</li>
+<li><strong>Our choice:</strong> the numbers on the three dice. There
+are many other sets that go around in a circle.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Real dice:</strong> a die with stickers is never perfect.
+One side can come up a bit more often.</li>
+</ul>
+<p>And a chance is not a promise. If you have the better die and roll 25
+times, you still lose in 29% of the games. To win <em>most</em> rolls
+with a chance of 95%, you need 219 of them. So don&#39;t be sad if the trick
+fails the first time.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Four dice:</strong> Bradley Efron made four dice: A has 4,
@@ -411,13 +431,13 @@ beats B, B beats C, and C beats A.</li>
 </ul>
 </details>
 
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Dice like these, and the four of Efron:</strong> <a href="https://en.wikipedia.org/wiki/Intransitive_dice">Intransitive
 dice</a> on Wikipedia.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../2_the_game_that_stopped/the_game_that_stopped.html">The game
 that stopped</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
