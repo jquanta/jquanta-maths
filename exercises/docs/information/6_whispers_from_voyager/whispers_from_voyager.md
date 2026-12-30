@@ -46,7 +46,7 @@ ErrorCorrection three = new RepetitionCode(3);
 ErrorCorrection hamming = HammingCode.SEVEN_FOUR;
 ```
 
-In our model, 5% of all bits arrive wrong. Every `ErrorCorrection` can `encode` and `decode`. And `bandwidth()` tells how many bits you send for each bit of the message.
+In our model, 5% of all bits arrive wrong. Every [`ErrorCorrection`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/information/ErrorCorrection.java) can `encode` and `decode`. And `bandwidth()` tells how many bits you send for each bit of the message.
 
 Write a method `wrong(ErrorCorrection code, NoisyChannel channel, Random random)`. It sends about a million random bits, and tells which part of them is still wrong after the repair. Try it with 1, 3, 5 and 7 times.
 

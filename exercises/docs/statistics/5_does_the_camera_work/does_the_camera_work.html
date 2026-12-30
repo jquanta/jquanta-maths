@@ -287,7 +287,8 @@ anyway.</p>
 <h2 id="step-5-a-line-that-predicts">Step 5: a line that predicts</h2>
 <p>Now without any cameras. Let two years pass for all 1000 roads. Can
 you predict this year from last year?</p>
-<p><code>LinearFit</code> finds the straight line that fits best:</p>
+<p><a href="https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/stats/LinearFit.java"><code>LinearFit</code></a>
+finds the straight line that fits best:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>LinearFit<span class="op">&lt;</span>Dimensionless<span class="op">,</span> Dimensionless<span class="op">&gt;</span> line <span class="op">=</span> LinearFit<span class="op">.</span><span class="fu">of</span><span class="op">(</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        Sample<span class="op">.</span><span class="fu">ofNumbers</span><span class="op">(</span>lastYear<span class="op">),</span> Sample<span class="op">.</span><span class="fu">ofNumbers</span><span class="op">(</span>thisYear<span class="op">));</span></span>
 <span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="bu">System</span><span class="op">.</span><span class="fu">out</span><span class="op">.</span><span class="fu">println</span><span class="op">(</span>line<span class="op">.</span><span class="fu">predict</span><span class="op">(</span>Dimensionless<span class="op">.</span><span class="fu">ofSi</span><span class="op">(</span><span class="dv">6</span><span class="op">)));</span></span></code></pre></div>
