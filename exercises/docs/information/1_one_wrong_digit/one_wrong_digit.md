@@ -11,6 +11,8 @@
 
 Look at the back of a book. Next to the barcode is a number of 13 digits, the *ISBN*. The last digit doesn't tell you anything about the book. It is there to catch mistakes. Bank cards and bank accounts have the same kind of digits. But some of them are much better at it than others.
 
+**Guess first:** by accident, you swap two digits next to each other, so you type 54 instead of 45. Which number *always* notices that: the number of **a book**, of **a bank card**, or of **a bank account**?
+
 ## Step 1: the number of a book
 
 This is the rule for an ISBN. Go from left to right. The first digit counts once, the second one three times, the third one once, the fourth one three times, and so on. Add everything up. The result must end in a 0.
@@ -209,9 +211,23 @@ static int remainder(String text) {
 | Card | always noticed | 2 of the 90 | 1 in 10 |
 | Account (IBAN) | always noticed | **0** of the 90 | about 1 in 100 |
 
-A bank account has two check digits instead of one. And 97 is a prime number, the largest one with two digits. If you swap two digits, the number changes by 9, 18, 27 and so on up to 81, sometimes with zeros behind it. You can never divide that by 97.
+So only **a bank account** always notices it. It has two check digits instead of one. And 97 is a prime number, the largest one with two digits. If you swap two digits, the number changes by 9, 18, 27 and so on up to 81, sometimes with zeros behind it. You can never divide that by 97.
 
 </details>
+
+## How sure is this?
+
+- **Exact:** what your program says about one wrong digit. You tried them all, and you know why. For the swaps, you tried only some of the numbers, but every pair at least once. The sums explain the rest.
+- **From real sources:** the three rules, and the examples of a card and an account.
+- **By chance:** how many random numbers are good by luck. You get something else every time, but it's always close to 1 in 10 or 1 in 100.
+
+**Left out:**
+
+- **Other mistakes,** such as a digit that you forget, or two mistakes at the same time.
+- **A good number that is the wrong one.** If you type the account of somebody else without a mistake, every check says that it's fine.
+- **People who cheat.** Everybody can calculate a check digit, so it doesn't stop them.
+
+So if the check says "wrong", that is certain. If it says "good", it only means that you probably made no typing mistake.
 
 ## Extra challenges
 
@@ -222,23 +238,18 @@ A bank account has two check digits instead of one. And 97 is a prime number, th
 <details>
 <summary>Some answers</summary>
 
+- **Make the last digit yourself:** try the ten digits, until `isIsbn` says yes. Or calculate it: add up the first 12 digits with your rule, and see how much you need to get to the next number that ends in a 0. For `978030640615` you get 93, so the last digit is a **7**.
 - **A letter and a digit:** `1B`, `2M` and `3X`. The B is 11, so `1B` becomes 111. And `B1` becomes 111 too! In a real IBAN it's hardly a problem, because every country has fixed places for the letters.
-- **The old books:** it missed nothing, because 11 is a prime number as well. But then the last "digit" is sometimes 10. They wrote that as an X, like the Romans did.
+- **The old books:** it missed nothing, because 11 is a prime number as well. But then the last "digit" is sometimes 10. They wrote that as an X, like the Romans did. About 1 in 11 books had one.
 
 </details>
 
-## How sure is this?
-
-What your program says about one wrong digit is certain: you tried them all, and you know why. For the swaps, you tried only some of the numbers, but every pair at least once. The sums explain the rest.
-
-A good number is not always the *right* number. If you type the account of somebody else without a mistake, every check says that it's fine. And a check digit doesn't stop somebody who cheats, because everybody can calculate it.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Books, and other check digits:** [Check digit](https://en.wikipedia.org/wiki/Check_digit) and [ISBN](https://en.wikipedia.org/wiki/ISBN) on Wikipedia.
 - **Cards, and the example:** the [Luhn algorithm](https://en.wikipedia.org/wiki/Luhn_algorithm) on Wikipedia.
 - **Bank accounts, and the example:** [International Bank Account Number](https://en.wikipedia.org/wiki/International_Bank_Account_Number) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [How strong is a password?](../2_how_strong_is_a_password/how_strong_is_a_password.md)

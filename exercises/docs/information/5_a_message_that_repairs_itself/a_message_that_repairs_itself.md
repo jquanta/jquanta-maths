@@ -13,6 +13,8 @@ In the 1940s, Richard Hamming could use a computer at his work only in the weeke
 
 Then he found out how. Today, his idea is in the memory of large computers, and its descendants are in every QR code and every phone call.
 
+**Guess first:** you send a picture with a code that can repair mistakes. On the way, a scratch destroys one seventh of all the bits. How much of the picture can you get back: **less than half**, **six sevenths** or **everything**?
+
 ## Step 1: even or odd
 
 You want to send four bits: `1011`. If you send each of them three times, the receiver can take the majority. That works, but the message becomes three times as long.
@@ -153,7 +155,7 @@ static Bits spread(Bits bits) {
 
 ![Four faces. With 2% noise there are many wrong dots, and after the repair only a few. A scratch makes a wide black bar through the face, but if the bits are spread out, the face is perfect](four_faces.png)
 
-Without this, 584 pixels are wrong. With it, there are **0**! One seventh of all bits was wrong, and the picture is perfect.
+Without this, 584 pixels are wrong. With it, there are **0**! One seventh of all bits was wrong, and you get **everything** back.
 
 This is called *interleaving*. A CD does it too: that's why it still plays with a scratch.
 
@@ -172,6 +174,19 @@ With 7 bits, you need 16 × 8 = 128 rows, and there are 2⁷ = 128. It fits exac
 
 </details>
 
+## How sure is this?
+
+- **Exact:** one mistake in a block is always repaired. You tried all 128 cases, and all blocks are one of those.
+- **From real sources:** the story of Hamming, and how much a QR code can lose. Its makers say that the strength most people choose can lose about 15%.
+- **By chance:** the percentages in step 4. They are from a simulation, so yours are a little different.
+
+**Left out:**
+
+- **A real scratch.** It doesn't flip every bit. It makes them all black or white, so about half of them stay right by luck. Ours is worse than that.
+- **A stronger code.** A QR code uses *Reed-Solomon*. It works with groups of 8 bits, and can repair more than one of them.
+
+So the scratch of one seventh is exactly the limit of our code. One bit more, and the first mistake in the picture is there.
+
 ## Extra challenges
 
 - **An eighth bit:** add one more bit, that makes the whole block even. Now you can still repair one mistake, but you can also *notice* two. How? The memory of large computers does this.
@@ -181,23 +196,25 @@ With 7 bits, you need 16 × 8 = 128 rows, and there are 2⁷ = 128. It fits exac
 <details>
 <summary>Some answers</summary>
 
-- **An eighth bit:** with one mistake, the block is odd. With two, the block is even, but some circles are odd. That can't happen with one mistake, so you know that there are two.
-- **Longer blocks:** you send less, but a long block has two mistakes more often. If mistakes are rare, longer is better.
+- **An eighth bit:** with one mistake, the block is odd. With two, the block is even, but some circles are odd. That can't happen with one mistake, so you know that there are two. But you don't know which two, so you can't repair them.
+- **Longer blocks:** you send 1.36 bits for every bit, instead of 1.75. But a long block has two mistakes more often, and then the repair goes wrong:
+
+  | Noise | Wrong with 7 bits | Wrong with 15 bits |
+  |---|---|---|
+  | 1% | 870 in a million | 1950 in a million |
+  | 5% | 19,400 in a million | 36,600 in a million |
+
+  So longer is cheaper, but not better. If mistakes are rare, it's still a good choice, because few of them are left in both.
+- **A real QR code:** that depends on the code, because its maker can choose from four strengths. Don't cover the three large squares in the corners: your phone needs those to find the code.
 
 </details>
 
-## How sure is this?
-
-That one mistake is always repaired is certain: you tried all 128 cases, and all blocks are one of those. The percentages in step 4 are from a simulation, so yours are a little different.
-
-A real scratch doesn't flip every bit. It makes them all black or white, so about half of them stay right by luck. Ours is worse than that. A QR code uses something stronger than the code of Hamming, called Reed-Solomon. It works with groups of 8 bits, and can repair more than one of them. Its makers say that the strength most people choose can lose about 15%. But the corners must stay visible, because your phone needs them to find the code.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Hamming, his weekends and his code:** [Hamming code](https://en.wikipedia.org/wiki/Hamming_code) on Wikipedia.
 - **QR codes:** [Error correction feature](https://www.qrcode.com/en/about/error_correction.html), by Denso Wave, who invented them.
 - **Spreading the bits, and CDs:** [Burst error-correcting code](https://en.wikipedia.org/wiki/Burst_error-correcting_code) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Whispers from Voyager](../6_whispers_from_voyager/whispers_from_voyager.md)

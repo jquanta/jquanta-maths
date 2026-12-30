@@ -9,7 +9,9 @@
 - **Java:** a type inside another type, a `Map`, and a loop in a loop
 - **You get:** an empty file
 
-About 8 of every 100 men, and 1 of every 200 women, see colors differently. Most of them have trouble with red and green. Yet we use exactly those two for "wrong" and "right", for "stop" and "go", and for the lines on the map of the subway. Somebody in your class may see it that way too. Many people only find out when they are older.
+In Europe, about 8 of every 100 men, and 1 of every 250 women, see colors differently. Most of them have trouble with red and green. Yet we use exactly those two for "wrong" and "right", for "stop" and "go", and for the lines on the map of the subway. Somebody in your class may see it that way too. Many people only find out when they are older.
+
+**Guess first:** a chart with only red, orange and green is hard to read for some people. Now you use *eight* colors, and you choose them well. What happens to the two colors that look most alike: are they **even more alike**, **just as much alike**, or **easier to tell apart**?
 
 ## Step 1: three kinds of cones
 
@@ -200,7 +202,7 @@ There are eight colors, not three. That makes it much harder! Is this palette st
 
 ![The eight colors, and below them how they look without long cones and without middle cones. All eight stay different](okabe_ito.png)
 
-Yes. Even with eight colors, the worst pair is at least twice as different as the worst pair of the traffic light.
+Yes. Even with eight colors, the worst pair is **easier to tell apart**. It's at least twice as different as the worst pair of the traffic light.
 
 The trick: the colors don't only differ in red and green, but also in blue and in how light they are.
 
@@ -223,6 +225,19 @@ On white, black (21), blue (5.2), vermilion (3.9), bluish green (3.4) and reddis
 
 **Try it for real:** take a chart from a newspaper, or the map of the subway, and test its colors. Use the color picker of a drawing program to find them. If you find a mistake, write to the makers.
 
+## How sure is this?
+
+- **Exact:** the calculations with the nine numbers.
+- **From real sources:** the nine numbers, the palette for everybody, and how many people are color-blind. One in twelve is for men with ancestors from Europe. With ancestors from Asia it's about one in 20, and from Africa about one in 25. Women have it much less often. It comes from the X chromosome, and women have two of those.
+- **Our choice:** the colors of our charts.
+
+**Left out:**
+
+- **The weaker kinds.** Our pictures show eyes without one kind of cones. For most people who are color-blind, those cones are there, but work differently. They see something in between.
+- **The third kind,** without the cones for short waves. That's very rare, and you need a different calculation for it.
+
+The nine numbers tell you which colors look the same, not what it feels like. Nobody can know exactly what somebody else sees. So if your chart fails this test, change it. If it passes, still ask somebody who is color-blind.
+
 ## Extra challenges
 
 - **Your own palette:** let your program try random colors, and keep the five that have the best worst pair, for all three kinds of eyes. Can you beat Okabe and Ito?
@@ -232,19 +247,13 @@ On white, black (21), blue (5.2), vermilion (3.9), bluish green (3.4) and reddis
 <details>
 <summary>Some answers</summary>
 
-- **Your own palette:** with 20,000 random tries, our worst pair was 0.27 apart. That's much better than 0.080, but we only needed five colors, and not eight. Look at your colors as well: a program doesn't know what is beautiful.
+- **Your own palette:** we did 20,000 random tries, and we did that ten times. Our worst pair was 0.23 to 0.27 apart. That's much better than 0.080, but we only needed five colors, and not eight. Look at your colors as well: a program doesn't know what is beautiful.
 - **Without color:** put the name next to the line, or use dashes, patterns and shapes. That's the best rule of all: color may help, but it must never be the *only* difference.
 - **Your favorite game:** many games have a setting for this. Now you know what it does.
 
 </details>
 
-## How sure is this?
-
-The number of one in twelve is for men with ancestors from Europe. With ancestors from Asia it's about one in 20, and from Africa about one in 25. Women have it much less often. It comes from the X chromosome, and women have two of those.
-
-Our pictures show the strongest kind, in which the cones aren't there at all. For most people who are color-blind, one kind of cones only works differently. They see something in between. And nobody can know exactly what somebody else sees. The nine numbers tell you which colors look the same, not what it feels like.
-
-There is also a third kind, without the cones for short waves. That's very rare, and you need a different calculation for it.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -253,7 +262,5 @@ There is also a third kind, without the cones for short waves. That's very rare,
 - **The palette for everybody, and the numbers for other parts of the world:** [Color Universal Design](https://jfly.uni-koeln.de/color/), by Masataka Okabe and Kei Ito.
 - **The page full of dots:** [Ishihara test](https://en.wikipedia.org/wiki/Ishihara_test) on Wikipedia.
 - **How different two colors look:** [Oklab](https://bottosson.github.io/posts/oklab/), by Björn Ottosson, 2020.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [The map that lies](../4_the_map_that_lies/the_map_that_lies.md)

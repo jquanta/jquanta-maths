@@ -177,6 +177,10 @@ digits, the <em>ISBN</em>. The last digit doesn&#39;t tell you anything
 about the book. It is there to catch mistakes. Bank cards and bank
 accounts have the same kind of digits. But some of them are much better
 at it than others.</p>
+<p><strong>Guess first:</strong> by accident, you swap two digits next
+to each other, so you type 54 instead of 45. Which number
+<em>always</em> notices that: the number of <strong>a book</strong>, of
+<strong>a bank card</strong>, or of <strong>a bank account</strong>?</p>
 <h2 id="step-1-the-number-of-a-book">Step 1: the number of a book</h2>
 <p>This is the rule for an ISBN. Go from left to right. The first digit
 counts once, the second one three times, the third one once, the fourth
@@ -399,12 +403,37 @@ three checks?</p>
 </tr>
 </tbody>
 </table>
-<p>A bank account has two check digits instead of one. And 97 is a prime
-number, the largest one with two digits. If you swap two digits, the
-number changes by 9, 18, 27 and so on up to 81, sometimes with zeros
-behind it. You can never divide that by 97.</p>
+<p>So only <strong>a bank account</strong> always notices it. It has two
+check digits instead of one. And 97 is a prime number, the largest one
+with two digits. If you swap two digits, the number changes by 9, 18, 27
+and so on up to 81, sometimes with zeros behind it. You can never divide
+that by 97.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> what your program says about one wrong
+digit. You tried them all, and you know why. For the swaps, you tried
+only some of the numbers, but every pair at least once. The sums explain
+the rest.</li>
+<li><strong>From real sources:</strong> the three rules, and the
+examples of a card and an account.</li>
+<li><strong>By chance:</strong> how many random numbers are good by
+luck. You get something else every time, but it&#39;s always close to 1 in
+10 or 1 in 100.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Other mistakes,</strong> such as a digit that you forget, or
+two mistakes at the same time.</li>
+<li><strong>A good number that is the wrong one.</strong> If you type
+the account of somebody else without a mistake, every check says that
+it&#39;s fine.</li>
+<li><strong>People who cheat.</strong> Everybody can calculate a check
+digit, so it doesn&#39;t stop them.</li>
+</ul>
+<p>So if the check says &quot;wrong&quot;, that is certain. If it says &quot;good&quot;, it
+only means that you probably made no typing mistake.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Make the last digit yourself:</strong> you know the first 12
@@ -421,6 +450,11 @@ swaps did it miss? And why did some books have an X at the end?</li>
 <summary>Some answers</summary>
 
 <ul>
+<li><strong>Make the last digit yourself:</strong> try the ten digits,
+until <code>isIsbn</code> says yes. Or calculate it: add up the first 12
+digits with your rule, and see how much you need to get to the next
+number that ends in a 0. For <code>978030640615</code> you get 93, so
+the last digit is a <strong>7</strong>.</li>
 <li><strong>A letter and a digit:</strong> <code>1B</code>,
 <code>2M</code> and <code>3X</code>. The B is 11, so <code>1B</code>
 becomes 111. And <code>B1</code> becomes 111 too! In a real IBAN it&#39;s
@@ -428,18 +462,13 @@ hardly a problem, because every country has fixed places for the
 letters.</li>
 <li><strong>The old books:</strong> it missed nothing, because 11 is a
 prime number as well. But then the last &quot;digit&quot; is sometimes 10. They
-wrote that as an X, like the Romans did.</li>
+wrote that as an X, like the Romans did. About 1 in 11 books had
+one.</li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>What your program says about one wrong digit is certain: you tried
-them all, and you know why. For the swaps, you tried only some of the
-numbers, but every pair at least once. The sums explain the rest.</p>
-<p>A good number is not always the <em>right</em> number. If you type
-the account of somebody else without a mistake, every check says that
-it&#39;s fine. And a check digit doesn&#39;t stop somebody who cheats, because
-everybody can calculate it.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Books, and other check digits:</strong> <a href="https://en.wikipedia.org/wiki/Check_digit">Check digit</a> and <a href="https://en.wikipedia.org/wiki/ISBN">ISBN</a> on Wikipedia.</li>
@@ -448,8 +477,6 @@ on Wikipedia.</li>
 <li><strong>Bank accounts, and the example:</strong> <a href="https://en.wikipedia.org/wiki/International_Bank_Account_Number">International
 Bank Account Number</a> on Wikipedia.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../2_how_strong_is_a_password/how_strong_is_a_password.html">How
 strong is a password?</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>

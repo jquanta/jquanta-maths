@@ -13,6 +13,8 @@ In 2026, a group in the United States looked at the homepages of a million websi
 
 There is a rule for this, with a number in it. In this exercise, you make that rule yourself.
 
+**Guess first:** a website has an orange button with the words "Pay now". Which letters can you read best on it: **white** ones, **black** ones, or is there **no difference**?
+
 ## Step 1: half of the light
 
 The lamps of a screen go from 0 to 255. So 128 should be half of the light, right?
@@ -147,7 +149,7 @@ These are the rules for websites:
 | Normal text | At least 4.5 |
 | Large text | At least 3 |
 
-Make a type `Sign`, with a text and two colors. Which of these six can you use for normal text? Which ones for large text? Guess first!
+Make a type `Sign`, with a text and two colors. Which of these six can you use for normal text? Which ones for large text?
 
 | Sign | Letters | Background |
 |---|---|---|
@@ -174,7 +176,7 @@ This is how websites write a color: two signs for each lamp, in the *hexadecimal
 | Closed today | 2.85 | No | No |
 | No entry | 2.44 | No | No |
 
-An orange button with white letters is very common. With *black* letters, the contrast is almost four times as high!
+An orange button with white letters is very common. With **black** letters, the contrast is almost four times as high!
 
 </details>
 
@@ -199,34 +201,39 @@ Take a photo of a sign, a menu or a book cover that is hard to read. Open it in 
 
 Then do it for a website that you use every day.
 
+## How sure is this?
+
+- **Exact:** the contrast of two colors, with this formula.
+- **From real sources:** the two formulas, the numbers 4.5 and 3, and the million homepages. The rules are called WCAG, and many countries use them. In the European Union, a law says since June 2025 that everybody must be able to use web shops, banks and the websites of trains and buses.
+- **Our choice:** the six signs.
+
+**Left out:**
+
+- **The letters.** The formula doesn't know how thin they are.
+- **You.** It doesn't know how tired you are, or how old.
+- **The light around you.** The 0.05 stands for a little light on the screen, and not for bright sun.
+
+The 4.5 is a choice, but not a random one. A contrast of 3 is enough for good eyes. People of around 80 often need 1.5 times as much, and 3 × 1.5 = 4.5. So a sign with 4.4 isn't suddenly impossible to read. Calculate first, and then also ask a real person.
+
 ## Extra challenges
 
 - **A bright day:** the sun shines on your phone. Let the light from outside be 0.5 instead of 0.05. What is left of the contrast of black on white?
-- **Repair it:** write a method that makes the letters of a sign darker in small steps, until you can read it.
+- **Repair it:** write a method that makes the letters of a sign darker in small steps, until you can read it. Does it work for all signs?
 
 <details>
 <summary>Some answers</summary>
 
 - **A bright day:** (1 + 0.5) ÷ (0 + 0.5) = **3**. So even the best text is only just good enough for large letters. That's why your phone makes the screen brighter outside.
-- **Repair it:** work with the light, so multiply all three numbers of `LinearRgb` by 0.95 every time. Then the color stays the same, and only gets darker.
+- **Repair it:** work with the light, so multiply all three numbers of `LinearRgb` by 0.95 every time. Then the color stays the same, and only gets darker. The gray of "Closed today" needs 11 steps, and becomes `#767676`. But the blue of "No entry" never gets there, because its background is black! There you need *lighter* letters. Mix in 5% white every time, and after 3 steps you have `#6969ff`.
 
 </details>
 
-## How sure is this?
-
-The two formulas and the numbers 4.5 and 3 come from the rules for websites, WCAG. Many countries use them. In the European Union, a law says since June 2025 that everybody must be able to use web shops, banks and the websites of trains and buses.
-
-The 4.5 is a choice, but not a random one. A contrast of 3 is enough for good eyes. People of around 80 often need 1.5 times as much, and 3 × 1.5 = 4.5.
-
-The formula only looks at two colors. It doesn't know which letters you use, how thin they are, or how tired you are. The people who make the rules are still working on a new version. So calculate first, and then also ask a real person.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The rules and the formulas:** [Web Content Accessibility Guidelines 2.2](https://www.w3.org/TR/WCAG22/), and the page that explains [the number 4.5](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html).
 - **The million homepages:** [The WebAIM Million](https://webaim.org/projects/million/), 2026: 83.9% had text with a low contrast.
 - **The law:** [European Accessibility Act](https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en), from the European Commission.
-- **Our choice:** the six signs. We invented them.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [One in twelve](../3_one_in_twelve/one_in_twelve.md)

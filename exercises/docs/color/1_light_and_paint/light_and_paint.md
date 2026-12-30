@@ -11,6 +11,8 @@
 
 Every color on your screen is made by three tiny lamps: a red, a green and a blue one. A printer makes the same picture with ink. Still, the picture never looks exactly the same on paper. So everybody who makes books, posters or packages has to translate colors between the two. In this exercise, you find out why that is needed.
 
+**Guess first:** there is no brown in a rainbow. So what is brown: a **dark green**, a **dark orange**, or **all colors together**?
+
 ## Step 1: three lamps
 
 You can tell each lamp of the screen how bright it must be, with a whole number from 0 (off) to 255. Together, the three numbers are a color:
@@ -190,7 +192,7 @@ Give `Rgb` a method `times`, that makes a color brighter or darker. Make orange 
 
 Orange times 0.4 is (102, 56, 0), and you call that brown. And the mix times 3 is (216, 171, 108): a light, pale orange.
 
-So **brown is dark orange**. A color is only brown for you if you see something brighter next to it. In a dark room, with nothing else to look at, the same light looks orange.
+So brown is **dark orange**. A color is only brown for you if you see something brighter next to it. In a dark room, with nothing else to look at, the same light looks orange.
 
 </details>
 
@@ -218,6 +220,20 @@ That's cheaper, and the paper dries faster. That's why your printer has four col
 
 </details>
 
+## How sure is this?
+
+- **Exact:** the light of lamps adds up, and the calculations with our numbers.
+- **From real sources:** cyan, magenta, yellow and black ink, and that brown is dark orange.
+- **Our choice:** the numbers of the paints and the car.
+
+**Left out:**
+
+- **How much light it really is.** The numbers of a screen are *not* the amount of light. 128 gives much less than half of the light of 255. That's the start of the next exercise.
+- **All the other colors of the rainbow.** Real paint sends back a different part of each of them, and we use only three.
+- **Dirty ink.** Real cyan, magenta and yellow together make a dark brown, and not black.
+
+So our numbers tell you which *kind* of color you get, but not exactly which one. Companies measure what each screen and each printer does, and write that down in a *color profile*.
+
 ## Extra challenges
 
 - **A blue car:** a blue car stands under a yellow lamp, (255, 255, 0). Its paint sends back 0.1 of the red, 0.2 of the green and 0.8 of the blue light. Which color does it have?
@@ -233,19 +249,12 @@ That's cheaper, and the paper dries faster. That's why your printer has four col
 
 </details>
 
-## How sure is this?
-
-Adding the light of lamps is really how it works. But the numbers of a screen are *not* the amount of light. 128 gives much less than half of the light of 255. The full lamps in this exercise don't notice that, but it's the start of the next exercise.
-
-For ink and paint, three numbers are too few. Real paint has its own part for every color of the rainbow. Real ink is never perfect either: cyan, magenta and yellow together make a dark brown rather than black. And a printer can't make every color of the screen. So companies measure what each screen and each printer does, and write that down in a *color profile*. Our paints are invented.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Ink, and why there is black:** [CMYK color model](https://en.wikipedia.org/wiki/CMYK_color_model) on Wikipedia.
 - **Light:** [Additive color](https://en.wikipedia.org/wiki/Additive_color) on Wikipedia.
 - **Brown is dark orange:** [Brown](https://en.wikipedia.org/wiki/Brown) on Wikipedia.
-- **Our choice:** the numbers of the paints and the car.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Can you read this?](../2_can_you_read_this/can_you_read_this.md)

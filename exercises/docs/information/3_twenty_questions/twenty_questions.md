@@ -11,6 +11,8 @@
 
 If you read "Thank y", you know what comes next. The last two letters hardly tell you anything. So a text contains less than it seems. How much less? The answer tells you how small a file can become, and it works for every language, even for the one inside your cells.
 
+**Guess first:** you know one letter of an English text, and you want to know the next one. You may only ask questions with yes or no as the answer. How many do you need on average, if you ask them as well as possible: about **1**, about **3** or about **5**?
+
 ## Step 1: a number under a million
 
 Your friend thinks of a whole number from 1 to 1,000,000. You may only ask questions with yes or no. What is the best question to begin with?
@@ -73,7 +75,7 @@ If somebody is looking for a word and tells you "it has a Z", that helps a lot. 
 
 A Z gives you many bits, but you almost never get one. So take the average: multiply the bits of every letter by its chance, and add them all up. This average is called the **entropy** of the text. Write a method `entropy(String text)`.
 
-There are also `Text.DUTCH` and `Text.DANISH`, with the same declaration. Guess first: which language gives you the most information in every letter?
+There are also `Text.DUTCH` and `Text.DANISH`, with the same declaration. Which language gives you the most information in every letter?
 
 <details>
 <summary>The answer</summary>
@@ -130,11 +132,11 @@ for (int i = known; i < text.length(); i++) {
 
 | | Without help | If you know the letter before |
 |---|---|---|
-| English | 4.08 bits | 3.18 bits |
+| English | 4.08 bits | **3.18 bits** |
 | Danish | 4.08 bits | 3.18 bits |
 | Dutch | 4.01 bits | 3.02 bits |
 
-Knowing one letter saves you about one question for every next letter.
+So you need about **3** questions. Knowing one letter saves you about one question for every next letter.
 
 </details>
 
@@ -196,6 +198,20 @@ So this is the rule: **what you can predict, you can leave out.** What you can't
 
 </details>
 
+## How sure is this?
+
+- **Exact:** the entropy of these four texts.
+- **From real sources:** the texts, the DNA, and the people who guessed the next letter.
+- **Our choice:** to use only one text for each language. It does help that it's the same text three times.
+
+**Left out:**
+
+- **Other texts.** One text is not a language. The declaration uses the word "right" much more often than you do, and that changes the numbers a little.
+- **Everything that you know about the world.** Letter by letter, English has 4.1 bits. If you know the language, it's about 1. Both are true: they are answers to different questions.
+- **Longer patterns in DNA.** "You can't predict DNA" is only true for looking at a few letters. Groups of three letters are the recipe for a protein. In [Read the DNA](https://jquanta.dev/biology/docs/read_the_dna.html), you can read those.
+
+So the entropy is not one fixed number for a language. It always depends on what you look at, and on what you know already.
+
 ## Extra challenges
 
 - **Your own language:** find a long text in another language. Is its entropy close to that of the other three?
@@ -205,16 +221,25 @@ So this is the rule: **what you can predict, you can leave out.** What you can't
 <details>
 <summary>Some answers</summary>
 
-- **An honest test:** knowing more letters helps at first, and then it gets worse. About half of the groups of 6 letters in the second half are not in your lists at all.
-- **Twenty questions about anything:** more than a billion. Ten more questions make it about a thousand times more.
+- **Your own language:** it can't be more than log₂ of the number of different characters. With 27 of them, that's 4.75 bits. A language that writes with thousands of different signs, such as Chinese, can go much higher.
+- **An honest test:** knowing more letters helps at first, and then it gets worse. This is how often our guess was right for English:
+
+  | Letters that you know | Right | Not in your lists |
+  |---|---|---|
+  | 0 | 17% | 0% |
+  | 1 | 28% | 0% |
+  | 2 | 45% | 1% |
+  | 3 | **54%** | 11% |
+  | 4 | 50% | 26% |
+  | 5 | 43% | 39% |
+  | 6 | 37% | 50% |
+
+  With 6 letters, half of the groups in the second half are not in your lists at all.
+- **Twenty questions about anything:** 2³⁰ = 1,073,741,824, so more than a billion. Ten more questions make it 1024 times more.
 
 </details>
 
-## How sure is this?
-
-One text is not a language. The declaration uses the word "right" much more often than you do, and that changes the numbers a little. If you compare languages, it does help that it's the same text three times.
-
-The entropy depends on what you look at. Letter by letter, English has 4.1 bits, and if you know the language, about 1. Both are true: they are answers to different questions. In the same way, "you can't predict DNA" is only true for looking at one or two letters. There are patterns in it that you don't see like that, because groups of three letters are the recipe for a protein. In [Read the DNA](https://jquanta.dev/biology/docs/read_the_dna.html), you can read those.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -222,7 +247,5 @@ The entropy depends on what you look at. Letter by letter, English has 4.1 bits,
 - **The three texts:** the [Universal Declaration of Human Rights](https://www.un.org/en/about-us/universal-declaration-of-human-rights) of the United Nations, from the package [udhr](https://www.npmjs.com/package/udhr).
 - **The DNA:** [plasmid pPCP1 of *Yersinia pestis*](https://www.ncbi.nlm.nih.gov/nuccore/NC_005816), from the database of the NCBI.
 - **More about it:** [Entropy](https://en.wikipedia.org/wiki/Entropy_(information_theory)) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [One dot for E](../4_one_dot_for_e/one_dot_for_e.md)

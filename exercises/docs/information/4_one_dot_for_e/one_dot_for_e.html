@@ -180,6 +180,10 @@ need most? Those got the shortest codes. In the Morse code of today, E
 is one dot, and Q is dash, dash, dot, dash.</p>
 <p>Your computer does it differently: every letter takes 8 bits, the E
 as well as the Q. What a waste!</p>
+<p><strong>Guess first:</strong> you zip a file, and it becomes much
+smaller. Then you zip the zip file <em>again</em>. What happens: does it
+become <strong>half as large again</strong>, <strong>a bit
+smaller</strong>, or <strong>a bit larger</strong>?</p>
 <h2 id="step-1-how-short-can-it-be">Step 1: how short can it be?</h2>
 <p>Take this message: <code>SEE THE THREE TREES</code>. It has 19
 characters, so your computer uses 19 × 8 = 152 bits.</p>
@@ -329,6 +333,27 @@ first. But the total is always 47.</p>
 again. Start at the top of the tree. Every bit tells you to go left or
 right. If you&#39;re at a leaf, write down its letter, and go back to the
 top.</p>
+<details>
+<summary>The answer</summary>
+
+<div class="sourceCode" id="cb6"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="dt">static</span> <span class="bu">String</span> <span class="fu">decode</span><span class="op">(</span>Bits bits<span class="op">,</span> Tree tree<span class="op">)</span> <span class="op">{</span></span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>    <span class="bu">StringBuilder</span> text <span class="op">=</span> <span class="kw">new</span> <span class="bu">StringBuilder</span><span class="op">();</span></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>    Tree here <span class="op">=</span> tree<span class="op">;</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> <span class="op">(</span><span class="dt">int</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> bits<span class="op">.</span><span class="fu">size</span><span class="op">();</span> i<span class="op">++)</span> <span class="op">{</span></span>
+<span id="cb6-5"><a href="#cb6-5" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>here <span class="kw">instanceof</span> <span class="fu">Fork</span><span class="op">(</span>Tree left<span class="op">,</span> Tree right<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb6-6"><a href="#cb6-6" aria-hidden="true" tabindex="-1"></a>            here <span class="op">=</span> bits<span class="op">.</span><span class="fu">get</span><span class="op">(</span>i<span class="op">)</span> <span class="op">?</span> right <span class="op">:</span> left<span class="op">;</span></span>
+<span id="cb6-7"><a href="#cb6-7" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-8"><a href="#cb6-8" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="op">(</span>here <span class="kw">instanceof</span> <span class="fu">Leaf</span><span class="op">(</span><span class="dt">char</span> letter<span class="op">,</span> <span class="dt">int</span> count<span class="op">))</span> <span class="op">{</span></span>
+<span id="cb6-9"><a href="#cb6-9" aria-hidden="true" tabindex="-1"></a>            text<span class="op">.</span><span class="fu">append</span><span class="op">(</span>letter<span class="op">);</span></span>
+<span id="cb6-10"><a href="#cb6-10" aria-hidden="true" tabindex="-1"></a>            here <span class="op">=</span> tree<span class="op">;</span></span>
+<span id="cb6-11"><a href="#cb6-11" aria-hidden="true" tabindex="-1"></a>        <span class="op">}</span></span>
+<span id="cb6-12"><a href="#cb6-12" aria-hidden="true" tabindex="-1"></a>    <span class="op">}</span></span>
+<span id="cb6-13"><a href="#cb6-13" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> text<span class="op">.</span><span class="fu">toString</span><span class="op">();</span></span>
+<span id="cb6-14"><a href="#cb6-14" aria-hidden="true" tabindex="-1"></a><span class="op">}</span></span></code></pre></div>
+<p>You never have to guess where a letter ends: that&#39;s where you reach a
+leaf.</p>
+</details>
+
 <h2 id="step-5-a-whole-text">Step 5: a whole text</h2>
 <p><code>Text.ENGLISH.read()</code> gives you the Universal Declaration
 of Human Rights, with all its capitals, commas and new lines. How many
@@ -421,15 +446,37 @@ the declaration? And for <code>SEE THE THREE TREES</code>?</p>
 <p>For a long text, the tree costs almost nothing. For a short message,
 it&#39;s more than the message itself. With fewer letters, you soon lose
 more than you win.</p>
-<p>Zipping twice doesn&#39;t help: the second time, it even gets a few bytes
-<em>larger</em>. After the first time, all patterns are gone, and the
-bits look random. If zipping always made a file smaller, you could do it
-again and again, until nothing was left. And you can&#39;t get a whole book
-back from nothing.</p>
+<p>Zipping twice doesn&#39;t help: the second time, it even gets <strong>a
+bit larger</strong>. For us, it was 11 bytes. After the first time, all
+patterns are gone, and the bits look random. If zipping always made a
+file smaller, you could do it again and again, until nothing was left.
+And you can&#39;t get a whole book back from nothing.</p>
 <p>So what was it that disappeared? Only what you could have
 predicted.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> Huffman&#39;s code is the best one, if every
+character gets its own code and you know how often each one occurs. That
+is proved.</li>
+<li><strong>From real sources:</strong> the text, and what ZIP
+does.</li>
+<li><strong>Our choice:</strong> 12 bits for every letter of the tree.
+Some codes in the declaration are 13 bits long, and that just fits in 4
+bits. ZIP stores its tree in a smarter way.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Looking at more than one character at a time.</strong> Then
+you can do better, as ZIP does.</li>
+<li><strong>Who really invented it.</strong> The story about Vail and
+the newspaper is told often. But Morse and Vail didn&#39;t agree about who
+invented what, and historians still don&#39;t.</li>
+</ul>
+<p>With another text, you get other codes and other sizes. But the
+entropy stays the limit for every code that gives each letter its own
+row of bits.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Another language:</strong> make a code for English, and use
@@ -446,23 +493,27 @@ Huffman there. Try your own code instead of the zip.</li>
 
 <ul>
 <li><strong>Another language:</strong> some letters are missing, such as
-the ø and the å of Danish. They have no code at all. So give every
-letter that can occur a code, even if you have never seen it.</li>
+the ø and the å of Danish. They have no code at all. Danish has 9 of
+such characters, and Dutch has 7. So give every character that can occur
+a code, even if you have never seen it: count it once. With that code
+for English, the text in Dutch takes 7181 bytes instead of 6853, and the
+one in Danish 6330 instead of 5987. That&#39;s only 5% or 6% longer, because
+many letters are common in all three languages.</li>
 <li><strong>The worst text:</strong> one where every character occurs
 equally often, such as random bytes. If there are 256 different ones,
 your tree is completely flat: 8 bits for each.</li>
+<li><strong>A photo:</strong> give every <em>number</em> a code, not
+every letter. For a strength of 3, there are 270,336 numbers, and 85% of
+them is 0. Your code takes 54,110 bytes, without the tree. The zip was
+smaller, with 50,461! Even a 0 costs you one bit, and there are so many
+of them. A real JPEG has a trick for that: it uses one code for a whole
+row of zeros. If we do that, it takes only <strong>33,377</strong>
+bytes.</li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>It is proved that Huffman&#39;s code is the best one, if every character
-gets its own code and you know how often each one occurs. If you look at
-more than one character at a time, you can do better, as ZIP does.</p>
-<p>Our 12 bits for every letter of the tree is an estimate. Some codes
-in the declaration are 13 bits long, and that just fits in 4 bits. ZIP
-stores its tree in a smarter way. The story about Vail and the newspaper
-is told often, but Morse and Vail didn&#39;t agree about who invented what,
-and historians still don&#39;t.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Huffman and his exam:</strong> <a href="https://en.wikipedia.org/wiki/Huffman_coding">Huffman coding</a>
@@ -476,8 +527,6 @@ Wikipedia.</li>
 Declaration of Human Rights</a> of the United Nations, from the package
 <a href="https://www.npmjs.com/package/udhr">udhr</a>.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../5_a_message_that_repairs_itself/a_message_that_repairs_itself.html">A
 message that repairs itself</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
