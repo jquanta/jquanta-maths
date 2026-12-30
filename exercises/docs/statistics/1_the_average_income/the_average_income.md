@@ -1,6 +1,6 @@
 # The average income
 
-**A street earns half a million euros a year, on average. But nobody in the street is rich, except one. What is wrong with the average?**
+**In this street, people earn half a million euros a year, on average. But nobody there is rich, except one. What is wrong with the average?**
 
 ![A row of nine small houses and one very large villa. A line for the mean is far above all the small houses](street.svg)
 
@@ -10,6 +10,8 @@
 - **You get:** an empty file
 
 You read it in the news all the time: the average income, the average price of a house, the average wealth. It sounds like what a normal person has. Often it isn't. In this exercise, you find out when you can trust an average, and what you can use instead.
+
+**Guess first:** suppose that everybody in the Netherlands puts everything they own together, and shares it equally. Now look at a household in the middle: half of the others own more, and half own less. How much does it own today, compared with that equal share: **about as much**, **about three quarters** or **less than half**?
 
 ## Step 1: a type for an income
 
@@ -156,7 +158,7 @@ Even the tallest person ever changes the mean by only 10 cm. Nobody can be a hun
 
 These are the real numbers of the Netherlands, for 2024:
 
-- All households *together* have 2754 billion euros. That is everything they own, such as a house and savings, without their debts.
+- All households *together* have 2754 billion euros. That is everything they own, such as a house and savings. What they still have to pay back is taken off.
 - There are 8.3 million households.
 - The household in the middle has 135,500 euros.
 
@@ -165,7 +167,7 @@ How much is the mean? And how many times the median is that?
 <details>
 <summary>The answer</summary>
 
-The mean is about **332,000 euros**, and that's **2.4 times** as much as the median. So most households have much less than the average.
+The mean is about **332,000 euros**, and that's **2.4 times** as much as the median. The household in the middle has only 41% of the equal share, so **less than half**. Most households have much less than the average.
 
 For income, the difference is smaller. The mean is 41,900 euros and the median is 36,500 euros.
 
@@ -190,6 +192,20 @@ Neither of them lies. But if somebody only tells you "the average", ask which on
 
 </details>
 
+## How sure is this?
+
+- **Exact:** the mean and the median of the street.
+- **From real sources:** the numbers of the Netherlands, and how tall Robert Wadlow was.
+- **Our choice:** the street, its people and the football player.
+
+**Left out:**
+
+- **What things are worth.** Nobody knows exactly what a house or a company is worth, until somebody buys it.
+- **How many people share it.** A family of five needs more money than one person. Statistics Netherlands corrects the incomes for that. In our street, we didn't.
+- **A bad year.** Somebody with their own company can lose money, and earn *less* than nothing. Our type `Income` refuses that.
+
+The real numbers for 2024 can still change a little. But the mean wealth is more than twice the median, and a small change doesn't alter that.
+
 ## Extra challenges
 
 - **Almost everybody above average:** can 9 out of 10 people earn *more* than the mean? Find ten incomes for that.
@@ -200,20 +216,16 @@ Neither of them lies. But if somebody only tells you "the average", ask which on
 <summary>Some answers</summary>
 
 - **Almost everybody above average:** yes. For example, nine people earn 40,000 euros, and one earns nothing. The mean is 36,000.
-- **More legs than average:** a few people have one leg or none, and nobody has three. So the mean is a tiny bit less than 2.
+- **More legs than average:** a few people have one leg or none, and almost nobody has three. So the mean is a tiny bit less than 2.
+- **The middle half:** it is 11,000 euros wide before the football player comes, and 14,250 euros after. But `stdDev()`, which tells how far the values usually are from the mean, goes from about 9,300 to about 1,570,000 euros! So `iqr()` belongs with the median: one very rich neighbor hardly changes it.
 
 </details>
 
-## How sure is this?
-
-The mean and the median of the street are exact. The numbers of the Netherlands are counted for almost all households, but it's not easy to say what a house or a company is worth. The numbers for 2024 can still change a little. The incomes are per household, and corrected for how many people live there.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Income and wealth in the Netherlands:** [Materiële welvaart](https://www.cbs.nl/nl-nl/visualisaties/monitor-brede-welvaart-en-de-sustainable-development-goals/verdeling/verdeling-materiele-welvaart) by Statistics Netherlands (in Dutch). It has the medians, the mean income, and the total wealth. We calculated the mean wealth.
 - **The tallest person:** [Robert Wadlow](https://en.wikipedia.org/wiki/Robert_Wadlow) on Wikipedia.
-- **Our choice:** the street, its people, and the football player.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Ask a thousand people](../2_ask_a_thousand/ask_a_thousand.md)

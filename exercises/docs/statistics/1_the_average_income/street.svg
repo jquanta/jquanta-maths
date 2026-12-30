@@ -14,7 +14,7 @@
 <rect x="570" y="130" width="180" height="242" fill="#d98200"/><path d="M556 130L660 76L764 130Z" fill="#59616d"/>
 <rect x="590" y="156" width="34" height="38" fill="#f4f7fb"/><rect x="642" y="156" width="34" height="38" fill="#f4f7fb"/><rect x="694" y="156" width="34" height="38" fill="#f4f7fb"/><rect x="590" y="216" width="34" height="38" fill="#f4f7fb"/><rect x="642" y="216" width="34" height="38" fill="#f4f7fb"/><rect x="694" y="216" width="34" height="38" fill="#f4f7fb"/><rect x="590" y="276" width="34" height="38" fill="#f4f7fb"/><rect x="642" y="276" width="34" height="38" fill="#f4f7fb"/><rect x="694" y="276" width="34" height="38" fill="#f4f7fb"/><rect x="642" y="332" width="34" height="40" fill="#f4f7fb"/>
 <path d="M30 200H556" stroke="#c8452f" stroke-width="4" stroke-dasharray="10 7"/><text x="36" y="186" text-anchor="start" fill="#c8452f" font-weight="bold">Mean: 533,300 euros</text>
-<text x="281" y="402" text-anchor="middle" fill="#1f5fa8">36,000 euros is in the middle</text>
+<text x="281" y="402" text-anchor="middle" fill="#1f5fa8">24,000 to 53,000 euros each</text>
 <text x="660" y="402" text-anchor="middle">5,000,000 euros</text>
 
 </svg>

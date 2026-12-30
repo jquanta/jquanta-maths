@@ -11,6 +11,8 @@
 
 Friesland, in the north of the Netherlands, has eleven old cities. In a very cold winter, people skate past all of them in one day: the *Elfstedentocht*, almost 200 km. Now all eleven get a new cable for fast internet. Cable is expensive, so you want as few kilometers as possible.
 
+**Guess first:** in the cheapest network, one cut is enough to split it into two. How much longer is the shortest network that survives *every* single cut: **about 10%**, **about half as much again** or **about twice as long**?
+
 | City | North | East |
 |---|---|---|
 | Leeuwarden | 53.20 | 5.80 |
@@ -163,15 +165,30 @@ Take the ring of the Elfstedentocht, in the order of the table, and back to Leeu
 <details>
 <summary>The answer</summary>
 
-**157.3 km**, so 11 km shorter than the cheapest tree with a backup! Whoever knows from the start that it must be safe, builds something else than somebody who repairs it later.
+**157.3 km**, so 11 km shorter than the cheapest tree with a backup! It's 45% longer than the cheapest network, so **about half as much again**. Whoever knows from the start that it must be safe, builds something else than somebody who repairs it later.
 
 And there is no shorter ring. The skaters have been going around in the best possible order all the time. Finding that out is much harder than step 3, because being greedy doesn't work for a ring. Our solution tries all orders, but stops as soon as one gets too long.
 
 </details>
 
+## How sure is this?
+
+- **Exact:** the cheapest network and the shortest ring, for these places and straight lines.
+- **From real sources:** where the cities are, and the story of Borůvka.
+- **Our choice:** cables in a straight line, and one cut at a time.
+
+**Left out:**
+
+- **Lakes and houses.** Our lines go straight through them. The real tour is longer too, because ice doesn't go in a straight line.
+- **Rounded places.** We rounded them to 0.01 degree, so a distance can be up to a kilometer wrong.
+- **Two cuts at the same time.** Then the ring falls apart as well.
+
+So a real network would have other lengths. But the choice is real: cheap or safe. Cables for the internet often lie in a ring, for exactly this reason.
+
 ## Extra challenges
 
 - **Faster:** in the tree, a message from Stavoren to Sloten goes a long way around. How long is it? And after the backup of step 6?
+- **Another shape:** a safe network doesn't have to be a ring. Is there one that is shorter than the ring of the skaters?
 - **Your own country:** take ten cities that you know. Look up where they are, and find the cheapest network.
 - **Money:** a cable costs less if you dig next to a road that is open anyway. Make a weight that isn't a `Length`. What has to change in your program?
 
@@ -179,22 +196,18 @@ And there is no shorter ring. The skaters have been going around in the best pos
 <summary>Some answers</summary>
 
 - **Faster:** 46.6 km through the tree, and 19.5 km with the backup.
+- **Another shape:** no! In a safe network, every city needs at least two cables. So take the two shortest cables of each city, add them all, and divide by 2, because every cable has two ends. No safe network can be shorter than that. With this limit, our program can skip most networks without looking at them. It finds nothing shorter than 157.3 km. So the skaters have the shortest safe network of *any* shape.
 - **Money:** almost nothing, if your methods work for every kind of weight, just like the library.
 
 </details>
 
-## How sure is this?
-
-The places are rounded to 0.01 degree, so a distance can be up to a kilometer wrong. The straight lines go through lakes and houses, and the real tour is longer, because ice doesn't go in a straight line. Real internet cables usually do lie in rings, exactly because of the diggers.
-
-That the ring is the shortest *safe* network was not a question here. We only know that no other ring is shorter. Maybe there is a safe network of another shape that is better still.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The first solution:** [Borůvka's algorithm](https://en.wikipedia.org/wiki/Bor%C5%AFvka%27s_algorithm) and [Otakar Borůvka](https://en.wikipedia.org/wiki/Otakar_Bor%C5%AFvka) on Wikipedia. Our way in step 3 is the one of Joseph Kruskal, from 1956.
+- **Real cables in a ring:** [Self-healing ring](https://en.wikipedia.org/wiki/Self-healing_ring) on Wikipedia.
 - **How many trees there are:** [Cayley's formula](https://en.wikipedia.org/wiki/Cayley%27s_formula) on Wikipedia.
 - **The eleven cities:** [Elfstedentocht](https://en.wikipedia.org/wiki/Elfstedentocht) on Wikipedia. The places are from the pages of the cities and from [GeoNames](https://www.geonames.org/), which everybody may use under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We rounded them.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 These were the exercises about networks. Did you know that they began with a walk through a city? Read about it in [The bridges of Königsberg](../../level-3/1_the_bridges/the_bridges.md).

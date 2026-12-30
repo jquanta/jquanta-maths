@@ -13,6 +13,8 @@ In March 2025, a fire in one building for electricity closed Heathrow, the large
 
 Airlines like *hubs*: large airports where you change planes. The internet has them too, and so have power grids, a little. Is that a good way to build something that we can't do without?
 
+**Guess first:** a network has 400 airports, and a few of them are large hubs. You close the 20 airports with the most routes, so 5%. Which part of the other airports is still connected: **three quarters**, **half** or **a third**?
+
 ## Step 1: two networks
 
 Make two networks of 400 airports, with a `Graph` from the library:
@@ -81,7 +83,7 @@ Both survive it. With hubs, most airports are small, so a random one is almost a
 
 ## Step 4: an attack
 
-Now somebody chooses the airports: the 20 with the most routes. `Centrality.DEGREE.order(graph)` puts them in order for you. Guess first, for both networks.
+Now somebody chooses the airports: the 20 with the most routes. `Centrality.DEGREE.order(graph)` puts them in order for you. What happens to both networks?
 
 <details>
 <summary>The answer</summary>
@@ -91,7 +93,7 @@ Now somebody chooses the airports: the 20 with the most routes. `Centrality.DEGR
 | Grid | 100% | 100% |
 | Hubs | about 97% | about **33%** |
 
-The same network, the same number of airports, and now two thirds can't reach the largest group anymore.
+It's the same network and the same number of airports, but now only **a third** is still connected.
 
 </details>
 
@@ -132,24 +134,40 @@ The new routes don't make the hubs any stronger. They make sure that you don't a
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** the fire at Heathrow. The pattern is real too: strong against bad luck, weak against a planned attack. Researchers found it in maps of the real internet and of the web.
+- **Our choice:** both networks, the second route in 30% of the cases, and the attacks.
+
+**Left out:**
+
+- **Routes between hubs.** Real large airports have direct routes to each other, much more often than in our model.
+- **Another airport close by.** If one closes, some planes can land there.
+- **Trouble that spreads.** In a power grid, a line that fails pushes its power to other lines. Then those can fail as well. And power grids look less like our hubs than people once thought.
+
+So the percentages belong only to our model. But if a few points hold everything together, the order in which you lose them makes all the difference.
+
 ## Extra challenges
 
 - **A smarter attack:** after every airport that you close, count the routes again before you choose the next one. Is that worse?
 - **Another list:** `Centrality.BETWEENNESS` finds the airports that are most often on the shortest way between two others. Is that a better list for an attacker than the number of routes?
 - **Protect a few:** you can guard five airports, so that nobody can close them. Which ones? How much does it help?
 
-## How sure is this?
+<details>
+<summary>Some answers</summary>
 
-Our airports are invented, and so are the attacks. Real networks are different in important ways. Large airports have direct routes to each other, much more often than in our model. If one closes, planes can also land at another airport close by. Power grids look less like our hubs than people once thought. And there, a line that fails pushes its power to the other lines, which can then fail as well. "Still connected" doesn't tell anything about that.
+- **A smarter attack:** yes, but only a little: 29% is still connected, instead of 33%.
+- **Another list:** no. With this list, about 39% is still connected. The number of routes is easier to count, and here it's also the better list for an attacker.
+- **Protect a few:** guard the five largest hubs. Then the attack closes the 20 airports after those, and about 74% is still connected, instead of 33%. So you don't have to guard everything.
 
-So the percentages belong to our model. But the pattern has been found in many networks, also in maps of the real internet and the web: strong against bad luck, and weak against a planned attack.
+</details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Bad luck and attacks:** Réka Albert, Hawoong Jeong and Albert-László Barabási, [Error and attack tolerance of complex networks](https://arxiv.org/abs/cond-mat/0008064), 2000.
 - **Heathrow:** [London's Heathrow airport shut down by fire](https://www.pbs.org/newshour/world/londons-heathrow-airport-shut-down-by-fire-disrupting-travel-for-hundreds-of-thousands) by PBS News.
-- **How hubs grow:** [Barabási–Albert model](https://en.wikipedia.org/wiki/Barab%C3%A1si%E2%80%93Albert_model) on Wikipedia. Our second route in 30% of the cases is our own choice.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+- **How hubs grow:** [Barabási–Albert model](https://en.wikipedia.org/wiki/Barab%C3%A1si%E2%80%93Albert_model) on Wikipedia.
 
 **Next:** [The cheapest cable](../6_the_cheapest_cable/the_cheapest_cable.md)

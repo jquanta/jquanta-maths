@@ -21,6 +21,8 @@ These are real patients. "Helped" means that the stone was gone, or almost gone,
 | Small stones | helped 81 of 87 | helped 234 of 270 |
 | Large stones | helped 192 of 263 | helped 55 of 80 |
 
+**Guess first:** you have a kidney stone, but you don't know how large it is. You only have the numbers in the picture. What do you choose: **the operation**, **the keyhole**, or **it doesn't matter**?
+
 ## Step 1: which one is better?
 
 Make a type `Result`, with how many patients there were and how many of them were helped. Which results are impossible? Give it a method `success`, that gives back a `Probability`.
@@ -119,6 +121,8 @@ The line of the operation is *always* higher. But its dot is far to the right, w
 
 If you only see the two dots, you choose the wrong treatment.
 
+So what do you choose if you don't know how large your stone is? It's small or it's large, and in both cases **the operation** wins.
+
 </details>
 
 This is called **Simpson's paradox**, after the British statistician Edward Simpson.
@@ -139,6 +143,20 @@ Numbers alone can't tell you which of the two it is. You have to know how it wor
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** the 700 patients, their stones, and how many of them were helped.
+- **Our choice:** the example with the blood pressure.
+
+**Left out:**
+
+- **How the doctors chose.** Maybe the two groups were different in other ways too, that nobody wrote down.
+- **Luck.** The difference is small enough to be partly luck.
+- **Everything else that matters to a patient.** A large cut hurts more, and heals more slowly.
+- **Today.** This was in 1986. Now there are other treatments.
+
+So the paradox is real, but it doesn't prove that the operation is better. If you ever have a kidney stone, ask your doctor, and not this page.
+
 ## Extra challenges
 
 - **Your own paradox:** Ann and Ben shoot at a goal, on Saturday and on Sunday. Ann is better on both days, but Ben is better in the whole weekend. Can you find numbers for that, with 10 shots for each of them? Let your program check it.
@@ -149,21 +167,16 @@ Numbers alone can't tell you which of the two it is. You have to know how it wor
 <summary>Some answers</summary>
 
 - **Your own paradox:** Ann scores 1 of 1 and 3 of 9, and Ben scores 8 of 9 and 0 of 1. Ann has 4 goals, and Ben has 8.
-- **Chance decides:** both treatments get about the same patients, so the better one almost always wins, also without splitting. That's why good studies let chance decide.
+- **Chance decides:** both treatments get about the same patients. With 700 patients, the operation now wins in about 96% of the studies, also without splitting. That's why good studies let chance decide.
 - **Look for it:** yes, if many more people get a diploma.
 
 </details>
 
-## How sure is this?
-
-The numbers of the patients are real. But this doesn't prove that the operation is better, because the doctors chose who got what. Maybe the two groups were different in other ways too, that nobody wrote down. The difference is also small enough to be partly luck. And this was long ago: today, there are other treatments. A large cut hurts more and heals more slowly, and that's not in these numbers. If you ever have a kidney stone, ask your doctor, and not this page.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The patients:** C. R. Charig and others, [Comparison of treatment of renal calculi by open surgery, percutaneous nephrolithotomy, and extracorporeal shockwave lithotripsy](https://pmc.ncbi.nlm.nih.gov/articles/PMC1339981/), British Medical Journal, 1986.
-- **The table for small and large stones:** [Simpson's paradox](https://en.wikipedia.org/wiki/Simpson%27s_paradox) on Wikipedia, which also mentions Julious and Mullee, who wrote about it in 1994.
-- **Our choice:** the example with the blood pressure.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+- **The table for small and large stones:** [Simpson's paradox](https://en.wikipedia.org/wiki/Simpson%27s_paradox) on Wikipedia, and Julious and Mullee, [Confounding and Simpson's paradox](https://pmc.ncbi.nlm.nih.gov/articles/PMC2541623/), British Medical Journal, 1994.
 
 **Next:** [The planes that came back](../4_the_planes_that_came_back/the_planes_that_came_back.md)

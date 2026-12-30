@@ -173,9 +173,14 @@ simulation</li>
 <li><strong>You get:</strong> an empty file</li>
 </ul>
 <p>&quot;Scientists discover: this food makes you sleep longer!&quot; You see news
-like that every week, and a year later, it often turns out to be wrong.
-Not because somebody lied, but because of the way they looked for it. In
+like that all the time, and sometimes it turns out to be wrong. Nobody
+has to lie for that. It can come from the way they looked for it. In
 this exercise, you make that mistake yourself, on purpose.</p>
+<p><strong>Guess first:</strong> you test twenty kinds of food that do
+nothing. For each of them, the chance that it <em>seems</em> to work is
+only 5%. How large is the chance that at least one of the twenty seems
+to work: <strong>5%</strong>, <strong>25%</strong>, <strong>65%</strong>
+or <strong>95%</strong>?</p>
 <h2 id="step-1-an-experiment">Step 1: an experiment</h2>
 <p>Thirty students take part. Chance puts them into two groups of 15.
 One group eats a banana in the evening, and the other group doesn&#39;t. How
@@ -243,7 +248,7 @@ bananas.</p>
 
 <p>If the p-value is below <strong>5%</strong>, people call the result
 <em>significant</em>. The British statistician Ronald Fisher suggested
-that limit a hundred years ago, and it&#39;s still used everywhere.</p>
+that limit a hundred years ago, and many scientists still use it.</p>
 <h2 id="step-3-twenty-foods">Step 3: twenty foods</h2>
 <p>A banana does nothing, so try something else. Do your experiment for
 20 kinds of food, each with new students. Do you find something?</p>
@@ -275,8 +280,8 @@ you need.</p>
 That&#39;s what the limit means.</p>
 <p>With 20 foods, it&#39;s about <strong>64%</strong>! And calculated:</p>
 <div class="sourceCode" id="cb3"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="kw">new</span> <span class="fu">Probability</span><span class="op">(</span><span class="fl">0.05</span><span class="op">).</span><span class="fu">atLeastOnce</span><span class="op">(</span><span class="dv">20</span><span class="op">)</span></span></code></pre></div>
-<p>That&#39;s 64.2%. So most of the time, you find something that isn&#39;t
-there.</p>
+<p>That&#39;s 64.2%, so about <strong>65%</strong>. Most of the time, you
+find something that isn&#39;t there.</p>
 </details>
 
 <p>This is called <strong>p-hacking</strong>, if somebody does it on
@@ -327,9 +332,9 @@ it.</p>
 <h2 id="step-7-chocolate">Step 7: chocolate</h2>
 <p>In 2015, newspapers in many countries wrote that chocolate helps you
 lose weight. There was a real experiment, with 15 people. The journalist
-John Bohannon had set it up to show how easy it is to fool everybody. He
-measured <strong>18 things</strong>: weight, sleep, cholesterol, and so
-on.</p>
+John Bohannon had set it up to show how easy it is to fool everybody.
+The team measured <strong>18 things</strong>: weight, sleep,
+cholesterol, and so on.</p>
 <p>How large was the chance that at least one of them was
 significant?</p>
 <details>
@@ -341,6 +346,30 @@ also wrote that he had a 60% chance.</p>
 makes you sleep better.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> the 64.2%, the 4.9% and the 60.3%, if the
+tests have nothing to do with each other.</li>
+<li><strong>From real sources:</strong> the limit of 5%, and the
+experiment with chocolate.</li>
+<li><strong>Our choice:</strong> the foods, the students and how long
+they sleep.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Tests that belong together.</strong> If you measure 18
+things about the <em>same</em> people, they are connected. Somebody who
+sleeps badly may also be tired and eat more. Then the chance is
+different, but the problem stays.</li>
+<li><strong>Real nights.</strong> In our world, everybody sleeps equally
+well on average. Real people are different, and that makes a small group
+even less sure.</li>
+<li><strong>Foods that work.</strong> Here, we know that nothing works.
+A real scientist doesn&#39;t know that.</li>
+</ul>
+<p>A significant result is not always nonsense! It&#39;s a reason to look
+again. If several experiments with many people all find the same, you
+can trust it.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>A food that works:</strong> let one food give you 30 minutes
@@ -357,23 +386,26 @@ only <em>significant</em> or not. What do you learn from it?</li>
 <summary>Some answers</summary>
 
 <ul>
-<li><strong>A food that works:</strong> with 15 students, you miss it
-most of the time. You need about 45 in each group.</li>
+<li><strong>A food that works:</strong> with 15 students in each group,
+you find it only 35% of the time. For 80%, you need about 45 in each
+group. So a small experiment finds things that aren&#39;t there,
+<em>and</em> misses things that are.</li>
 <li><strong>What does it mean?</strong> no! 4% is the chance of a result
 like this <em>if the food does nothing</em>. That&#39;s not the chance
 <em>that</em> it does nothing. If almost no food works, then most of the
 significant results are still luck.</li>
+<li><strong>How large?</strong> You see how much you don&#39;t know. For our
+food 18, the mean is probably from 483 to 525 minutes with the food, and
+from 428 to 475 minutes without. Each mean can easily be 20 minutes
+wrong, so you don&#39;t know if the food does a little or a lot. But the
+truth in our world is 480 for both, and both intervals miss it! You
+chose the strangest of twenty experiments, so you also got the strangest
+luck.</li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The chance of 64.2% is exact, if the 20 tests have nothing to do with
-each other. If you measure 20 things about the <em>same</em> people,
-that&#39;s not true. Somebody who sleeps badly may also be tired and eat
-more. Then the chance is different, but the problem stays.</p>
-<p>A significant result is not always nonsense! It&#39;s a reason to look
-again. If several experiments with many people all find the same, you
-can trust it.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The chocolate:</strong> John Bohannon, <a href="https://gizmodo.com/i-fooled-millions-into-thinking-chocolate-helps-weight-1707251800">I
@@ -384,11 +416,7 @@ comparisons problem</a> and <a href="https://en.wikipedia.org/wiki/Data_dredging
 Wikipedia.</li>
 <li><strong>The limit of 5%:</strong> <a href="https://en.wikipedia.org/wiki/Statistical_significance">Statistical
 significance</a> on Wikipedia.</li>
-<li><strong>Our choice:</strong> the foods, the students and how long
-they sleep.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>
 </html>
