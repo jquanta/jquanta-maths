@@ -75,4 +75,11 @@ public class LightAndPaintTest {
         Cmyk ink = Cmyk.of(new jquanta.maths.color.Rgb(BROWN.red(), BROWN.green(), BROWN.blue()));
         assertEquals(inkFor(BROWN).black(), ink.black(), 1e-9);
     }
+
+    /** Two paints that both send back a lot of green. */
+    @Test
+    public void testLightPaintsStayGreen() {
+        Paint mix = new Paint(0.9, 0.9, 0.1).mix(new Paint(0.1, 0.9, 0.9));
+        assertEquals(new Rgb(77, 230, 77), mix.in(WHITE));
+    }
 }

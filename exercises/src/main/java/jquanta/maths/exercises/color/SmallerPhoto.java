@@ -3,6 +3,8 @@ package jquanta.maths.exercises.color;
 import jquanta.common.charts.SimpleChart;
 import jquanta.maths.color.Rgb;
 import jquanta.maths.color.SimplePicture;
+import jquanta.maths.information.Distribution;
+import jquanta.maths.information.HuffmanCode;
 
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
@@ -80,6 +82,11 @@ public class SmallerPhoto {
             });
         }
 
+        /** Everything goes to the left and up. What falls off at one side comes back at the other side. */
+        Layer moved(int pixels) {
+            return of(width(), height(), (x, y) -> at(Math.floorMod(x + pixels, width()), Math.floorMod(y + pixels, height())));
+        }
+
         /** Every number becomes a block of size by size pixels again. */
         Layer larger(int size) {
             return of(width() * size, height() * size, (x, y) -> at(x / size, y / size));
@@ -105,6 +112,10 @@ public class SmallerPhoto {
 
         Rgb at(int x, int y) {
             return new YCbCr(this.y.at(x, y), cb.at(x, y), cr.at(x, y)).toRgb();
+        }
+
+        Photo moved(int pixels) {
+            return new Photo(y.moved(pixels), cb.moved(pixels), cr.moved(pixels));
         }
 
         /** Keeps the brightness, and makes the two layers with color coarser. */
@@ -144,6 +155,12 @@ public class SmallerPhoto {
             again = pack(again, 10).photo();
         }
         System.out.printf("Packed 20 times: a mistake of %.1f%n", mistake(photo, again));
+        System.out.printf("Packed 20 times, and moved by 3 pixels each time: %.1f%n", mistake(photo, packAndMove(photo, 10, 20)));
+
+        List<Integer> numbers = numbers(photo, 3);
+        System.out.printf("%,d numbers. Zipped: %,d bytes%n", numbers.size(), zip(twoBytesEach(numbers)));
+        System.out.printf("With a code for each number: %,d bytes. With rows of zeros together: %,d bytes%n",
+                withHuffman(numbers), withHuffman(joinZeros(numbers)));
         System.out.printf("One second of video: %,d bytes%n", 1920L * 1080 * 3 * 30);
 
         drawLayers(photo).show();
@@ -315,6 +332,51 @@ public class SmallerPhoto {
         Layer cr = packLayer(photo.cr().smaller(2), strength, file).larger(2);
         double zeros = file.stream().filter(number -> number == 0).count() / (double) file.size();
         return new Packed(new Photo(y, cb, cr), zip(twoBytesEach(file)), zeros);
+    }
+
+    /** Packs the photo many times, and moves it by 3 pixels each time. In the end, it goes back to its own place. */
+    static Photo packAndMove(Photo photo, double strength, int times) {
+        Photo again = photo;
+        for (int i = 0; i < times; i++) {
+            again = pack(again.moved(3), strength).photo();
+        }
+        return again.moved(-3 * times);
+    }
+
+    /** All the whole numbers of a packed photo. */
+    static List<Integer> numbers(Photo photo, double strength) {
+        List<Integer> file = new ArrayList<>();
+        packLayer(photo.y(), strength, file);
+        packLayer(photo.cb().smaller(2), strength, file);
+        packLayer(photo.cr().smaller(2), strength, file);
+        return file;
+    }
+
+    /** How many bytes it takes if every number gets its own code, with the shortest codes for the numbers that you see most. */
+    static int withHuffman(List<Integer> numbers) {
+        double bits = HuffmanCode.of(Distribution.count(numbers)).averageLength() * numbers.size();
+        return (int) Math.ceil(bits / 8);
+    }
+
+    /** One number for a whole row of zeros: 100,000 plus how many there are. */
+    static List<Integer> joinZeros(List<Integer> numbers) {
+        List<Integer> joined = new ArrayList<>();
+        int zeros = 0;
+        for (int number : numbers) {
+            if (number == 0) {
+                zeros++;
+                continue;
+            }
+            if (zeros > 0) {
+                joined.add(100_000 + zeros);
+                zeros = 0;
+            }
+            joined.add(number);
+        }
+        if (zeros > 0) {
+            joined.add(100_000 + zeros);
+        }
+        return joined;
     }
 
     /** Two bytes for every number, because the large ones don't fit in one: first all the small halves, and then all the large halves. */

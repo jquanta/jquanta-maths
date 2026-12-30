@@ -68,4 +68,20 @@ public class OneWrongDigitTest {
             }
         }
     }
+
+    @Test
+    public void testLastDigit() {
+        assertEquals(7, lastDigit("978030640615"));
+        assertThrows(IllegalArgumentException.class, () -> lastDigit("12"));
+    }
+
+    /** 11 is a prime number, so an old ISBN notices every typing mistake and every swap. */
+    @Test
+    public void testOldIsbn() {
+        assertTrue(isOldIsbn("0306406152"));
+        assertFalse(isOldIsbn("0306406125"));
+        Random random = new Random(1);
+        assertEquals(Set.of(), missedSwaps(10, OneWrongDigit::isOldIsbn, random));
+        assertEquals(1 / 11.0, partWithX(random), 0.003);
+    }
 }

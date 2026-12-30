@@ -11,6 +11,8 @@
 
 Look at the box of a lamp. It says 2700 K, or 4000 K. That's a temperature, and a very high one! The people who choose the lamps for a hospital, a school or a street look at that number. It changes how a room feels, how the food looks, and even how well you sleep.
 
+**Guess first:** an old bulb makes light from electricity. How much of that energy becomes light that you can see: **8%**, **40%** or **90%**?
+
 ## Step 1: a color with a temperature
 
 Heat a piece of iron. First it glows red, then orange, then yellowish white. How hot it is tells you its color. That's what the number on the box means: *this lamp has the same color as something that glows at 2700 kelvin.*
@@ -94,7 +96,7 @@ Add up the light of every nanometer, from 100 to 100,000. Then do it again for t
 | Temperature | The top | You can see |
 |---|---|---|
 | 1850 K | 1566 nm | 1% |
-| 2700 K | 1073 nm | 8% |
+| 2700 K | 1073 nm | **8%** |
 | 4000 K | 724 nm | 29% |
 | 6500 K | 446 nm | 49% |
 
@@ -240,6 +242,19 @@ And our LED, with exactly the same color as the bulb? It gives only 0.69 times a
 
 **Try it for real:** look at the lamps in your house. What does it say on them? Hold a tomato or a red apple in the light of each of them, and take a photo with the same settings.
 
+## How sure is this?
+
+- **Exact:** Planck's formula, for something that is black and glows. A bulb comes close.
+- **From real sources:** the formulas for the eye, and the temperatures of the lamps and the stars. Astronomers don't agree on the exact temperature of the stars, so we rounded them.
+- **Our choice:** the three peaks of the LED, the shirt, the tomato, and the width of the peak for the body clock.
+
+**Left out:**
+
+- **A real LED.** Most have one narrow blue peak, and a wide one from green to red.
+- **What else changes your sleep:** how bright the light is, how long you're in it, and what time it is. Scientists are still finding out how that works.
+
+The sky and an LED don't glow like a bulb. For them, the number of kelvins only says which color looks most like it. And our number for the body clock only compares lamps. It doesn't tell you how well you will sleep.
+
 ## Extra challenges
 
 - **A better LED:** add a fourth peak at 650 nm, and choose how strong it is. How good does the tomato become?
@@ -250,16 +265,12 @@ And our LED, with exactly the same color as the bulb? It gives only 0.69 times a
 <summary>Some answers</summary>
 
 - **A better LED:** make a fourth peak of the same width as the red one, and just as strong as the red one was. Then find the other three again, so the color stays the same. Now the tomato looks almost perfect: a difference of 0.003. But your eyes hardly see that light, so the lamp gives about 30% less brightness for the same energy. The makers of lamps have to choose.
-- **The filament:** just before it melts, about a quarter of the energy is visible. So even then, most of it is heat.
+- **The filament:** just before it melts, 24% of the energy is visible. So even then, most of it is heat.
 - **A star:** Betelgeuse is (255, 203, 145), so orange, and Sirius is (206, 218, 255), so bluish white. Go and look, they're both in the sky on a winter evening!
 
 </details>
 
-## How sure is this?
-
-Planck's formula is very precise for something that is black and glows. A bulb comes close. The sky and an LED don't glow like that, so for them the number of kelvins only says which color looks most like it.
-
-We invented the three peaks of the LED, the tomato and the width of the peak for the body clock. Most real LED lamps have one narrow blue peak, and a wide one from green to red. How much light changes your sleep also depends on how bright it is, how long you're in it, and what time it is. Scientists are still finding out how that works. Our number only compares lamps.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -268,8 +279,6 @@ We invented the three peaks of the LED, the tomato and the width of the peak for
 - **Temperatures of lamps:** [Color temperature](https://en.wikipedia.org/wiki/Color_temperature) and [Mired](https://en.wikipedia.org/wiki/Mired) on Wikipedia.
 - **Things in the light of a lamp:** [Color rendering index](https://en.wikipedia.org/wiki/Color_rendering_index) and [Metamerism](https://en.wikipedia.org/wiki/Metamerism_(color)) on Wikipedia.
 - **The body clock:** [Melanopsin](https://en.wikipedia.org/wiki/Melanopsin) on Wikipedia, the substance in those cells.
-- **Our choice:** the peaks of the LED, the shirt and the tomato.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+- **The stars:** [Betelgeuse](https://en.wikipedia.org/wiki/Betelgeuse) and [Sirius](https://en.wikipedia.org/wiki/Sirius) on Wikipedia.
 
 **Next:** [The same orange](../6_the_same_orange/the_same_orange.md)

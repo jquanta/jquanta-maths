@@ -52,6 +52,15 @@ public class WhispersFromVoyager {
         }
         System.out.printf("Calculated, for 1%%: %.1f wrong in a million for 5 times, %.1f for Hamming(15,11) + 3 times%n",
                 1e6 * wrongExactly(new RepetitionCode(5), 0.01), 1e6 * wrongExactly(codes().get("Hamming(15,11) + 3 times"), 0.01));
+        for (Map.Entry<String, ErrorCorrection> code : nested().entrySet()) {
+            System.out.printf("%s: %.2f times the bits, %.1f wrong in a million with 5%% noise%n",
+                    code.getKey(), code.getValue().bandwidth(), 1e6 * wrongExactly(code.getValue(), 0.05));
+        }
+        for (double flip : new double[] {0, 0.1, 0.2, 0.3, 0.4, 0.45, 0.49, 0.5, 0.9}) {
+            NoisyChannel channel = new NoisyChannel(new Probability(flip));
+            System.out.printf("Noise %.0f%%: a capacity of %.4f, so %.1f bits for every bit%n",
+                    100 * flip, channel.capacity().bits(), limit(channel));
+        }
         draw(new Random(1)).show();
     }
 
@@ -103,6 +112,17 @@ public class WhispersFromVoyager {
         return codes;
     }
 
+    /** A code inside a code inside a code. */
+    static Map<String, ErrorCorrection> nested() {
+        ErrorCorrection three = new RepetitionCode(3);
+        Map<String, ErrorCorrection> codes = new LinkedHashMap<>();
+        codes.put("3 times 3 times", new Both(three, three));
+        codes.put("9 times", new RepetitionCode(9));
+        codes.put("Hamming(7,4) + 3 times 3 times", new Both(HammingCode.SEVEN_FOUR, new Both(three, three)));
+        codes.put("15 times", new RepetitionCode(15));
+        return codes;
+    }
+
     /** Which part of the message is still wrong after the repair? */
     static double wrong(ErrorCorrection code, NoisyChannel channel, Random random) {
         Bits message = Bits.generate(MANY, _ -> random.nextBoolean());
@@ -115,7 +135,7 @@ public class WhispersFromVoyager {
      * every way in which one block can arrive. That works for blocks of up to about 20 bits.
      */
     static double wrongExactly(ErrorCorrection code, double flip) {
-        if (code instanceof Both(ErrorCorrection outer, RepetitionCode inner)) {
+        if (code instanceof Both(ErrorCorrection outer, ErrorCorrection inner) && inner.messageBits() == 1) {
             return wrongExactly(outer, wrongExactly(inner, flip));
         }
         double sum = 0;

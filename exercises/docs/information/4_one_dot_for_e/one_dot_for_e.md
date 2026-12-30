@@ -13,6 +13,8 @@ Around 1840, Samuel Morse and Alfred Vail made a code for the telegraph. They sa
 
 Your computer does it differently: every letter takes 8 bits, the E as well as the Q. What a waste!
 
+**Guess first:** you zip a file, and it becomes much smaller. Then you zip the zip file *again*. What happens: does it become **half as large again**, **a bit smaller**, or **a bit larger**?
+
 ## Step 1: how short can it be?
 
 Take this message: `SEE THE THREE TREES`. It has 19 characters, so your computer uses 19 × 8 = 152 bits.
@@ -162,6 +164,30 @@ Your codes can be different from the ones in the picture, because some letters o
 
 Now write `decode`, that turns the bits into the text again. Start at the top of the tree. Every bit tells you to go left or right. If you're at a leaf, write down its letter, and go back to the top.
 
+<details>
+<summary>The answer</summary>
+
+```java
+static String decode(Bits bits, Tree tree) {
+    StringBuilder text = new StringBuilder();
+    Tree here = tree;
+    for (int i = 0; i < bits.size(); i++) {
+        if (here instanceof Fork(Tree left, Tree right)) {
+            here = bits.get(i) ? right : left;
+        }
+        if (here instanceof Leaf(char letter, int count)) {
+            text.append(letter);
+            here = tree;
+        }
+    }
+    return text.toString();
+}
+```
+
+You never have to guess where a letter ends: that's where you reach a leaf.
+
+</details>
+
 ## Step 5: a whole text
 
 `Text.ENGLISH.read()` gives you the Universal Declaration of Human Rights, with all its capitals, commas and new lines. How many bytes does it have? And how many are left with your code? A byte is 8 bits.
@@ -205,11 +231,24 @@ And if zipping is so good, why not zip a file twice? Try it.
 
 For a long text, the tree costs almost nothing. For a short message, it's more than the message itself. With fewer letters, you soon lose more than you win.
 
-Zipping twice doesn't help: the second time, it even gets a few bytes *larger*. After the first time, all patterns are gone, and the bits look random. If zipping always made a file smaller, you could do it again and again, until nothing was left. And you can't get a whole book back from nothing.
+Zipping twice doesn't help: the second time, it even gets **a bit larger**. For us, it was 11 bytes. After the first time, all patterns are gone, and the bits look random. If zipping always made a file smaller, you could do it again and again, until nothing was left. And you can't get a whole book back from nothing.
 
 So what was it that disappeared? Only what you could have predicted.
 
 </details>
+
+## How sure is this?
+
+- **Exact:** Huffman's code is the best one, if every character gets its own code and you know how often each one occurs. That is proved.
+- **From real sources:** the text, and what ZIP does.
+- **Our choice:** 12 bits for every letter of the tree. Some codes in the declaration are 13 bits long, and that just fits in 4 bits. ZIP stores its tree in a smarter way.
+
+**Left out:**
+
+- **Looking at more than one character at a time.** Then you can do better, as ZIP does.
+- **Who really invented it.** The story about Vail and the newspaper is told often. But Morse and Vail didn't agree about who invented what, and historians still don't.
+
+With another text, you get other codes and other sizes. But the entropy stays the limit for every code that gives each letter its own row of bits.
 
 ## Extra challenges
 
@@ -220,16 +259,13 @@ So what was it that disappeared? Only what you could have predicted.
 <details>
 <summary>Some answers</summary>
 
-- **Another language:** some letters are missing, such as the ø and the å of Danish. They have no code at all. So give every letter that can occur a code, even if you have never seen it.
+- **Another language:** some letters are missing, such as the ø and the å of Danish. They have no code at all. Danish has 9 of such characters, and Dutch has 7. So give every character that can occur a code, even if you have never seen it: count it once. With that code for English, the text in Dutch takes 7181 bytes instead of 6853, and the one in Danish 6330 instead of 5987. That's only 5% or 6% longer, because many letters are common in all three languages.
 - **The worst text:** one where every character occurs equally often, such as random bytes. If there are 256 different ones, your tree is completely flat: 8 bits for each.
+- **A photo:** give every *number* a code, not every letter. For a strength of 3, there are 270,336 numbers, and 85% of them is 0. Your code takes 54,110 bytes, without the tree. The zip was smaller, with 50,461! Even a 0 costs you one bit, and there are so many of them. A real JPEG has a trick for that: it uses one code for a whole row of zeros. If we do that, it takes only **33,377** bytes.
 
 </details>
 
-## How sure is this?
-
-It is proved that Huffman's code is the best one, if every character gets its own code and you know how often each one occurs. If you look at more than one character at a time, you can do better, as ZIP does.
-
-Our 12 bits for every letter of the tree is an estimate. Some codes in the declaration are 13 bits long, and that just fits in 4 bits. ZIP stores its tree in a smarter way. The story about Vail and the newspaper is told often, but Morse and Vail didn't agree about who invented what, and historians still don't.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -237,7 +273,5 @@ Our 12 bits for every letter of the tree is an estimate. Some codes in the decla
 - **Vail at the newspaper:** [Alfred Vail and Morse code](https://www.cs4fn.org/communications/alfredvail-morsecode.php) by cs4fn. Who did what: [Alfred Vail](https://en.wikipedia.org/wiki/Alfred_Vail) on Wikipedia.
 - **What ZIP does:** [Deflate](https://en.wikipedia.org/wiki/Deflate) on Wikipedia.
 - **The text:** the [Universal Declaration of Human Rights](https://www.un.org/en/about-us/universal-declaration-of-human-rights) of the United Nations, from the package [udhr](https://www.npmjs.com/package/udhr).
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [A message that repairs itself](../5_a_message_that_repairs_itself/a_message_that_repairs_itself.md)

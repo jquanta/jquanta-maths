@@ -58,6 +58,14 @@ public class TheMapThatLies {
 
     static final ColorMap FAIR = height -> LOW.mix(HIGH, height).toRgb();
 
+    /** From red to green: a bad idea, because one is hardly lighter than the other. */
+    static final Oklab RED = Oklab.of(Rgb.of("#d62728"));
+    static final Oklab GREEN = Oklab.of(Rgb.of("#2ca02c"));
+    static final ColorMap RED_TO_GREEN = height -> RED.mix(GREEN, height).toRgb();
+
+    /** For the temperature: blue is cold, white is the middle, and red is warm. */
+    static final ColorMap COLD_TO_WARM = twoSides(Oklab.of(Rgb.of("#1f5fa8")), Oklab.of(Rgb.WHITE), Oklab.of(Rgb.of("#c8452f")));
+
     static final int STEPS = 24;
 
     public static void main(String[] args) {
@@ -75,9 +83,22 @@ public class TheMapThatLies {
         System.out.printf("Lightness of blue %.2f, cyan %.2f, green %.2f, yellow %.2f and red %.2f%n",
                 lightness(RAINBOW, 0), lightness(RAINBOW, 0.25), lightness(RAINBOW, 0.5), lightness(RAINBOW, 0.75), lightness(RAINBOW, 1));
 
+        System.out.printf("Red has a lightness of %.2f and green of %.2f, and halfway is %s%n", RED.lightness(), GREEN.lightness(),
+                RED_TO_GREEN.at(0.5).hex());
+        System.out.printf("From cold to warm: from %s to %s, with steps from %.3f to %.3f%n",
+                COLD_TO_WARM.at(0).hex(), COLD_TO_WARM.at(1).hex(), smallestStep(COLD_TO_WARM), largestStep(COLD_TO_WARM));
+
         drawHill().show();
         drawSteps().show();
         drawLightness().show();
+    }
+
+    /** Two straight lines that meet in the middle. The longest one becomes shorter, so both sides have the same distance. */
+    static ColorMap twoSides(Oklab cold, Oklab middle, Oklab warm) {
+        double distance = Math.min(middle.distanceTo(cold), middle.distanceTo(warm));
+        Oklab coldest = middle.mix(cold, distance / middle.distanceTo(cold));
+        Oklab warmest = middle.mix(warm, distance / middle.distanceTo(warm));
+        return height -> (height < 0.5 ? middle.mix(coldest, 1 - 2 * height) : middle.mix(warmest, 2 * height - 1)).toRgb();
     }
 
     private static void printPair(Rgb one, Rgb other) {

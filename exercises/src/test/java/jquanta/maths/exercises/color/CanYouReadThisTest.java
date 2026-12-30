@@ -4,6 +4,7 @@ import jquanta.maths.color.ContrastRatio;
 import jquanta.maths.color.Rgb;
 import jquanta.maths.exercises.color.CanYouReadThis.Contrast;
 import jquanta.maths.exercises.color.CanYouReadThis.LinearRgb;
+import jquanta.maths.exercises.color.CanYouReadThis.Repaired;
 import jquanta.maths.exercises.color.CanYouReadThis.Sign;
 import org.junit.jupiter.api.Test;
 
@@ -72,5 +73,35 @@ public class CanYouReadThisTest {
         assertEquals(118, countWhiteWins());
         assertEquals(Rgb.WHITE, bestLetters(new Rgb(117, 117, 117)));
         assertEquals(Rgb.BLACK, bestLetters(new Rgb(118, 118, 118)));
+    }
+
+    /** The sun adds 0.5 to both sides, instead of 0.05. */
+    @Test
+    public void testBrightDay() {
+        double black = LinearRgb.of(Rgb.BLACK).luminance();
+        double white = LinearRgb.of(Rgb.WHITE).luminance();
+        assertEquals(21, (white + 0.05) / (black + 0.05), 1e-9);
+        assertEquals(3, (white + 0.5) / (black + 0.5), 1e-9);
+    }
+
+    @Test
+    public void testRepair() {
+        Sign closed = SIGNS.get(4);
+        assertEquals("#999999", closed.letters().hex());
+        Repaired darker = repair(closed, Rgb.BLACK).orElseThrow();
+        assertEquals("#767676", darker.letters().hex());
+        assertEquals(11, darker.steps());
+        assertTrue(repair(closed, Rgb.WHITE).isEmpty());
+    }
+
+    /** On black, darker letters never work. So there you go to white. */
+    @Test
+    public void testRepairOnBlack() {
+        Sign noEntry = SIGNS.get(5);
+        assertEquals("#0000ff", noEntry.letters().hex());
+        assertTrue(repair(noEntry, Rgb.BLACK).isEmpty());
+        Repaired lighter = repair(noEntry, Rgb.WHITE).orElseThrow();
+        assertEquals("#6969ff", lighter.letters().hex());
+        assertEquals(3, lighter.steps());
     }
 }

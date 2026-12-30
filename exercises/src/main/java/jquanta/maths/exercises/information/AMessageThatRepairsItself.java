@@ -8,6 +8,7 @@ import jquanta.maths.information.NoisyChannel;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.Random;
 import java.util.function.UnaryOperator;
 
@@ -86,6 +87,61 @@ public class AMessageThatRepairsItself {
         int wrong = wrongPlace(received);
         Bits block = wrong == 0 ? received : received.flip(wrong - 1);
         return Bits.of(block.get(2), block.get(4), block.get(5), block.get(6));
+    }
+
+    /** An eighth bit, that makes the number of ones in the whole block even. */
+    static Bits encodeEight(Bits message) {
+        Bits block = encodeBlock(message);
+        return block.plus(Bits.of(block.ones() % 2 == 1));
+    }
+
+    /** Repairs one mistake. If there are two, it is empty: then you know that you can't trust the block. */
+    static Optional<Bits> decodeEight(Bits received) {
+        Bits block = received.part(0, BLOCK);
+        boolean even = received.ones() % 2 == 0;
+        if (even && wrongPlace(block) != 0) {
+            return Optional.empty();
+        }
+        return Optional.of(decodeBlock(block));
+    }
+
+    /** The places 1, 2, 4 and 8 are for the extra bits, and the other 11 are for the message. */
+    static Bits encodeFifteen(Bits message) {
+        Bits block = Bits.generate(15, _ -> false);
+        int next = 0;
+        for (int place = 1; place <= 15; place++) {
+            if (Integer.bitCount(place) > 1 && message.get(next++)) {
+                block = block.flip(place - 1);
+            }
+        }
+        int sum = wrongPlaceOfFifteen(block);
+        for (int extra = 1; extra <= 8; extra *= 2) {
+            if ((sum & extra) != 0) {
+                block = block.flip(extra - 1);
+            }
+        }
+        return block;
+    }
+
+    /** Each place is a sum of 1, 2, 4 and 8. A number that you see an even number of times disappears: that is what ^ does. */
+    static int wrongPlaceOfFifteen(Bits block) {
+        int wrong = 0;
+        for (int place = 1; place <= 15; place++) {
+            wrong ^= block.get(place - 1) ? place : 0;
+        }
+        return wrong;
+    }
+
+    static Bits decodeFifteen(Bits received) {
+        int wrong = wrongPlaceOfFifteen(received);
+        Bits block = wrong == 0 ? received : received.flip(wrong - 1);
+        List<Bits> message = new ArrayList<>();
+        for (int place = 1; place <= 15; place++) {
+            if (Integer.bitCount(place) > 1) {
+                message.add(Bits.of(block.get(place - 1)));
+            }
+        }
+        return Bits.join(message);
     }
 
     static Bits inBlocks(Bits bits, int size, UnaryOperator<Bits> change) {

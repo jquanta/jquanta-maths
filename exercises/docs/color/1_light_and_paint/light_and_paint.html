@@ -177,6 +177,9 @@ green and a blue one. A printer makes the same picture with ink. Still,
 the picture never looks exactly the same on paper. So everybody who
 makes books, posters or packages has to translate colors between the
 two. In this exercise, you find out why that is needed.</p>
+<p><strong>Guess first:</strong> there is no brown in a rainbow. So what
+is brown: a <strong>dark green</strong>, a <strong>dark orange</strong>,
+or <strong>all colors together</strong>?</p>
 <h2 id="step-1-three-lamps">Step 1: three lamps</h2>
 <p>You can tell each lamp of the screen how bright it must be, with a
 whole number from 0 (off) to 255. Together, the three numbers are a
@@ -391,7 +394,7 @@ times as bright. What do you see?</p>
 
 <p>Orange times 0.4 is (102, 56, 0), and you call that brown. And the
 mix times 3 is (216, 171, 108): a light, pale orange.</p>
-<p>So <strong>brown is dark orange</strong>. A color is only brown for
+<p>So brown is <strong>dark orange</strong>. A color is only brown for
 you if you see something brighter next to it. In a dark room, with
 nothing else to look at, the same light looks orange.</p>
 </details>
@@ -425,6 +428,28 @@ has four colors: <strong>CMYK</strong>. The K is for <em>key</em>, the
 black plate.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> the light of lamps adds up, and the
+calculations with our numbers.</li>
+<li><strong>From real sources:</strong> cyan, magenta, yellow and black
+ink, and that brown is dark orange.</li>
+<li><strong>Our choice:</strong> the numbers of the paints and the
+car.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>How much light it really is.</strong> The numbers of a
+screen are <em>not</em> the amount of light. 128 gives much less than
+half of the light of 255. That&#39;s the start of the next exercise.</li>
+<li><strong>All the other colors of the rainbow.</strong> Real paint
+sends back a different part of each of them, and we use only three.</li>
+<li><strong>Dirty ink.</strong> Real cyan, magenta and yellow together
+make a dark brown, and not black.</li>
+</ul>
+<p>So our numbers tell you which <em>kind</em> of color you get, but not
+exactly which one. Companies measure what each screen and each printer
+does, and write that down in a <em>color profile</em>.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>A blue car:</strong> a blue car stands under a yellow lamp,
@@ -449,17 +474,8 @@ costs 3 layers. White is free: that&#39;s the paper.</li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>Adding the light of lamps is really how it works. But the numbers of
-a screen are <em>not</em> the amount of light. 128 gives much less than
-half of the light of 255. The full lamps in this exercise don&#39;t notice
-that, but it&#39;s the start of the next exercise.</p>
-<p>For ink and paint, three numbers are too few. Real paint has its own
-part for every color of the rainbow. Real ink is never perfect either:
-cyan, magenta and yellow together make a dark brown rather than black.
-And a printer can&#39;t make every color of the screen. So companies measure
-what each screen and each printer does, and write that down in a
-<em>color profile</em>. Our paints are invented.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Ink, and why there is black:</strong> <a href="https://en.wikipedia.org/wiki/CMYK_color_model">CMYK color
@@ -467,11 +483,7 @@ model</a> on Wikipedia.</li>
 <li><strong>Light:</strong> <a href="https://en.wikipedia.org/wiki/Additive_color">Additive color</a>
 on Wikipedia.</li>
 <li><strong>Brown is dark orange:</strong> <a href="https://en.wikipedia.org/wiki/Brown">Brown</a> on Wikipedia.</li>
-<li><strong>Our choice:</strong> the numbers of the paints and the
-car.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../2_can_you_read_this/can_you_read_this.html">Can you read
 this?</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>

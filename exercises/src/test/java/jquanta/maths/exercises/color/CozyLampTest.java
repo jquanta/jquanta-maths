@@ -98,4 +98,26 @@ public class CozyLampTest {
             assertTrue(Eye.y(nanometers) <= Eye.y(555) * 1.01);
         }
     }
+
+    /** The lamp still looks the same, and the tomato is almost perfect. But you get less brightness. */
+    @Test
+    public void testFourthPeak() {
+        Light bulb = glow(BULB);
+        Light better = withDeepRed(bulb);
+        assertEquals(0, difference(bulb, better, _ -> 1), 0.001);
+        assertEquals(0.052, difference(bulb, sameColor(bulb), TOMATO), 0.0005);
+        assertEquals(0.003, difference(bulb, better, TOMATO), 0.0005);
+        assertEquals(0.72, brightnessForEnergy(better) / brightnessForEnergy(sameColor(bulb)), 0.01);
+    }
+
+    @Test
+    public void testHottestBulb() {
+        assertEquals(0.24, visiblePart(TUNGSTEN_MELTS), 0.005);
+    }
+
+    @Test
+    public void testStars() {
+        assertEquals(new Rgb(255, 203, 145), color(glow(BETELGEUSE)));
+        assertEquals(new Rgb(206, 218, 255), color(glow(SIRIUS)));
+    }
 }

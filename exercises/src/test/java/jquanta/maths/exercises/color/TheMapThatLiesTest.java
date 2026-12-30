@@ -3,6 +3,7 @@ package jquanta.maths.exercises.color;
 import jquanta.maths.color.Rgb;
 import jquanta.maths.exercises.color.TheMapThatLies.Oklab;
 import org.junit.jupiter.api.Test;
+import java.util.List;
 
 import static jquanta.maths.exercises.color.TheMapThatLies.*;
 import static org.junit.jupiter.api.Assertions.*;
@@ -71,5 +72,41 @@ public class TheMapThatLiesTest {
         assertEquals(gray.red(), gray.green(), 1);
         assertEquals(gray.red(), gray.blue(), 1);
         assertEquals(1, height(0, 0));
+    }
+
+    /** Red and green are almost equally light, and halfway is a brown. */
+    @Test
+    public void testRedToGreen() {
+        assertEquals(0.57, RED.lightness(), 0.005);
+        assertEquals(0.62, GREEN.lightness(), 0.005);
+        assertEquals("#9f762a", RED_TO_GREEN.at(0.5).hex());
+    }
+
+    /** Both sides have the same distance from white, so all steps are equally large. */
+    @Test
+    public void testColdToWarm() {
+        assertEquals(Rgb.WHITE, COLD_TO_WARM.at(0.5));
+        Oklab white = Oklab.of(Rgb.WHITE);
+        assertEquals(white.distanceTo(Oklab.of(COLD_TO_WARM.at(0))), white.distanceTo(Oklab.of(COLD_TO_WARM.at(1))), 0.005);
+        assertTrue(largestStep(COLD_TO_WARM) < 1.15 * smallestStep(COLD_TO_WARM));
+    }
+
+    /** For all three kinds of eyes, the fair map gets lighter with every step. */
+    @Test
+    public void testFairForEverybody() {
+        for (OneInTwelve.Eyes eyes : List.of(OneInTwelve.ALL_CONES, OneInTwelve.NO_LONG_CONES, OneInTwelve.NO_MIDDLE_CONES)) {
+            for (int step = 0; step < STEPS; step++) {
+                double before = Oklab.of(eyes.see(FAIR.at((double) step / STEPS))).lightness();
+                double after = Oklab.of(eyes.see(FAIR.at((step + 1.0) / STEPS))).lightness();
+                assertTrue(after > before, eyes + " at step " + step);
+            }
+        }
+    }
+
+    /** On paper without color, the rainbow is lightest in a ring, and its top is darker. */
+    @Test
+    public void testHole() {
+        assertTrue(lightness(RAINBOW, height(0, 0)) < lightness(RAINBOW, height(0.35, 0)) - 0.2);
+        assertTrue(lightness(FAIR, height(0, 0)) > lightness(FAIR, height(0.35, 0)));
     }
 }

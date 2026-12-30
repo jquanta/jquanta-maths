@@ -106,4 +106,40 @@ public class SmallerPhotoTest {
     public void testTwoBytesEach() {
         assertArrayEquals(new byte[] {5, -1, 0, 0, -1, 1}, twoBytesEach(List.of(5, -1, 256)));
     }
+
+    /** If the blocks are in another place every time, it gets worse and worse. */
+    @Test
+    public void testPackAndMove() {
+        assertEquals(0, mistake(PHOTO, PHOTO.moved(3).moved(-3)));
+        assertEquals(9.3, mistake(PHOTO, packAndMove(PHOTO, 10, 20)), 0.1);
+    }
+
+    /** A slow change is mostly the first two waves. A sharp edge needs all eight. */
+    @Test
+    public void testSharpEdge() {
+        double[] slow = toWaves(new double[] {0, 10, 20, 30, 40, 50, 60, 70});
+        double[] edge = toWaves(new double[] {0, 0, 0, 255, 255, 255, 255, 255});
+        for (int wave = 2; wave < 8; wave++) {
+            assertTrue(Math.abs(slow[wave]) < 7);
+            assertTrue(Math.abs(edge[wave]) > 29);
+        }
+    }
+
+    @Test
+    public void testVideo() {
+        long bytes = 1920L * 1080 * 3 * 30;
+        assertEquals(186_624_000, bytes);
+        assertEquals(75, bytes * 8 / 20e6, 0.5);
+    }
+
+    /** One code for every number loses from zip. If you take rows of zeros together, it wins. */
+    @Test
+    public void testHuffman() {
+        List<Integer> numbers = numbers(PHOTO, 3);
+        assertEquals(270_336, numbers.size());
+        assertEquals(50_500, zip(twoBytesEach(numbers)), 500);
+        assertEquals(54_110, withHuffman(numbers));
+        assertEquals(33_377, withHuffman(joinZeros(numbers)));
+        assertEquals(List.of(5, 100_002, -1, 100_001), joinZeros(List.of(5, 0, 0, -1, 0)));
+    }
 }

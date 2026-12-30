@@ -178,6 +178,10 @@ pale to read well. That&#39;s not only annoying. For people with weak eyes,
 a pale button means that they can&#39;t pay, or can&#39;t find their train.</p>
 <p>There is a rule for this, with a number in it. In this exercise, you
 make that rule yourself.</p>
+<p><strong>Guess first:</strong> a website has an orange button with the
+words &quot;Pay now&quot;. Which letters can you read best on it:
+<strong>white</strong> ones, <strong>black</strong> ones, or is there
+<strong>no difference</strong>?</p>
 <h2 id="step-1-half-of-the-light">Step 1: half of the light</h2>
 <p>The lamps of a screen go from 0 to 255. So 128 should be half of the
 light, right?</p>
@@ -334,8 +338,7 @@ above 21.</p>
 </tbody>
 </table>
 <p>Make a type <code>Sign</code>, with a text and two colors. Which of
-these six can you use for normal text? Which ones for large text? Guess
-first!</p>
+these six can you use for normal text? Which ones for large text?</p>
 <table>
 <thead>
 <tr>
@@ -434,7 +437,8 @@ sign.</p>
 </tbody>
 </table>
 <p>An orange button with white letters is very common. With
-<em>black</em> letters, the contrast is almost four times as high!</p>
+<strong>black</strong> letters, the contrast is almost four times as
+high!</p>
 </details>
 
 <h2 id="step-6-help-the-designer">Step 6: help the designer</h2>
@@ -460,13 +464,38 @@ Open it in a drawing program, and find the colors of the letters and the
 background with the <em>color picker</em>. What does your program
 say?</p>
 <p>Then do it for a website that you use every day.</p>
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> the contrast of two colors, with this
+formula.</li>
+<li><strong>From real sources:</strong> the two formulas, the numbers
+4.5 and 3, and the million homepages. The rules are called WCAG, and
+many countries use them. In the European Union, a law says since June
+2025 that everybody must be able to use web shops, banks and the
+websites of trains and buses.</li>
+<li><strong>Our choice:</strong> the six signs.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>The letters.</strong> The formula doesn&#39;t know how thin they
+are.</li>
+<li><strong>You.</strong> It doesn&#39;t know how tired you are, or how
+old.</li>
+<li><strong>The light around you.</strong> The 0.05 stands for a little
+light on the screen, and not for bright sun.</li>
+</ul>
+<p>The 4.5 is a choice, but not a random one. A contrast of 3 is enough
+for good eyes. People of around 80 often need 1.5 times as much, and 3 ×
+1.5 = 4.5. So a sign with 4.4 isn&#39;t suddenly impossible to read.
+Calculate first, and then also ask a real person.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>A bright day:</strong> the sun shines on your phone. Let the
 light from outside be 0.5 instead of 0.05. What is left of the contrast
 of black on white?</li>
 <li><strong>Repair it:</strong> write a method that makes the letters of
-a sign darker in small steps, until you can read it.</li>
+a sign darker in small steps, until you can read it. Does it work for
+all signs?</li>
 </ul>
 <details>
 <summary>Some answers</summary>
@@ -478,22 +507,16 @@ large letters. That&#39;s why your phone makes the screen brighter
 outside.</li>
 <li><strong>Repair it:</strong> work with the light, so multiply all
 three numbers of <code>LinearRgb</code> by 0.95 every time. Then the
-color stays the same, and only gets darker.</li>
+color stays the same, and only gets darker. The gray of &quot;Closed today&quot;
+needs 11 steps, and becomes <code>#767676</code>. But the blue of &quot;No
+entry&quot; never gets there, because its background is black! There you need
+<em>lighter</em> letters. Mix in 5% white every time, and after 3 steps
+you have <code>#6969ff</code>.</li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The two formulas and the numbers 4.5 and 3 come from the rules for
-websites, WCAG. Many countries use them. In the European Union, a law
-says since June 2025 that everybody must be able to use web shops, banks
-and the websites of trains and buses.</p>
-<p>The 4.5 is a choice, but not a random one. A contrast of 3 is enough
-for good eyes. People of around 80 often need 1.5 times as much, and 3 ×
-1.5 = 4.5.</p>
-<p>The formula only looks at two colors. It doesn&#39;t know which letters
-you use, how thin they are, or how tired you are. The people who make
-the rules are still working on a new version. So calculate first, and
-then also ask a real person.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The rules and the formulas:</strong> <a href="https://www.w3.org/TR/WCAG22/">Web Content Accessibility
@@ -503,10 +526,7 @@ number 4.5</a>.</li>
 2026: 83.9% had text with a low contrast.</li>
 <li><strong>The law:</strong> <a href="https://commission.europa.eu/strategy-and-policy/policies/justice-and-fundamental-rights/disability/european-accessibility-act-eaa_en">European
 Accessibility Act</a>, from the European Commission.</li>
-<li><strong>Our choice:</strong> the six signs. We invented them.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../3_one_in_twelve/one_in_twelve.html">One in twelve</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>

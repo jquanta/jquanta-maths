@@ -12,6 +12,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Random;
+import java.util.TreeMap;
 import java.util.zip.Deflater;
 
 /**
@@ -39,6 +40,11 @@ public class TwentyQuestions {
         for (int known = 0; known <= 6; known++) {
             System.out.printf("After %d letters: English %.2f, shuffled %.2f, plague %.2f%n", known, entropyAfter(Text.ENGLISH.letters(), known),
                     entropyAfter(shuffled(Text.ENGLISH.letters(), new Random(1)), known), entropyAfter(Text.PLAGUE.letters(), known));
+        }
+        for (int known = 0; known <= 6; known++) {
+            Honest test = honestTest(Text.ENGLISH.letters(), known);
+            System.out.printf("Honest test after %d letters: %.0f%% right, %.0f%% never seen before%n",
+                    known, 100 * test.right(), 100 * test.unknown());
         }
         draw().show();
     }
@@ -89,6 +95,31 @@ public class TwentyQuestions {
             sum += letters.size() * Distribution.count(letters).entropy().bits();
         }
         return sum / (text.length() - known);
+    }
+
+    /** Which part of the letters was guessed right, and for which part there was no list to guess from. */
+    record Honest(double right, double unknown) {
+    }
+
+    /** Learns from the first half of the text, and guesses the second half: always the letter that came most often. */
+    static Honest honestTest(String text, int known) {
+        int half = text.length() / 2;
+        Map<String, Map<Character, Integer>> next = new HashMap<>();
+        for (int i = known; i < half; i++) {
+            next.computeIfAbsent(text.substring(i - known, i), _ -> new TreeMap<>()).merge(text.charAt(i), 1, Integer::sum);
+        }
+        int right = 0;
+        int unknown = 0;
+        for (int i = half + known; i < text.length(); i++) {
+            Map<Character, Integer> counts = next.get(text.substring(i - known, i));
+            if (counts == null) {
+                unknown++;
+            } else if (Collections.max(counts.entrySet(), Map.Entry.comparingByValue()).getKey() == text.charAt(i)) {
+                right++;
+            }
+        }
+        double all = text.length() - half - known;
+        return new Honest(right / all, unknown / all);
     }
 
     /** The same letters, but in a random order. There is nothing left to predict. */

@@ -11,6 +11,8 @@
 
 Drivers must see somebody who works on the road from far away. So the orange of a vest isn't a matter of taste. A company with a famous color doesn't want a pale box in the store either. "A bit more orange, please" doesn't help a factory. They need a number.
 
+**Guess first:** a machine makes 100 batches of orange vests, one after the other. Each time, it copies the color of the batch before, with a tiny mistake that you can't see. How many batches are too far away from the very first orange: **none**, **about ten** or **about ninety**?
+
 ## Step 1: a color as a number
 
 A hundred years ago, everybody described colors with words. The painter Albert Munsell, from Boston, wanted something better for his students. In 1905, he wrote a book in which every color has three properties: which color it is, how light it is, and how strong it is. His idea is still used, for example to describe the color of soil.
@@ -127,7 +129,7 @@ How many batches are too far away from the previous one? And how many from the s
 
 ![A chart of 100 batches. If you copy the previous batch, the difference from the standard goes up and down, and reaches almost 7. If you copy the standard, it stays around 0.6](drift.png)
 
-These are the numbers of our run. Yours are different, because of the chance.
+So it's **about ninety**. These are the numbers of our run. Yours are different, because of the chance.
 
 If you copy the previous one, nobody ever sees a problem. Every day looks just like the day before. Still, after 100 batches, you are usually about 6.5 away. That's why there is a master sample, and why all factories in the world get the same one.
 
@@ -153,6 +155,20 @@ A mistake of 1.0 is only half of the tolerance. Still, one in four batches is wr
 
 **Try it for real:** find two things that should have the same color, such as two socks, or two books of one series. Compare them in the sun, and under a lamp. Do they still match? In [A cozy lamp](../5_a_cozy_lamp/a_cozy_lamp.md), you found out why that can change.
 
+## How sure is this?
+
+- **Exact:** the differences between two colors, with the two formulas.
+- **From real sources:** the formulas of 1976 and 2000.
+- **Our choice:** the standard, the samples, and the mistakes of the machine.
+
+**Left out:**
+
+- **Light that you can't see.** A real vest is *fluorescent*: it turns some of that into light that you can see. Our three numbers don't tell you that, so there are extra rules for vests.
+- **You.** The formula of 2000 is the one that most factories should use, but it's still an average of many people.
+- **A book with colors.** Many companies don't send a sample. They use a number from a book, such as the one from Pantone, and every printer has the same book. It's the same idea: everybody copies the standard, and nobody copies a copy.
+
+With another machine, you get other numbers than 92. But if every copy has a mistake, and you copy the copies, you always drift away in the end.
+
 ## Extra challenges
 
 - **Munsell's idea:** calculate how *strong* our orange is, and which color it is, as an angle. You have *a* and *b*, so what do you need?
@@ -168,11 +184,7 @@ A mistake of 1.0 is only half of the tolerance. Still, one in four batches is wr
 
 </details>
 
-## How sure is this?
-
-The standard, the samples and the machine are ours. The two formulas are real. The one from 2000 is the one that most factories should use, but it's still an average of many people. For the color of a vest, there are also other rules: it's a fluorescent color, that also turns light that you can't see into light that you can see. Our three numbers don't tell you that.
-
-Many companies don't send a sample at all. They use the number of a color from a book, such as the one from Pantone. Then every printer has the same book. It's the same idea: everybody copies the standard, and nobody copies a copy.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -181,8 +193,5 @@ Many companies don't send a sample at all. They use the number of a color from a
 - **The formula of 2000:** [The CIEDE2000 Color-Difference Formula](https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/), by Gaurav Sharma, Wencheng Wu and Edul Dalal, 2005.
 - **Safety vests:** [High-visibility clothing according to EN ISO 20471](https://www.centexbel.be/en/problem-solving/testing/high-visibility-clothing-according-en-iso-204712013a12016), from the Belgian test center Centexbel.
 - **A book with numbers:** [Pantone](https://en.wikipedia.org/wiki/Pantone) on Wikipedia.
-- **Our choice:** the standard, the samples, and the mistakes of the machine.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [A smaller photo](../7_a_smaller_photo/a_smaller_photo.md)

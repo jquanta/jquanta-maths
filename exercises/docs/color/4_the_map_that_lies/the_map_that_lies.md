@@ -11,6 +11,8 @@
 
 You see maps like this for the weather, the climate, the bottom of the sea, and even in hospitals. They use the rainbow, because it looks beautiful and has many colors. But a map must show what is there, and nothing else. In this exercise, you find out where the rings come from, and you make a map that doesn't lie.
 
+**Guess first:** you print the map with the rainbow on a black-and-white printer. What does the top of the hill look like: **the lightest place**, **a hole**, or **a flat piece**?
+
 ## Step 1: how far apart are two colors?
 
 A color on the screen is three numbers. So you can see it as a point in space, with red, green and blue as directions. Then the distance between two colors is Pythagoras, but with three numbers:
@@ -185,7 +187,7 @@ Keep the lightness, and make *a* and *b* 0.
 
 ![The hill in rainbow colors has bright rings, and the fair map has none. Without color, the rainbow becomes a light ring with a dark spot in the middle, and the fair map is still a hill](hill.png)
 
-Without color, the rainbow is a disaster. The top of the hill now looks like a hole!
+Without color, the rainbow is a disaster. The top of the hill now looks like **a hole**!
 
 </details>
 
@@ -206,6 +208,20 @@ The two rings are the cyan and the yellow. There, the lightness suddenly turns a
 
 **Try it for real:** look up the weather map for today. Which colors does it use? Where do you see a sharp border? Now find out how many degrees or millimeters there are on both sides of it.
 
+## How sure is this?
+
+- **Exact:** the distances between the colors, with the formula of Oklab.
+- **From real sources:** the formula of Oklab, and the study with the arteries.
+- **Our choice:** the hill, and the colors of the fair map.
+
+**Left out:**
+
+- **Your screen, and the light in your room.** They change what you see.
+- **The colors around it.** The same color looks different next to another one.
+- **What a rainbow is good at.** It quickly tells somebody which *value* is where, such as "it's 20 degrees here". But for the *shape* of something, you need the lightness.
+
+A distance in Oklab is a good estimate of what people see, but it's not perfect. It works best for colors that are not too far apart. A small difference between two steps means nothing. But the largest step of the rainbow is about 20 times the smallest one, and that you really see.
+
 ## Extra challenges
 
 - **Does it matter?** Medical students looked for places in the arteries of the heart where a disease can start. Some pictures had the colors of the rainbow, and others went from red to black. What do you think happened?
@@ -217,25 +233,18 @@ The two rings are the cyan and the yellow. There, the lightness suddenly turns a
 <summary>Some answers</summary>
 
 - **Does it matter?** With the better colors, they found almost one and a half times as many of those places in flat pictures. So yes, it matters a lot! See below for the study.
-- **Your own map:** you need a large difference in lightness. From red to green goes wrong: they're almost equally light, and in the middle everything is brown.
-- **Warmer and colder:** go in a straight line from blue to white, and then from white to red. Use the same distance on both sides. This is called a *diverging* map.
-- **Everybody:** the fair map goes from blue to yellow, and gets lighter all the time. So it works for everybody.
+- **Your own map:** you need a large difference in lightness. From the red `#d62728` to the green `#2ca02c` goes wrong. Their lightness is 0.57 and 0.62, so almost the same, and halfway you get a brown, `#9f762a`.
+- **Warmer and colder:** go in a straight line from blue to white, and then from white to red. Use the same distance on both sides: if one side is longer, stop a bit earlier there. This is called a *diverging* map.
+- **Everybody:** the fair map gets lighter with every step, for all three kinds of eyes. So it works for everybody.
 
 </details>
 
-## How sure is this?
-
-A distance in Oklab is a good estimate of what people see, but it's not perfect. It works best for colors that are not too far apart. It also depends on your screen, on the light in your room, and on the colors around it.
-
-A rainbow isn't always wrong. It's good for telling somebody quickly which *value* is where, such as "it's 20 degrees here". But for the *shape* of something, you need the lightness.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The numbers for eyes:** [A perceptual color space for image processing](https://bottosson.github.io/posts/oklab/), by Björn Ottosson, 2020.
 - **Rainbows in science:** [The misuse of colour in science communication](https://pmc.ncbi.nlm.nih.gov/articles/PMC7595127/), by Fabio Crameri, Grace Shephard and Philip Heron, in Nature Communications, 2020.
 - **The arteries:** [Evaluation of Artery Visualizations for Heart Disease Diagnosis](https://www.eecs.harvard.edu/~kgajos/papers/2011/borkin11-infoviz.pdf), by Michelle Borkin and others, 2011. The 21 people in the study were medical students. In flat pictures, they found about 47% more of the places with a risk.
-- **Our choice:** the hill, and the colors of the fair map.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [A cozy lamp](../5_a_cozy_lamp/a_cozy_lamp.md)

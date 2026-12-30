@@ -43,7 +43,7 @@ public class WhispersFromVoyagerTest {
     /** Too rare to count in a simulation, so these are calculated. */
     @Test
     public void testExactly() {
-        Map<String, Double> littleNoise = Map.of("3 times", 300.0, "5 times", 10.0, "Hamming(7,4)", 840.0, "Hamming(15,11)", 2000.0,
+        Map<String, Double> littleNoise = Map.of("3 times", 300.0, "5 times", 10.0, "Hamming(7,4)", 870.0, "Hamming(15,11)", 2000.0,
                 "Hamming(15,11) + 3 times", 2.0);
         littleNoise.forEach((name, wrong) -> assertEquals(wrong, 1e6 * wrongExactly(codes().get(name), 0.01), 0.08 * wrong, name));
         Map<String, Double> noise = Map.of("3 times", 7250.0, "5 times", 1158.0, "7 times", 194.0, "Hamming(7,4)", 19_500.0,
@@ -68,5 +68,36 @@ public class WhispersFromVoyagerTest {
         Bits message = Bits.parse("1011 0010");
         assertEquals(message, both.decode(both.encode(message)));
         assertThrows(IllegalArgumentException.class, () -> new Both(HammingCode.SEVEN_FOUR, HammingCode.SEVEN_FOUR));
+    }
+
+    /** Three times inside three times costs as much as nine times, and is worse. */
+    @Test
+    public void testNested() {
+        Both both = new Both(new RepetitionCode(3), new RepetitionCode(3));
+        assertEquals(9, both.bandwidth());
+        assertEquals(157, 1e6 * wrongExactly(both, 0.05), 0.5);
+        assertEquals(33, 1e6 * wrongExactly(new RepetitionCode(9), 0.05), 0.5);
+        // three groups of three: two groups are wrong, and each of them needs only two wrong bits
+        assertEquals(Bits.parse("1"), both.decode(Bits.parse("110 110 000")));
+        assertEquals(Bits.parse("0"), new RepetitionCode(9).decode(Bits.parse("110 110 000")));
+    }
+
+    @Test
+    public void testNestedInHamming() {
+        Both both = new Both(HammingCode.SEVEN_FOUR, new Both(new RepetitionCode(3), new RepetitionCode(3)));
+        assertEquals(15.75, both.bandwidth());
+        Bits message = Bits.parse("1011 0010");
+        assertEquals(message, both.decode(both.encode(message)));
+        assertEquals(0.2, 1e6 * wrongExactly(both, 0.05), 0.05);
+    }
+
+    @Test
+    public void testCapacity() {
+        assertEquals(0, new NoisyChannel(new Probability(0.5)).capacity().bits(), 1e-9);
+        NoisyChannel tenth = new NoisyChannel(new Probability(0.1));
+        NoisyChannel nineTenths = new NoisyChannel(new Probability(0.9));
+        assertEquals(tenth.capacity().bits(), nineTenths.capacity().bits(), 1e-9);
+        assertEquals(34, limit(new NoisyChannel(new Probability(0.4))), 0.5);
+        assertEquals(138, limit(new NoisyChannel(new Probability(0.45))), 0.5);
     }
 }

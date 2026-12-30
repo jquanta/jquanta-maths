@@ -84,4 +84,23 @@ public class OneInTwelveTest {
         assertEquals(0, dots[4][4].green());
         assertTrue(dots[4][4].red() > 0);
     }
+
+    /** Eight colors, and still the worst pair is at least twice as far apart as in the traffic light. */
+    @Test
+    public void testEightIsBetterThanThree() {
+        assertEquals(0.080, worstPair(OKABE_ITO), 0.0005);
+        assertEquals(0.014, worstPair(TRAFFIC_LIGHT), 0.0005);
+        for (Eyes eyes : List.of(NO_LONG_CONES, NO_MIDDLE_CONES)) {
+            assertTrue(closest(OKABE_ITO, eyes).difference() > 2 * closest(TRAFFIC_LIGHT, eyes).difference());
+        }
+    }
+
+    @Test
+    public void testBestOfRandom() {
+        for (int seed = 1; seed <= 3; seed++) {
+            Map<String, Rgb> best = bestOfRandom(5, 20_000, new Random(seed));
+            assertEquals(5, best.size());
+            assertEquals(0.25, worstPair(best), 0.03);
+        }
+    }
 }

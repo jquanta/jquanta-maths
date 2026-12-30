@@ -92,6 +92,10 @@ public class OneInTwelve {
         OKABE_ITO.forEach((name, color) ->
                 System.out.printf("%s on white: %.1f%n", name, ContrastRatio.of(color, Rgb.WHITE).value()));
 
+        Map<String, Rgb> best = bestOfRandom(5, 20_000, new Random(1));
+        System.out.printf("Our best five colors: %s. The worst pair is %.2f apart%n",
+                best.values().stream().map(Rgb::hex).toList(), worstPair(best));
+
         drawTrafficLight().show();
         drawOkabeIto().show();
         drawHiddenDigit(new Random(1)).show();
@@ -121,6 +125,27 @@ public class OneInTwelve {
             }
         }
         return closest;
+    }
+
+    /** The two colors that look most alike, for the eyes that have the most trouble with this palette. */
+    static double worstPair(Map<String, Rgb> palette) {
+        return Math.min(closest(palette, ALL_CONES).difference(),
+                Math.min(closest(palette, NO_LONG_CONES).difference(), closest(palette, NO_MIDDLE_CONES).difference()));
+    }
+
+    /** Makes many random palettes, and keeps the one with the best worst pair. */
+    static Map<String, Rgb> bestOfRandom(int colors, int tries, Random random) {
+        Map<String, Rgb> best = null;
+        for (int i = 0; i < tries; i++) {
+            Map<String, Rgb> palette = new LinkedHashMap<>();
+            for (int color = 1; color <= colors; color++) {
+                palette.put("Color " + color, new Rgb(random.nextInt(256), random.nextInt(256), random.nextInt(256)));
+            }
+            if (best == null || worstPair(palette) > worstPair(best)) {
+                best = palette;
+            }
+        }
+        return best;
     }
 
     static SimplePicture drawTrafficLight() {

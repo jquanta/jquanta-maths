@@ -93,6 +93,12 @@ public class CozyLamp {
     static final Kelvin OFFICE = new Kelvin(4000);
     static final Kelvin DAYLIGHT = new Kelvin(6500);
 
+    static final Kelvin TUNGSTEN_MELTS = new Kelvin(3695);
+
+    /** Two stars in the winter sky. Astronomers don't agree on the exact numbers. */
+    static final Kelvin BETELGEUSE = new Kelvin(3600);
+    static final Kelvin SIRIUS = new Kelvin(9900);
+
     /** Planck's constant times the speed of light, divided by Boltzmann's constant, in nanometers times kelvin. */
     static final double HC_K = 1.438777e7;
 
@@ -124,6 +130,13 @@ public class CozyLamp {
                 forBodyClock(bulb) / forBodyClock(glow(DAYLIGHT)), forBodyClock(glow(OFFICE)) / forBodyClock(glow(DAYLIGHT)));
 
         System.out.printf("The LED lamp has %.2f times as much of that light as the bulb%n", forBodyClock(led) / forBodyClock(bulb));
+
+        Light better = withDeepRed(bulb);
+        System.out.printf("With a fourth peak, the tomato has a difference of %.3f%n", difference(bulb, better, TOMATO));
+        System.out.printf("But for the same energy, you get %.0f%% of the brightness%n",
+                100 * brightnessForEnergy(better) / brightnessForEnergy(led));
+        System.out.printf("Just before tungsten melts, you can see %.0f%%%n", 100 * visiblePart(TUNGSTEN_MELTS));
+        System.out.println("Betelgeuse is " + color(glow(BETELGEUSE)) + " and Sirius is " + color(glow(SIRIUS)));
 
         drawSpectrum().show();
         drawLamps().show();
@@ -197,6 +210,17 @@ public class CozyLamp {
         return BLUE_LED.times(determinant(wanted, green, red) / all)
                 .plus(GREEN_LED.times(determinant(blue, wanted, red) / all))
                 .plus(RED_LED.times(determinant(blue, green, wanted) / all));
+    }
+
+    /** A fourth peak at 650 nm, as strong as the red one was. The other three change, so the lamp still looks the same. */
+    static Light withDeepRed(Light light) {
+        Light deepRed = peak(650, 12).times(sameColor(light).at(605));
+        return sameColor(light.plus(deepRed.times(-1))).plus(deepRed);
+    }
+
+    /** How bright a lamp looks, for the energy of its light. Only compare it. */
+    static double brightnessForEnergy(Light light) {
+        return see(light).y() / sum(light, 380, 780);
     }
 
     private static double determinant(Xyz a, Xyz b, Xyz c) {

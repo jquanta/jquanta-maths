@@ -32,6 +32,10 @@ public class OneWrongDigit {
         System.out.printf("Random numbers that are accepted: ISBN %.1f%%, card %.1f%%, IBAN %.1f%%%n",
                 100 * accepted(13, OneWrongDigit::isIsbn, random), 100 * accepted(16, OneWrongDigit::isCard, random),
                 100 * accepted(12, OneWrongDigit::isDutchBank, random));
+        System.out.println("The last digit after 978030640615: " + lastDigit("978030640615"));
+        System.out.println("The last digit after 030640615: " + lastOfOldIsbn("030640615"));
+        System.out.println("Swaps that an old ISBN misses: " + missedSwaps(10, OneWrongDigit::isOldIsbn, random));
+        System.out.printf("Old books with an X: %.1f%%%n", 100 * partWithX(random));
         System.out.println("1B or B1 at the same place: " + remainder("1B") + " and " + remainder("B1"));
     }
 
@@ -58,6 +62,41 @@ public class OneWrongDigit {
             sum += i % 2 == 0 ? digit(number, i) : 3 * digit(number, i);
         }
         return sum % 10 == 0;
+    }
+
+    /** The digit that a new book needs, if you have its first 12 digits. */
+    static int lastDigit(String first12) {
+        for (int digit = 0; digit <= 9; digit++) {
+            if (isIsbn(first12 + digit)) {
+                return digit;
+            }
+        }
+        throw new IllegalArgumentException("Not 12 digits: " + first12);
+    }
+
+    /** Until 2007, a book had 10 digits. They count 10 times, 9 times, down to once, and an X is a 10. */
+    static boolean isOldIsbn(String number) {
+        return number.matches("[0-9]{9}[0-9X]") && lastOfOldIsbn(number.substring(0, 9)) == number.charAt(9);
+    }
+
+    /** The last sign of an old number, for its first 9 digits. Together, you can divide everything by 11. */
+    static char lastOfOldIsbn(String first9) {
+        int sum = 0;
+        for (int i = 0; i < 9; i++) {
+            sum += (10 - i) * digit(first9, i);
+        }
+        int last = Math.floorMod(-sum, 11);
+        return last == 10 ? 'X' : (char) ('0' + last);
+    }
+
+    /** Which part of the old books has an X at the end? */
+    static double partWithX(Random random) {
+        int books = 200_000;
+        int withX = 0;
+        for (int i = 0; i < books; i++) {
+            withX += lastOfOldIsbn(randomNumber(9, random)) == 'X' ? 1 : 0;
+        }
+        return (double) withX / books;
     }
 
     /** Every second digit, from the right, counts twice. If that is more than 9, add the two digits. */

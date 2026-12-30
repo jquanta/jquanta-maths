@@ -66,4 +66,51 @@ public class AMessageThatRepairsItselfTest {
         assertTrue(scratchedAndSpread(face, 1025).differences(face) > 0);
         assertEquals(encode(face), gather(spread(encode(face))));
     }
+
+    /** All 16 messages, with every mistake and every two mistakes in the eight bits. */
+    @Test
+    public void testEighthBit() {
+        for (int number = 0; number < 16; number++) {
+            int value = number;
+            Bits message = Bits.generate(4, i -> (value >> i & 1) == 1);
+            Bits block = encodeEight(message);
+            assertEquals(0, block.ones() % 2);
+            assertEquals(message, decodeEight(block).orElseThrow());
+            for (int one = 0; one < 8; one++) {
+                assertEquals(message, decodeEight(block.flip(one)).orElseThrow());
+                for (int other = 0; other < one; other++) {
+                    assertTrue(decodeEight(block.flip(one).flip(other)).isEmpty());
+                }
+            }
+        }
+    }
+
+    /** All 2048 messages, with a mistake at every place. The library makes the same blocks. */
+    @Test
+    public void testFifteen() {
+        HammingCode library = new HammingCode(4);
+        for (int number = 0; number < 2048; number++) {
+            int value = number;
+            Bits message = Bits.generate(11, i -> (value >> i & 1) == 1);
+            Bits block = encodeFifteen(message);
+            assertEquals(library.encode(message), block);
+            assertEquals(message, decodeFifteen(block));
+            for (int place = 0; place < 15; place++) {
+                assertEquals(message, decodeFifteen(block.flip(place)));
+            }
+        }
+    }
+
+    /** A longer block costs less, but more bits are still wrong after the repair. */
+    @Test
+    public void testLongerIsCheaperNotBetter() {
+        HammingCode seven = HammingCode.SEVEN_FOUR;
+        HammingCode fifteen = new HammingCode(4);
+        assertEquals(1.75, seven.bandwidth());
+        assertEquals(1.36, fifteen.bandwidth(), 0.005);
+        assertEquals(870, 1e6 * WhispersFromVoyager.wrongExactly(seven, 0.01), 5);
+        assertEquals(1950, 1e6 * WhispersFromVoyager.wrongExactly(fifteen, 0.01), 5);
+        assertEquals(19_400, 1e6 * WhispersFromVoyager.wrongExactly(seven, 0.05), 50);
+        assertEquals(36_600, 1e6 * WhispersFromVoyager.wrongExactly(fifteen, 0.05), 50);
+    }
 }

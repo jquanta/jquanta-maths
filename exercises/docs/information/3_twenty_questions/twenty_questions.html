@@ -177,6 +177,11 @@ English, one in Dutch, one in Danish, and one written in DNA</li>
 hardly tell you anything. So a text contains less than it seems. How
 much less? The answer tells you how small a file can become, and it
 works for every language, even for the one inside your cells.</p>
+<p><strong>Guess first:</strong> you know one letter of an English text,
+and you want to know the next one. You may only ask questions with yes
+or no as the answer. How many do you need on average, if you ask them as
+well as possible: about <strong>1</strong>, about <strong>3</strong> or
+about <strong>5</strong>?</p>
 <h2 id="step-1-a-number-under-a-million">Step 1: a number under a
 million</h2>
 <p>Your friend thinks of a whole number from 1 to 1,000,000. You may
@@ -267,8 +272,8 @@ average: multiply the bits of every letter by its chance, and add them
 all up. This average is called the <strong>entropy</strong> of the text.
 Write a method <code>entropy(String text)</code>.</p>
 <p>There are also <code>Text.DUTCH</code> and <code>Text.DANISH</code>,
-with the same declaration. Guess first: which language gives you the
-most information in every letter?</p>
+with the same declaration. Which language gives you the most information
+in every letter?</p>
 <details>
 <summary>The answer</summary>
 
@@ -348,7 +353,7 @@ the lists.</p>
 <tr>
 <td>English</td>
 <td>4.08 bits</td>
-<td>3.18 bits</td>
+<td><strong>3.18 bits</strong></td>
 </tr>
 <tr>
 <td>Danish</td>
@@ -362,8 +367,8 @@ the lists.</p>
 </tr>
 </tbody>
 </table>
-<p>Knowing one letter saves you about one question for every next
-letter.</p>
+<p>So you need about <strong>3</strong> questions. Knowing one letter
+saves you about one question for every next letter.</p>
 </details>
 
 <h2 id="step-5-too-good-to-be-true">Step 5: too good to be true</h2>
@@ -458,6 +463,29 @@ is almost impossible to predict.</p>
 out.</strong> What you can&#39;t predict, you have to store.</p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>Exact:</strong> the entropy of these four texts.</li>
+<li><strong>From real sources:</strong> the texts, the DNA, and the
+people who guessed the next letter.</li>
+<li><strong>Our choice:</strong> to use only one text for each language.
+It does help that it&#39;s the same text three times.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Other texts.</strong> One text is not a language. The
+declaration uses the word &quot;right&quot; much more often than you do, and that
+changes the numbers a little.</li>
+<li><strong>Everything that you know about the world.</strong> Letter by
+letter, English has 4.1 bits. If you know the language, it&#39;s about 1.
+Both are true: they are answers to different questions.</li>
+<li><strong>Longer patterns in DNA.</strong> &quot;You can&#39;t predict DNA&quot; is
+only true for looking at a few letters. Groups of three letters are the
+recipe for a protein. In <a href="https://jquanta.dev/biology/docs/read_the_dna.html">Read the
+DNA</a>, you can read those.</li>
+</ul>
+<p>So the entropy is not one fixed number for a language. It always
+depends on what you look at, and on what you know already.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>Your own language:</strong> find a long text in another
@@ -474,26 +502,69 @@ apart?</li>
 <summary>Some answers</summary>
 
 <ul>
-<li><strong>An honest test:</strong> knowing more letters helps at
-first, and then it gets worse. About half of the groups of 6 letters in
-the second half are not in your lists at all.</li>
-<li><strong>Twenty questions about anything:</strong> more than a
-billion. Ten more questions make it about a thousand times more.</li>
+<li><p><strong>Your own language:</strong> it can&#39;t be more than log₂ of
+the number of different characters. With 27 of them, that&#39;s 4.75 bits. A
+language that writes with thousands of different signs, such as Chinese,
+can go much higher.</p></li>
+<li><p><strong>An honest test:</strong> knowing more letters helps at
+first, and then it gets worse. This is how often our guess was right for
+English:</p>
+<table>
+<thead>
+<tr>
+<th>Letters that you know</th>
+<th>Right</th>
+<th>Not in your lists</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>17%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>1</td>
+<td>28%</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>2</td>
+<td>45%</td>
+<td>1%</td>
+</tr>
+<tr>
+<td>3</td>
+<td><strong>54%</strong></td>
+<td>11%</td>
+</tr>
+<tr>
+<td>4</td>
+<td>50%</td>
+<td>26%</td>
+</tr>
+<tr>
+<td>5</td>
+<td>43%</td>
+<td>39%</td>
+</tr>
+<tr>
+<td>6</td>
+<td>37%</td>
+<td>50%</td>
+</tr>
+</tbody>
+</table>
+<p>With 6 letters, half of the groups in the second half are not in your
+lists at all.</p></li>
+<li><p><strong>Twenty questions about anything:</strong> 2³⁰ =
+1,073,741,824, so more than a billion. Ten more questions make it 1024
+times more.</p></li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>One text is not a language. The declaration uses the word &quot;right&quot;
-much more often than you do, and that changes the numbers a little. If
-you compare languages, it does help that it&#39;s the same text three
-times.</p>
-<p>The entropy depends on what you look at. Letter by letter, English
-has 4.1 bits, and if you know the language, about 1. Both are true: they
-are answers to different questions. In the same way, &quot;you can&#39;t predict
-DNA&quot; is only true for looking at one or two letters. There are patterns
-in it that you don&#39;t see like that, because groups of three letters are
-the recipe for a protein. In <a href="https://jquanta.dev/biology/docs/read_the_dna.html">Read the
-DNA</a>, you can read those.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>People who guess the next letter:</strong> Claude Shannon,
@@ -507,8 +578,6 @@ Declaration of Human Rights</a> of the United Nations, from the package
 <li><strong>More about it:</strong> <a href="https://en.wikipedia.org/wiki/Entropy_(information_theory)">Entropy</a>
 on Wikipedia.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../4_one_dot_for_e/one_dot_for_e.html">One dot for E</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>

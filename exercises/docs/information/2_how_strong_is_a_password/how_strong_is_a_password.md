@@ -2,7 +2,7 @@
 
 **One password has capitals, digits and a strange sign. Another one is just six normal words. Which one takes longer to guess?**
 
-![Three passwords with a bar for their strength. Summer2026! has 23 bits, x7#Kq!2v has 52, and six words have 78](three_passwords.svg)
+![Three passwords: Summer2026!, x7#Kq!2v, and the six words river candle orbit mango fence quiet. Next to each of them is a question mark](three_passwords.svg)
 
 - **Level:** 1, from about 13 years old
 - **Maths:** how many possibilities there are, and doubling
@@ -12,6 +12,8 @@
 "Your password must have a capital, a digit and a special character." You have probably seen that. But does it help? You can calculate it. You need to know only two things: how many passwords somebody has to try, and how fast they can do that.
 
 **First a rule:** never use your real passwords in this exercise. You don't need them. You will see that it's not about the password itself, but about how you *chose* it.
+
+**Guess first:** which one of the three in the picture takes the longest to guess: **`Summer2026!`**, **`x7#Kq!2v`** or **the six words**?
 
 ## Step 1: count in coins
 
@@ -122,7 +124,7 @@ How strong are 4, 5 and 6 of these words? Don't forget: the thief knows your lis
 | 5 words | 64.6 bits | 5 years |
 | 6 words | 77.5 bits | 43,000 years |
 
-Four words are almost as strong as 8 random characters. Six words are almost as strong as 12 of them, and much easier to remember. Every word gives you 12.9 bits, without one single strange sign.
+So **the six words** win. Four words are almost as strong as 8 random characters. Six words are almost as strong as 12 of them, and much easier to remember. Every word gives you 12.9 bits, without one single strange sign.
 
 </details>
 
@@ -191,6 +193,21 @@ It's almost 900,000 times slower. For you, that doesn't matter: you log in only 
 - **Use a different one for every website.** Otherwise, one stolen list opens all your doors.
 - **You can't remember all of them?** Nobody can. A *password manager* makes them and remembers them for you. Then you need only one strong password, such as six words.
 
+## How sure is this?
+
+- **Exact:** the number of bits, *if* the choice was really random.
+- **From real sources:** the speed, the list of words and the PINs. The speed is a measurement of one graphics card that came out in 2022.
+- **Our choice:** the recipe for `Summer2026!`. It's our guess of what a thief tries.
+
+**Left out:**
+
+- **Lists of leaked passwords.** Real thieves begin with those, and that's often faster still.
+- **Faster thieves.** Newer cards are faster, and somebody with money buys a hundred of them.
+- **A website that blocks you.** Here, the thief could try as often as they wanted. On the website itself, you're often blocked after a few tries. That's why a PIN with only 13 bits can still be good enough for a bank card.
+- **The PINs of a bank.** Nobody knows for sure if people choose the same ones there, because the list came from other places.
+
+So the times are only good for comparing. "43,000 years" can be 430 years for somebody with a hundred cards. But the order of the three doesn't change.
+
 ## Extra challenges
 
 - **A chart:** draw the strength for 1 to 16 random characters, and for 1 to 8 words. Why are both lines straight?
@@ -201,17 +218,11 @@ It's almost 900,000 times slower. For you, that doesn't matter: you log in only 
 <summary>Some answers</summary>
 
 - **A chart:** every character adds the same number of bits, and so does every word. The *time* doubles with every bit, so that line would go up like a wall.
-- **A thousand graphics cards:** 10 bits, because ten doublings are 1024. So one word more is enough.
+- **A thousand graphics cards:** 10 bits, because ten doublings are 1024. One word gives you 12.9 bits, so one word more is enough.
 
 </details>
 
-## How sure is this?
-
-The number of bits is exact, *if* the choice was really random. The speed is a measurement, of one graphics card that came out in 2022. Newer ones are faster, and somebody with money buys a hundred of them. So the times are only good for comparing.
-
-The recipe for `Summer2026!` is our guess of what a thief tries. Real thieves begin with lists of passwords that have leaked before, and that's often faster still. For the PINs, nobody knows for sure if people choose the same ones for their bank, because the list came from other places.
-
-Here, the thief could try as often as they wanted. On the website itself, you're often blocked after a few tries. That's why a PIN with only 13 bits can still be good enough for a bank card.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -219,7 +230,5 @@ Here, the thief could try as often as they wanted. On the website itself, you're
 - **The words and the dice:** [EFF's new wordlists for random passphrases](https://www.eff.org/deeplinks/2016/07/new-wordlists-random-passphrases), 2016. It also advises six words.
 - **The PINs:** [Analysis of PIN data](https://www.schneier.com/blog/archives/2012/09/analysis_of_pin.html), by Bruce Schneier, 2012.
 - **Surprise as information:** [Information content](https://en.wikipedia.org/wiki/Information_content) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Twenty questions](../3_twenty_questions/twenty_questions.md)

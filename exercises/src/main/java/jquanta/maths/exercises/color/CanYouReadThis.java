@@ -5,6 +5,7 @@ import jquanta.maths.color.SimplePicture;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 /**
  * Solution: can everybody read this sign?
@@ -99,6 +100,10 @@ public class CanYouReadThis {
         System.out.printf("The lightest gray that you can read on white: %s, with %.2f%n", gray.hex(),
                 Contrast.between(gray, Rgb.WHITE).value());
         System.out.println("White is better than black on " + countWhiteWins() + " of the 256 grays");
+        for (Sign sign : SIGNS) {
+            System.out.println(sign.text() + ", " + sign.letters().hex() + ": darker letters " + repair(sign, Rgb.BLACK)
+                    + ", lighter letters " + repair(sign, Rgb.WHITE));
+        }
 
         drawHalf().show();
         drawGradients().show();
@@ -136,6 +141,22 @@ public class CanYouReadThis {
             step--;
         }
         return new Rgb(step, step, step);
+    }
+
+    /** The first letters that you can read, and how many small steps it took. */
+    record Repaired(Rgb letters, int steps) {
+    }
+
+    /** Mixes the light of the letters with 5% black or white, again and again. It's empty if even black or white is not enough. */
+    static Optional<Repaired> repair(Sign sign, Rgb blackOrWhite) {
+        LinearRgb light = LinearRgb.of(sign.letters());
+        for (int steps = 0; steps <= 200; steps++) {
+            if (Contrast.between(light.toRgb(), sign.background()).isEnoughForText()) {
+                return Optional.of(new Repaired(light.toRgb(), steps));
+            }
+            light = light.mix(LinearRgb.of(blackOrWhite), 0.05);
+        }
+        return Optional.empty();
     }
 
     /** Black or white: which one can you read best on this background? */

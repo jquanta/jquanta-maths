@@ -67,4 +67,12 @@ public class HowStrongIsAPasswordTest {
     public void testLibrary() {
         assertEquals(random(8).timeToTryAll(FAST).si(), timeToTryAll(random(8), FAST).si(), 1e-6);
     }
+
+    /** Ten doublings are 1024, so a thousand cards cost you a little less than 10 bits. One word is more than that. */
+    @Test
+    public void testThousandCards() {
+        assertEquals(9.97, Information.ofChoices(1000).bits(), 0.005);
+        assertEquals(12.9, words(1).bits(), 0.05);
+        assertTrue(timeToTryAll(words(6), FAST).si() < timeToTryAll(words(7), FAST).si() / 1000);
+    }
 }

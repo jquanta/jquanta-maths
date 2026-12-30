@@ -13,6 +13,8 @@ Voyager 1 left the Earth in 1977. In November 2026, it was the first thing made 
 
 Do [A message that repairs itself](../5_a_message_that_repairs_itself/a_message_that_repairs_itself.md) first. Here, you use that code again, and it comes from the library.
 
+**Guess first:** on the way to you, 5 of every 100 bits arrive wrong. You want almost no mistakes at all. How many bits do you have to send at least, for every bit of your message: **1.4**, **7** or **100**?
+
 ## Step 1: how long does it take?
 
 One picture of Voyager has 800 by 800 dots, and 8 bits for each dot. From far away, it usually sends 160 bits per second. In types with units, that is a `Frequency` of 160 Hz.
@@ -83,7 +85,7 @@ You can check the second one on paper. With three times, it goes wrong if two or
 | None | 1 | 50,000 | 10,000 |
 | Hamming(31,26) | 1.19 | **53,000** | 3700 |
 | Hamming(15,11) | 1.36 | 37,000 | 2000 |
-| Hamming(7,4) | 1.75 | 20,000 | 840 |
+| Hamming(7,4) | 1.75 | 20,000 | 870 |
 | 3 times | 3 | 7200 | 300 |
 
 Look at the second row. With 5% noise, this code makes it *worse* than doing nothing! A block of 31 bits then has 1.6 mistakes on average, and it can repair only one. With 1% noise, it's a bargain: 19% more bits, and only a third of the mistakes.
@@ -157,7 +159,7 @@ The limit is 1 divided by the capacity:
 
 ![A chart with the number of bits on one axis, and the mistakes on the other. Saying it again is a long line that goes down slowly. Two codes together are a bit lower. The limit of Shannon is a vertical line at 1.4, far to the left of the best codes](price.png)
 
-You sent 7 bits for every bit, and still had 190 mistakes in a million. Shannon says that 1.4 bits are enough for *almost none at all*. All our codes are very far from what is possible.
+You sent 7 bits for every bit, and still had 190 mistakes in a million. Shannon says that **1.4** bits are enough for *almost none at all*. All our codes are very far from what is possible.
 
 Shannon proved that such codes exist, but he didn't say how to make them. It took people until the 1990s to get really close. The trick is to use very long blocks. The codes in your phone and your wifi do that.
 
@@ -170,7 +172,7 @@ You are the engineer. Suppose that in a picture of 5,120,000 bits, at most 1000 
 <details>
 <summary>The answer</summary>
 
-1000 in 5,120,000 is about 195 in a million. Hamming(7,4) is not good enough, with 840. Saying it three times isn't either, with 300. Two that are:
+1000 in 5,120,000 is about 195 in a million. Hamming(7,4) is not good enough, with 870. Saying it three times isn't either, with 300. Two that are:
 
 | Code | Bits that you send | Wrong, in a million | One picture |
 |---|---|---|---|
@@ -185,6 +187,20 @@ The real engineers had this problem as well. At Jupiter and Saturn, Voyager used
 
 </details>
 
+## How sure is this?
+
+- **Exact:** the limit of Shannon, for this kind of noise. That is proved.
+- **From real sources:** the distance, the speeds, and the codes that Voyager used.
+- **Our choice:** noise of 1%, 5% and 10%, and the 1000 wrong bits in a picture. They are not measurements of Voyager.
+
+**Left out:**
+
+- **How sure you are about a bit.** Our noise is simple: every bit has the same chance to flip. A real receiver also knows which bits it doubts, and uses that. So a real code is better than ours.
+- **The first code of Voyager,** on the inside. It's a *convolutional* code. It sends two bits for every bit, and always looks at the last seven.
+- **Other speeds.** Near Jupiter, it was more than 100,000 bits per second, and far away it's 160. So Voyager 1 never sent a picture at that speed. Its cameras have been off since 1990.
+
+So our hours for one picture are only good for comparing codes. And Voyager itself still surprises everybody. In November 2026, it suddenly sent a signal without data. In December, the data came back.
+
 ## Extra challenges
 
 - **Nested:** can you put a code inside `Both` that is a `Both` itself? What do you get?
@@ -194,24 +210,19 @@ The real engineers had this problem as well. At Jupiter and Saturn, Voyager used
 <details>
 <summary>Some answers</summary>
 
-- **What does a bit cost?** The line goes up without an end. If every bit is wrong half of the time, you could as well toss a coin. Then nothing helps.
-- **More than half:** the same as for 10%. If you know that 90% is wrong, simply flip everything.
+- **Nested:** yes, because `Both` is an `ErrorCorrection` too. But it isn't always a good idea. Say every bit three times, and the result three times again. That's 9 bits for every bit, with 157 mistakes in a million for 5% noise. If you simply say it 9 times, you have only 33! With 9 votes, you need 5 wrong ones to lose. With three groups of three, 4 can be enough: two in one group, and two in another.
+- **What does a bit cost?** With 40% noise, you need at least 34 bits for every bit, and with 45% it's 138. The line goes up without an end. If every bit is wrong half of the time, you could as well toss a coin. Then nothing helps.
+- **More than half:** the same as for 10%: 0.53. If you know that 90% is wrong, simply flip everything.
 
 </details>
 
-## How sure is this?
-
-The noise in our model is simple: every bit has the same chance to flip. In real life, the receiver also knows how *sure* it is about a bit, and it uses that. That makes a real code better than ours. We chose the 1%, 5% and 10% ourselves. They are not measurements of Voyager.
-
-The first code of Voyager, on the inside, is a *convolutional* code, that you don't have here. It sends two bits for every bit, and always looks at the last seven. The speeds also changed a lot: near Jupiter, it was more than 100,000 bits per second, and far away it's 160. So Voyager 1 never sent a picture at that speed. Its cameras have been off since 1990. And when we wrote this, in December 2026, NASA had received only a signal without data for some weeks, and was looking for the cause.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **One light-day away:** [NASA's Voyager 1 makes history, reaching one light-day from Earth](https://www.jpl.nasa.gov/news/nasas-voyager-1-makes-history-reaching-one-light-day-from-earth/), by NASA, 2026.
 - **The radio, the pictures and the codes:** Roger Ludwig and Jim Taylor, [Voyager telecommunications](https://csclub.uwaterloo.ca/~pbarfuss/Descanso4--Voyager.pdf), by JPL.
 - **The limit:** [Noisy-channel coding theorem](https://en.wikipedia.org/wiki/Noisy-channel_coding_theorem) on Wikipedia.
-- **Our choice:** the noise, and the 1000 wrong bits in a picture.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
+- **The weeks without data:** [NASA's Voyager 1 sending data to Earth again](https://science.nasa.gov/blogs/voyager/2026/12/10/nasas-voyager-1-sending-data-to-earth-again/) and [NASA's Voyager 1 returns science data to Earth again](https://science.nasa.gov/blogs/voyager/2026/12/22/nasas-voyager-1-returns-science-data-to-earth-again/), by NASA, December 2026.
 
 This was the last exercise about information. [Go back to all exercises](../../../../index.html).

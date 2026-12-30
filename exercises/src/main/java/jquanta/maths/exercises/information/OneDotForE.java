@@ -49,6 +49,14 @@ public class OneDotForE {
         for (char letter : " etqZ".toCharArray()) {
             System.out.println("'" + letter + "' " + english.get(letter));
         }
+        String everything = Text.ENGLISH.read() + Text.DUTCH.read() + Text.DANISH.read();
+        Map<Character, Bits> forAll = codes(growForAll(Text.ENGLISH.read(), everything));
+        for (Text text : List.of(Text.ENGLISH, Text.DUTCH, Text.DANISH)) {
+            String all = text.read();
+            long without = count(all).keySet().stream().filter(letter -> !english.containsKey(letter)).count();
+            System.out.printf("%s: %d kinds of characters without an English code. With one: %d bytes, and with its own code: %d%n",
+                    text, without, wholeBytes(encode(all, forAll).size()), wholeBytes(encode(all, codes(grow(all))).size()));
+        }
         byte[] once = TwentyQuestions.zip(Text.ENGLISH.read().getBytes(StandardCharsets.UTF_8));
         System.out.println("Zip it twice: " + once.length + " and then " + TwentyQuestions.zip(once).length);
         System.out.println("Trees: table " + table(codes) + " bits");
@@ -84,6 +92,13 @@ public class OneDotForE {
             trees.add(new Fork(trees.remove(), trees.remove()));
         }
         return trees.remove();
+    }
+
+    /** A tree for this text, but every character of the other text counts once more. So all of them get a code. */
+    static Tree growForAll(String text, String other) {
+        StringBuilder more = new StringBuilder(text);
+        count(other).keySet().forEach(more::append);
+        return grow(more.toString());
     }
 
     static Map<Character, Bits> codes(Tree tree) {

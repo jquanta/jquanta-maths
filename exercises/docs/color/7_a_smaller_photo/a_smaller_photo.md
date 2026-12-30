@@ -11,6 +11,8 @@
 
 Without this trick, there would be no video calls, and a website full of photos would take minutes to load. The trick is called JPEG, and it's from 1992. It works because its makers knew exactly what your eyes *don't* see. In this exercise, you build it yourself.
 
+**Guess first:** you make a part of a photo much less precise. In which part do you notice it least: in **the colors**, in **how light and dark it is**, or is there **no difference**?
+
 ## Step 1: how large is a photo?
 
 The photo of the bird is next to your program. It's 512 by 352 pixels. This is how you open it, and how you get one pixel:
@@ -101,7 +103,7 @@ Which one looks worse? Also calculate the average mistake, in steps of the scree
 
 With coarse color, you see almost nothing: the mistake is 2.2. With coarse brightness, it's a mess: 8.6.
 
-Your eyes see color much less sharply than light and dark. In the first photo, you threw away **15 of every 16** numbers of both color layers!
+So you notice it least in **the colors**. Your eyes see color much less sharply than light and dark. In the first photo, you threw away **15 of every 16** numbers of both color layers!
 
 </details>
 
@@ -221,6 +223,19 @@ There is no best answer, only a choice. With twice as many bytes, the photo gets
 
 **Try it for real:** save a photo as a JPEG in a drawing program, with a quality of 90, 50 and 10. Compare the sizes, and look at the edges from very close.
 
+## How sure is this?
+
+- **Exact:** the numbers of bytes, for this photo and these strengths.
+- **From real sources:** the photo, and the steps of a JPEG: coarse color, blocks of 8 by 8, these waves and rounding.
+- **Our choice:** the rule for the step, and the strengths.
+
+**Left out:**
+
+- **The real table.** A real JPEG has a table with 64 steps, that people chose by looking at many photos. Our rule is a simple one.
+- **A smarter way to pack the numbers.** We use zip. So a real JPEG is usually a bit smaller for the same quality.
+
+With another photo, you get another size. And the average mistake is an easy number, but not the same as what you *see*. In step 3, the color hardly seemed to change, although the mistake wasn't 0. The best test is to look.
+
 ## Extra challenges
 
 - **Your own photo:** try it with a photo of a face, a drawing, and a page with text. Which one goes wrong first?
@@ -230,17 +245,13 @@ There is no best answer, only a choice. With twice as many bytes, the photo gets
 <details>
 <summary>Some answers</summary>
 
-- **Your own photo:** text goes wrong first. A sharp edge needs all the waves, also the fine ones. That's why you save a drawing or a page with text as a PNG, that doesn't throw anything away.
-- **Again and again:** for a strength of 10, the mistake goes from 5.8 to only **5.9**. The second time, almost all numbers are already round. But if we moved the photo by 3 pixels each time, the mistake became 11.4, because then the blocks are in another place every time.
+- **Your own photo:** text goes wrong first. A sharp edge needs all the waves, also the fine ones. Try it with the row 0, 0, 0, 255, 255, 255, 255, 255. That's why you save a drawing or a page with text as a PNG, that doesn't throw anything away.
+- **Again and again:** for a strength of 10, the mistake goes from 5.8 to only **5.9**. The second time, almost all numbers are already round. But if you move the photo by 3 pixels each time, the mistake becomes **9.3**, because then the blocks are in another place every time.
 - **Video:** 1920 × 1080 × 3 × 30 = 186,624,000 bytes. A byte is 8 bits, so it must become almost **75 times** smaller. JPEG alone isn't enough. A video also remembers what *didn't* change since the last picture.
 
 </details>
 
-## How sure is this?
-
-You made a real one: coarse color, blocks of 8 by 8, these waves and rounding are just as in JPEG. But a real JPEG has a table with 64 steps, that people chose by looking at many photos. Our rule is a simple one. And it packs the numbers in a smarter way than zip. So a real JPEG is usually a bit smaller for the same quality.
-
-The average mistake is an easy number, but not the same as what you *see*. In step 3, the color hardly seemed to change, although the mistake wasn't 0. The best test is to look.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
@@ -248,8 +259,5 @@ The average mistake is an easy number, but not the same as what you *see*. In st
 - **The steps of a JPEG:** [JPEG](https://en.wikipedia.org/wiki/JPEG) on Wikipedia.
 - **Brightness and color:** [YCbCr](https://en.wikipedia.org/wiki/YCbCr) and [Chroma subsampling](https://en.wikipedia.org/wiki/Chroma_subsampling) on Wikipedia.
 - **What your eyes don't see:** [The contrast sensitivity of human colour vision](https://pmc.ncbi.nlm.nih.gov/articles/PMC1193381), by Kathy Mullen, 1985.
-- **Our choice:** the rule for the step, and the strengths.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 This was the last exercise about color. [Go back to all exercises](../../../../index.html).

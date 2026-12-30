@@ -68,4 +68,21 @@ public class TwentyQuestionsTest {
         assertEquals(2.5, zipped(plague), 0.05);
         assertEquals(2.7, zipped(ENGLISH), 0.05);
     }
+
+    /** More letters help, until most groups are new. */
+    @Test
+    public void testHonest() {
+        double[] right = {0.17, 0.28, 0.45, 0.54, 0.50, 0.43, 0.37};
+        double[] unknown = {0, 0, 0.01, 0.11, 0.26, 0.39, 0.50};
+        for (int known = 0; known <= 6; known++) {
+            assertEquals(right[known], honestTest(ENGLISH, known).right(), 0.006);
+            assertEquals(unknown[known], honestTest(ENGLISH, known).unknown(), 0.006);
+        }
+    }
+
+    @Test
+    public void testThirtyQuestions() {
+        assertEquals(1_073_741_824, 1 << 30);
+        assertEquals(1024, (1 << 30) / (1 << 20));
+    }
 }

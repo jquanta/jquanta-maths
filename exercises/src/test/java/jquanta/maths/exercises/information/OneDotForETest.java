@@ -61,4 +61,33 @@ public class OneDotForETest {
         assertEquals(0.36, (double) once.length / english.length, 0.01);
         assertTrue(TwentyQuestions.zip(once).length >= once.length);
     }
+
+    /** With the code for English, seven or nine kinds of characters have no code. If they get one, the text is 5% or 6% longer. */
+    @Test
+    public void testAnotherLanguage() {
+        String english = Text.ENGLISH.read();
+        String dutch = Text.DUTCH.read();
+        String danish = Text.DANISH.read();
+        Map<Character, Bits> onlyEnglish = codes(grow(english));
+        assertEquals(7, count(dutch).keySet().stream().filter(letter -> !onlyEnglish.containsKey(letter)).count());
+        assertEquals(9, count(danish).keySet().stream().filter(letter -> !onlyEnglish.containsKey(letter)).count());
+        assertFalse(onlyEnglish.containsKey('ø'));
+        assertFalse(onlyEnglish.containsKey('å'));
+
+        Map<Character, Bits> forAll = codes(growForAll(english, english + dutch + danish));
+        assertEquals(7181, wholeBytes(encode(dutch, forAll).size()));
+        assertEquals(6853, wholeBytes(encode(dutch, codes(grow(dutch))).size()));
+        assertEquals(6330, wholeBytes(encode(danish, forAll).size()));
+        assertEquals(5987, wholeBytes(encode(danish, codes(grow(danish))).size()));
+    }
+
+    /** 256 different characters that all occur once: every code has 8 bits. */
+    @Test
+    public void testWorstText() {
+        StringBuilder text = new StringBuilder();
+        for (char letter = 0; letter < 256; letter++) {
+            text.append(letter);
+        }
+        assertTrue(codes(grow(text.toString())).values().stream().allMatch(code -> code.size() == 8));
+    }
 }
