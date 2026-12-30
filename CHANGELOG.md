@@ -6,6 +6,10 @@ Every version of JQuanta Maths, newest first. The version on top, with "Not rele
 
 Not released yet.
 
+### The exercises
+
+- On two exercise pages, the names of data and of ready-made code are links now. One click shows you the numbers or the code on GitHub.
+
 ## 0.2.0 (29 December 2026)
 
 Seven exercises about color, six about statistics, six about networks, six about information, two about voting and fair shares, three about queues and the best choice, and the first types that only maths needs.

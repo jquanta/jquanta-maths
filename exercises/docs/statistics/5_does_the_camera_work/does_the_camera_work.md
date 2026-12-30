@@ -109,7 +109,7 @@ The group without a camera is called the **control group**. Without it, you can'
 
 Now without any cameras. Let two years pass for all 1000 roads. Can you predict this year from last year?
 
-`LinearFit` finds the straight line that fits best:
+[`LinearFit`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/stats/LinearFit.java) finds the straight line that fits best:
 
 ```java
 LinearFit<Dimensionless, Dimensionless> line = LinearFit.of(

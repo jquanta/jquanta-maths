@@ -225,10 +225,10 @@ about: how do you get the most out of every extra bit?</p>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>        <span class="kw">new</span> <span class="fu">NoisyChannel</span><span class="op">(</span><span class="kw">new</span> <span class="fu">Probability</span><span class="op">(</span><span class="fl">0.05</span><span class="op">));</span></span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>ErrorCorrection three <span class="op">=</span> <span class="kw">new</span> <span class="fu">RepetitionCode</span><span class="op">(</span><span class="dv">3</span><span class="op">);</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>ErrorCorrection hamming <span class="op">=</span> HammingCode<span class="op">.</span><span class="fu">SEVEN_FOUR</span><span class="op">;</span></span></code></pre></div>
-<p>In our model, 5% of all bits arrive wrong. Every
-<code>ErrorCorrection</code> can <code>encode</code> and
-<code>decode</code>. And <code>bandwidth()</code> tells how many bits
-you send for each bit of the message.</p>
+<p>In our model, 5% of all bits arrive wrong. Every <a href="https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/information/ErrorCorrection.java"><code>ErrorCorrection</code></a>
+can <code>encode</code> and <code>decode</code>. And
+<code>bandwidth()</code> tells how many bits you send for each bit of
+the message.</p>
 <p>Write a method
 <code>wrong(ErrorCorrection code, NoisyChannel channel, Random random)</code>.
 It sends about a million random bits, and tells which part of them is
