@@ -1,25 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Two shops with one cashier. In the first one, 48 customers come in an hour, and three are waiting. In the second one, 54 customers come in an hour, and eight are waiting">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" font-family="Helvetica, Arial, sans-serif" font-size="20" fill="#222" role="img" aria-label="Two shops with one cashier. In the first one, 48 customers come in an hour. In the second one, 54 customers come. How long is the queue?">
 <rect width="800" height="420" rx="12" fill="#f4f7fb"/>
 <text x="400" y="46" text-anchor="middle" font-size="24" font-weight="bold">Only a little busier</text>
 <path d="M30 206H770" stroke="#59616d" stroke-width="4"/>
 <g transform="translate(84 204) scale(1)" fill="#2f8f4e"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
 <rect x="112" y="156" width="66" height="48" fill="#d98200"/><rect x="124" y="138" width="30" height="18" fill="#59616d"/>
 <g transform="translate(204 204) scale(1)" fill="#1f5fa8"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(272 204) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(318 204) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(364 204) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<rect x="250" y="112" width="510" height="84" rx="12" fill="#fff" stroke="#c8452f" stroke-width="3" stroke-dasharray="10 8"/><text x="505" y="162" text-anchor="middle" fill="#c8452f">How many people are waiting?</text>
 <text x="40" y="102" font-weight="bold">48 customers an hour</text><text x="760" y="102" text-anchor="end" font-weight="bold" fill="#c8452f">? minutes</text>
 <path d="M30 372H770" stroke="#59616d" stroke-width="4"/>
 <g transform="translate(84 370) scale(1)" fill="#2f8f4e"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
 <rect x="112" y="322" width="66" height="48" fill="#d98200"/><rect x="124" y="304" width="30" height="18" fill="#59616d"/>
 <g transform="translate(204 370) scale(1)" fill="#1f5fa8"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(272 370) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(318 370) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(364 370) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(410 370) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(456 370) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(502 370) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(548 370) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
-<g transform="translate(594 370) scale(1)" fill="#c8452f"><circle cx="0" cy="-78" r="14"/><path d="M-16 -30V-46A16 16 0 0 1 16 -46V-30Z"/><path d="M-12 -30H-2V0H-12ZM2 -30H12V0H2Z"/></g>
+<rect x="250" y="278" width="510" height="84" rx="12" fill="#fff" stroke="#c8452f" stroke-width="3" stroke-dasharray="10 8"/><text x="505" y="328" text-anchor="middle" fill="#c8452f">How many people are waiting?</text>
 <text x="40" y="268" font-weight="bold">54 customers an hour</text><text x="760" y="268" text-anchor="end" font-weight="bold" fill="#c8452f">? minutes</text>
 </svg>

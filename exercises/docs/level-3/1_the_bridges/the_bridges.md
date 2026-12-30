@@ -5,11 +5,13 @@
 ![A map with a river, two islands and seven bridges, with the letters a to g](map.svg)
 
 - **Level:** 3, from about 17 years old
-- **Maths:** networks, and a proof that something is impossible
+- **Maths:** networks, and how to be sure without trying everything
 - **Java:** types for a network, sets, and a search
 - **You get:** an empty file, and fewer hints
 
 The second island is *East*. It's so large that it doesn't fit on the map. You may start and stop wherever you like. You can't swim, and you can't turn around halfway across a bridge. Try it first, with a pencil.
+
+**Guess first:** how many of the seven bridges can you cross in one walk, without crossing one twice? At most **4**, **5**, **6** or all **7**?
 
 ## Step 1: what matters?
 
@@ -163,24 +165,38 @@ Our solution crosses 5050 bridges in less than a second. It's in the method `fin
 
 There is a strange twin of this question: visit every *piece of land* exactly once. It looks just as easy. But nobody knows a fast way to do that for every large city, and nobody has proved that there is none!
 
+## How sure is this?
+
+- **Exact:** the walk is impossible. Your program tried every walk, and Euler's rule proves it as well.
+- **From real sources:** the map with the seven bridges, the bridges of today, and the history of Euler.
+
+**Left out:**
+
+- **Almost everything about the city.** That's not a mistake here, it's the trick. The answer only depends on which bridge goes where.
+- **Going around.** Somebody who may leave the city can walk around the river, far away. Then it's another question.
+
+In many exercises, the answer is only close to the truth. This one is completely true, also in a thousand years. Only the map can change: with one bridge more, or less, there is another answer.
+
 ## Extra challenges
 
 - **Back home:** when can you cross every bridge once, *and* end where you started?
+- **The postman:** a postman must cross every bridge of Königsberg *at least* once, and end at home. How many times do they cross a bridge? And if they may end somewhere else?
 - **Your own city:** look at a map of a city with many bridges. Is there a walk?
 
 <details>
 <summary>Some answers</summary>
 
 - **Back home:** then the start needs an even number as well. So there may be no odd ones at all.
+- **The postman:** 9 times, so two of the bridges twice. To cross a bridge again is the same as a second bridge next to it. You have four odd pieces of land, and one extra bridge repairs two of them. So you need two extra bridges, for example one from the island to the north and one from the south to the east. If they may end somewhere else, one extra is enough: 8 times.
 - **Your own city:** count the bridges for each piece of land. If it's impossible, which bridge would you build? In Bristol, in England, there is a walk over all 45 large bridges, and people really do it.
 
 </details>
+
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The history, and the bridges of today:** [Seven Bridges of Königsberg](https://en.wikipedia.org/wiki/Seven_Bridges_of_K%C3%B6nigsberg) on Wikipedia.
 - **The twin:** [Hamiltonian path problem](https://en.wikipedia.org/wiki/Hamiltonian_path_problem) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [A secret that everybody may see](../2_a_public_secret/a_public_secret.md)

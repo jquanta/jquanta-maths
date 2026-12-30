@@ -95,59 +95,6 @@ code span.va { color: #19177c; }
 code span.vs { color: #4070a0; } 
 code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
 @media print {
-pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
-}
-pre.numberSource code
-{ counter-reset: source-line 0; }
-pre.numberSource code > span
-{ position: relative; left: -4em; counter-increment: source-line; }
-pre.numberSource code > span > a:first-child::before
-{ content: counter(source-line);
-position: relative; left: -1em; text-align: right; vertical-align: baseline;
-border: none; display: inline-block;
--webkit-touch-callout: none; -webkit-user-select: none;
--khtml-user-select: none; -moz-user-select: none;
--ms-user-select: none; user-select: none;
-padding: 0 4px; width: 4em;
-color: #aaaaaa;
-}
-pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa; padding-left: 4px; }
-div.sourceCode
-{ }
-@media screen {
-pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
-}
-code span.al { color: #ff0000; font-weight: bold; } 
-code span.an { color: #60a0b0; font-weight: bold; font-style: italic; } 
-code span.at { color: #7d9029; } 
-code span.bn { color: #40a070; } 
-code span.bu { color: #008000; } 
-code span.cf { color: #007020; font-weight: bold; } 
-code span.ch { color: #4070a0; } 
-code span.cn { color: #880000; } 
-code span.co { color: #60a0b0; font-style: italic; } 
-code span.cv { color: #60a0b0; font-weight: bold; font-style: italic; } 
-code span.do { color: #ba2121; font-style: italic; } 
-code span.dt { color: #902000; } 
-code span.dv { color: #40a070; } 
-code span.er { color: #ff0000; font-weight: bold; } 
-code span.ex { } 
-code span.fl { color: #40a070; } 
-code span.fu { color: #06287e; } 
-code span.im { color: #008000; font-weight: bold; } 
-code span.in { color: #60a0b0; font-weight: bold; font-style: italic; } 
-code span.kw { color: #007020; font-weight: bold; } 
-code span.op { color: #666666; } 
-code span.ot { color: #007020; } 
-code span.pp { color: #bc7a00; } 
-code span.sc { color: #4070a0; } 
-code span.ss { color: #bb6688; } 
-code span.st { color: #4070a0; } 
-code span.va { color: #19177c; } 
-code span.vs { color: #4070a0; } 
-code span.wa { color: #60a0b0; font-weight: bold; font-style: italic; } 
-@media print {
 html {
 color-scheme: light only;
 }
@@ -230,6 +177,10 @@ and how small mistakes can grow</li>
 <li><strong>Java:</strong> your own type, loops, lists and charts</li>
 <li><strong>You get:</strong> an empty file</li>
 </ul>
+<p><strong>Guess first:</strong> hunters come to the field. Every day,
+they shoot 1 out of every 10 rabbits, and also 1 out of every 10 foxes.
+Will there be <strong>fewer</strong> rabbits, on average, <strong>the
+same</strong> number, or <strong>more</strong>?</p>
 <h2 id="step-1-the-rules">Step 1: the rules</h2>
 <p>There is a large field with a lot of grass. We count the animals in
 <strong>thousands</strong>, so 6 means 6000 rabbits. Every day:</p>
@@ -343,8 +294,8 @@ you may not get exactly 100.</p>
 down. Then the foxes don&#39;t find enough food, so they go down as well.
 With fewer foxes, the rabbits can grow again, and then the foxes get
 more food. And so on, and so on.</p>
-<p>The foxes always come a bit later than the rabbits. That&#39;s also what
-people saw in Canada.</p>
+<p>The foxes always come a bit later than the rabbits. In Canada, the
+lynxes also came a bit later than the hares.</p>
 <p>But look at the tops of the rabbits: 8.53 thousand in the first wave,
 and <strong>18.97 thousand</strong> in the last. The waves keep
 growing.</p>
@@ -447,7 +398,80 @@ of step 3 are called the <em>Euler method</em>, after Leonhard
 Euler.</p>
 </details>
 
-<h2 id="step-6-real-animals">Step 6: real animals</h2>
+<h2 id="step-6-the-hunters">Step 6: the hunters</h2>
+<p>Now the hunters of your guess come to the field. Every day, they
+shoot 0.1 times the number of rabbits, and 0.1 times the number of
+foxes. Put that in your rules, and use the better steps.</p>
+<p>What is the balance now? And how many rabbits and foxes are there
+<em>on average</em>? Calculate the average over whole waves: from the
+first top of the rabbits to the last one. Do the same without hunters,
+and compare.</p>
+<details>
+<summary>Hint: the rules with hunters</summary>
+
+<p>Of every 10 rabbits, 1 is shot. So it&#39;s as if fewer rabbits are born:
+not 1.1, but 1.0 times the rabbits. And the foxes die faster: not 0.4,
+but 0.5 times the foxes.</p>
+</details>
+
+<details>
+<summary>The answer</summary>
+
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Rabbits</th>
+<th>Foxes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Without hunters</td>
+<td>4000</td>
+<td>2750</td>
+</tr>
+<tr>
+<td>With hunters</td>
+<td><strong>5000</strong></td>
+<td><strong>2500</strong></td>
+</tr>
+</tbody>
+</table>
+<p>There are <strong>more</strong> rabbits! These are the averages of
+your waves, and also the numbers of the balance. For these rules, they
+are always the same.</p>
+</details>
+
+<p>They shoot 1 out of every 10 rabbits, every day. How can there be
+more of them?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Look at the balance of the foxes. Foxes die faster now, so they need
+more food to stay with the same number. The foxes only stop going down
+when there are 5000 rabbits.</p>
+<p>So the number of rabbits doesn&#39;t depend on how many <em>rabbits</em>
+are born. It depends on how fast the <em>foxes</em> die. And the hunters
+help the rabbits by shooting their enemy.</p>
+</details>
+
+<p>This really happened, but the other way around. During the First
+World War, people caught much less fish in the Adriatic Sea, near Italy.
+Umberto D&#39;Ancona, who studied the sea, saw something strange in the
+numbers. A larger part of the catch was now fish that <em>eat other
+fish</em>. He asked the mathematician Vito Volterra why. Can you explain
+it with your program?</p>
+<details>
+<summary>The answer</summary>
+
+<p>Less fishing is the same as fewer hunters. Then the hunters of the
+sea do better, and the small fish do worse. In our field: 2750 foxes and
+not 2500, and 4000 rabbits and not 5000. Volterra found it with the same
+rules that you use here.</p>
+</details>
+
+<h2 id="step-7-real-animals">Step 7: real animals</h2>
 <p>For a very long time, the Hudson&#39;s Bay Company bought furs from
 hunters in Canada, and wrote down how many. In 1942, Charles Elton and
 Mary Nicholson looked at the furs of the lynx. Between the tops of 1752
@@ -466,8 +490,34 @@ happen. They don&#39;t prove that this is the reason for the real waves.
 Read on in <em>How sure is this?</em></p>
 </details>
 
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>From real sources:</strong> the furs from Canada, the 19
+waves, and the fish of the First World War.</li>
+<li><strong>Our choice:</strong> all numbers in the rules, and the
+animals at the start. They are invented, to give clear waves.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Real life in a field.</strong> Real rabbits are not born
+that fast. The grass is not endless, there are winters, and foxes also
+eat mice.</li>
+<li><strong>Other reasons for the waves.</strong> Hares also go up and
+down in places where there are no lynxes. So their food matters as well.
+Scientists still discuss what causes the waves.</li>
+<li><strong>What people count.</strong> The numbers from Canada are furs
+that were sold, not animals. When furs paid more, people hunted
+more.</li>
+</ul>
+<p>The computer part is sure: tiny steps and better steps give almost
+the same waves. But the rules are so simple that they only show
+<em>how</em> waves can start. You can&#39;t use them to predict how many
+rabbits there will be next year.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
+<li><strong>More hunters:</strong> what happens if they shoot twice as
+many animals? And where does this stop? Look at the balance of the
+foxes.</li>
 <li><strong>A disease:</strong> on day 40, a disease kills half of the
 foxes. Use the better steps. Do you get more rabbits at the top of the
 waves after that, or fewer?</li>
@@ -482,6 +532,10 @@ foxes.</li>
 <summary>Some answers</summary>
 
 <ul>
+<li><strong>More hunters:</strong> with 0.2, there are 6000 rabbits and
+2250 foxes on average. It stops when the hunters shoot as many rabbits
+as are born. Then nothing is left for the foxes, and they
+disappear.</li>
 <li><strong>A disease:</strong> fewer! After day 40, the rabbits only go
 up and down between <strong>2.6 and 5.8 thousand</strong>. On day 40,
 the foxes were at the top of their wave. With half of them gone, the
@@ -496,24 +550,14 @@ computer, but only for very small waves.</li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The computer part is sure. Tiny steps and better steps give almost
-the same waves, so the numbers on this page are what these rules really
-do.</p>
-<p>The rules themselves are very simple. Real rabbits are not born that
-fast, the grass is not endless, there are winters, and foxes also eat
-mice. So this is not how real rabbits and foxes behave, only how waves
-can start.</p>
-<p>The numbers from Canada are not counts of animals, but furs that
-hunters sold. When furs paid more, people hunted more. And hares also go
-up and down in places where there are no lynxes, so their food matters
-as well. Scientists still discuss what causes the waves. The simple
-rules don&#39;t fit the real numbers perfectly.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The rules:</strong> <a href="https://en.wikipedia.org/wiki/Lotka%E2%80%93Volterra_equations">Lotka–Volterra
 equations</a> on Wikipedia. Alfred Lotka (1925) and Vito Volterra (1926)
-found them, each on their own.</li>
+found them, each on their own. The story of the fish is there as
+well.</li>
 <li><strong>The lynx in Canada:</strong> Charles Elton and Mary
 Nicholson, <a href="https://www.jstor.org/stable/1358">The Ten-Year
 Cycle in Numbers of the Lynx in Canada</a>, Journal of Animal Ecology 11
@@ -522,12 +566,7 @@ Cycle in Numbers of the Lynx in Canada</a>, Journal of Animal Ecology 11
 Bay population cycles</a> by Steven M. Carr, Memorial University of
 Newfoundland. Also that the lynx come a bit later than the hares, and
 that hares also go up and down without lynxes.</li>
-<li><strong>Our choice:</strong> the numbers in the rules, and 6000
-rabbits and 4000 foxes at the start. They are invented, to give clear
-waves.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../8_who_won_the_vote/who_won_the_vote.html">Who won the
 vote?</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>

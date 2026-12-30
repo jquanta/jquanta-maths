@@ -19,7 +19,9 @@ The illness and the test are invented. These are all the numbers:
 
 If the test says that you are ill, we call that *positive*, although you may not feel very positive about it.
 
-In a study, doctors got a question with these numbers. Guess first: how likely is it that you are ill?
+In a study, doctors got a question with these numbers.
+
+**Guess first:** how likely is it that you are really ill? About **8%**, **50%**, **75%** or **80%**? Write it down.
 
 ## Step 1: a good test?
 
@@ -75,11 +77,11 @@ Take 1000 people, a pencil and some paper.
 2. 990 are healthy, and 99 of them get a false alarm.
 3. 107 people have a positive test, and only 8 of them are ill. That's 8 ÷ 107 = 7.5%.
 
-There are so many healthy people, that a few mistakes about *them* are more than all the ill people together.
+Almost everybody is healthy. So even a few mistakes about *healthy* people give many more alarms than all ill people together.
 
 </details>
 
-Now you see the mistake that nearly everybody makes. These two questions look the same, but they are not:
+Now you see the mistake that almost all the doctors made. These two questions look the same, but they are not:
 
 - You are **ill**. How likely is a **positive** test? 80%.
 - Your test is **positive**. How likely is it that you are **ill**? 7.5%.
@@ -165,28 +167,38 @@ Only 0.2%: 2 out of 893 people. So this test is bad at telling you that you are 
 
 </details>
 
+## How sure is this?
+
+- **From real sources:** the question for the doctors, and that about 95 out of 100 of them guessed around 75%.
+- **Our choice:** the illness and the test. They are invented, but the numbers are the ones of that question.
+
+**Left out:**
+
+- **You.** A doctor doesn't only look at a test. Do you have pain? How old are you? Is somebody at home ill as well? All of that changes the chance.
+- **Real tests.** Every real test has its own two numbers, and they are measured with real people. So they are never exact.
+
+With our numbers, 7.5% is exact. For a real illness, it can be much lower or much higher. So if a result ever worries you, talk to a doctor. You know a good question now: *how often is this test wrong?*
+
 ## Extra challenges
 
 - **A better test:** you may improve one thing. Either the test finds *everybody* who is ill, or it gives ten times fewer false alarms. Which one helps more?
+- **Heads or tails:** with this test, how many people must be ill before a positive test is right exactly half of the time? Look at your chart first, and then find the exact answer.
 - **A smoke detector** goes off when there is a fire, and also when you burn your toast. Choose your own numbers. How likely is a real fire, if it goes off? And should you still walk outside?
 
 <details>
 <summary>Some answers</summary>
 
 - **A better test:** if it finds everybody, you go from 7.5% to only 9%. With ten times fewer false alarms, you go to 45%.
+- **Heads or tails:** 1 out of 9 people, so about 11%. Take 900 people. 100 of them are ill, and the test finds 80. The other 800 are healthy, and 80 of them get a false alarm. So half of the alarms are right.
 - **A smoke detector:** a real fire is not very likely, but still walk outside! It's not only about the chance, but also about what happens if you are wrong. A false alarm costs you a minute.
 
 </details>
 
-## How sure is this?
-
-The numbers here are invented. Every real test has its own numbers, and doctors look at more than one test. So if you ever get a result that worries you, talk to a doctor. You know a good question now: *how often is this test wrong?*
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **The study with the doctors:** [Confusion of the inverse](https://en.wikipedia.org/wiki/Confusion_of_the_inverse) on Wikipedia. It was about a tumor, with the same numbers.
 - **The rule:** [Bayes' theorem](https://en.wikipedia.org/wiki/Bayes%27_theorem) on Wikipedia.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [Find pi with random dots](../4_find_pi/find_pi.md)

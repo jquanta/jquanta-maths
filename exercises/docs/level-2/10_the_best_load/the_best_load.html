@@ -198,9 +198,12 @@ enough crates of two kinds:</p>
 </tr>
 </tbody>
 </table>
-<p>A crate of potatoes gives more meals, and it is smaller. So why would
-you take any bread at all? Guess first: how many crates of each do you
-take?</p>
+<p>A crate of potatoes gives more meals, and it is smaller. But it&#39;s
+also much heavier.</p>
+<p><strong>Guess first:</strong> which load gives the most meals?
+<strong>Only potatoes</strong>, <strong>mostly potatoes</strong>,
+<strong>mostly bread</strong> or <strong>only bread</strong>? Count the
+crates.</p>
 <h2 id="step-1-two-limits-that-you-cant-mix-up">Step 1: two limits that
 you can&#39;t mix up</h2>
 <p>Make a type <code>Crate</code>, with a <code>Mass</code>, a
@@ -263,8 +266,9 @@ one gives the most meals?</p>
 <p>There are 2296 loads, and the best one is <strong>30 crates of
 potatoes and 50 of bread</strong>. That&#39;s <strong>2700</strong> meals,
 so 700 more than with potatoes only!</p>
-<p>It weighs exactly 1000 kg, and it is exactly 5.2 m³. Nothing is
-wasted.</p>
+<p>So it&#39;s <strong>mostly bread</strong>, although one crate of bread
+gives fewer meals. The load weighs exactly 1000 kg, and it is exactly
+5.2 m³. Nothing is wasted.</p>
 </details>
 
 <h2 id="step-4-look-at-it">Step 4: look at it</h2>
@@ -341,10 +345,10 @@ anymore.</p>
 <p>In 1945, the American economist George Stigler asked: what is the
 cheapest food for a year, with enough of everything that your body
 needs? He chose from 77 foods, but there was no good method yet. With
-clever guessing, he came to $39.93, mostly for flour, cabbage and beans.
-Two years later, George Dantzig invented the simplex method, and people
-used it to find the real answer: $39.69. Stigler was only 24 cents off.
-But nobody could know that before.</p>
+clever guessing, he came to $39.93 for a whole year, mostly for flour
+and beans. Two years later, George Dantzig invented the simplex method.
+A team used it to find the real answer: $39.69. Stigler was only 24
+cents off. But nobody could know that before.</p>
 <h2 id="step-6-parcels">Step 6: parcels</h2>
 <p>The next day, you get eleven parcels, and cargo bikes that can carry
 100 kg each. How many bikes do you need? The parcels come in like this,
@@ -409,8 +413,27 @@ can&#39;t be cut into pieces, so there are no corners to walk along. For
 puzzles like this, nobody knows a method that is always right
 <em>and</em> always fast. Most experts think that there is none.</p>
 <p>But &quot;the heaviest first&quot; is never very bad. In 2007, György Dósa
-proved exactly how bad it can get: if the best answer is 9 bikes, it
-never needs more than 11.</p>
+proved exactly how bad it can get. If the best answer is 9 bikes, for
+example, it never needs more than 11.</p>
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>From real sources:</strong> the story of the cheapest food,
+and how bad &quot;the heaviest first&quot; can get.</li>
+<li><strong>Our choice:</strong> the van, the crates, the meals, the
+parcels and the bars.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>Air.</strong> Real crates never fill a van completely. There
+is always some space between them.</li>
+<li><strong>What people like.</strong> Nobody wants to eat only potatoes
+for a week, however good that looks in a chart.</li>
+<li><strong>What is healthy.</strong> A meal is more than filling your
+stomach.</li>
+</ul>
+<p>For these numbers, 30 and 50 is exactly the best load: your program
+tried them all. But it only knows the limits that you give it. If
+something is important to you, you have to make it a rule.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>A roof box:</strong> you can put 0.1 m³ on the roof, so now
@@ -442,13 +465,8 @@ second, for 3 euros.</li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The best load is exact, for these numbers. But we made them simple.
-Real crates don&#39;t fill a van completely, because there is always some
-air between them. And meals are not everything: nobody wants to eat only
-potatoes for a week, however good that looks in a chart. If something is
-important to you, you have to make it a rule. The computer doesn&#39;t think
-of it by itself.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>The corners:</strong> <a href="https://en.wikipedia.org/wiki/Linear_programming">Linear
@@ -459,11 +477,7 @@ Wikipedia.</li>
 <li><strong>The parcels:</strong> <a href="https://en.wikipedia.org/wiki/Bin_packing_problem">Bin packing
 problem</a> and <a href="https://en.wikipedia.org/wiki/First-fit-decreasing_bin_packing">First-fit-decreasing
 bin packing</a> on Wikipedia.</li>
-<li><strong>Our choice:</strong> the van, the crates, the meals, the
-parcels and the bars.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../../level-3/1_the_bridges/the_bridges.html">The bridges of
 Königsberg</a>, the first exercise of level 3.</p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>

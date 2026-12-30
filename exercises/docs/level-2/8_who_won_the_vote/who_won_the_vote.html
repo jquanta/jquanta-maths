@@ -175,7 +175,7 @@ ballots</li>
 </ul>
 <p>There are five plans: the Aquarium, the Beach, the Castle, Dancing
 and the Escape room. Every student puts all five in order, the best one
-first. This is what they write:</p>
+first. In this table, we only write the first letter of each plan:</p>
 <table>
 <thead>
 <tr>
@@ -190,56 +190,59 @@ first. This is what they write:</p>
 <tbody>
 <tr>
 <td>18</td>
-<td>Aquarium</td>
-<td>Dancing</td>
-<td>Escape room</td>
-<td>Castle</td>
-<td>Beach</td>
+<td>A</td>
+<td>D</td>
+<td>E</td>
+<td>C</td>
+<td>B</td>
 </tr>
 <tr>
 <td>12</td>
-<td>Beach</td>
-<td>Escape room</td>
-<td>Dancing</td>
-<td>Castle</td>
-<td>Aquarium</td>
+<td>B</td>
+<td>E</td>
+<td>D</td>
+<td>C</td>
+<td>A</td>
 </tr>
 <tr>
 <td>10</td>
-<td>Castle</td>
-<td>Beach</td>
-<td>Escape room</td>
-<td>Dancing</td>
-<td>Aquarium</td>
+<td>C</td>
+<td>B</td>
+<td>E</td>
+<td>D</td>
+<td>A</td>
 </tr>
 <tr>
 <td>9</td>
-<td>Dancing</td>
-<td>Castle</td>
-<td>Escape room</td>
-<td>Beach</td>
-<td>Aquarium</td>
+<td>D</td>
+<td>C</td>
+<td>E</td>
+<td>B</td>
+<td>A</td>
 </tr>
 <tr>
 <td>4</td>
-<td>Escape room</td>
-<td>Beach</td>
-<td>Dancing</td>
-<td>Castle</td>
-<td>Aquarium</td>
+<td>E</td>
+<td>B</td>
+<td>D</td>
+<td>C</td>
+<td>A</td>
 </tr>
 <tr>
 <td>2</td>
-<td>Escape room</td>
-<td>Castle</td>
-<td>Dancing</td>
-<td>Beach</td>
-<td>Aquarium</td>
+<td>E</td>
+<td>C</td>
+<td>D</td>
+<td>B</td>
+<td>A</td>
 </tr>
 </tbody>
 </table>
-<p>Look at the table first. Where should they go, if you ask me? And if
-you ask you?</p>
+<p>So 18 students like the Aquarium best, then Dancing, and so on.</p>
+<p><strong>Guess first:</strong> look at the table. Which plan should
+win: the <strong>Aquarium</strong>, the <strong>Beach</strong>, the
+<strong>Castle</strong>, <strong>Dancing</strong> or the <strong>Escape
+room</strong>? Write it down, and also <em>why</em>.</p>
 <h2 id="step-1-the-most-votes">Step 1: the most votes</h2>
 <p>Work in
 <code>exercises/src/main/java/jquanta/maths/exercises/level2/WhoWonTheVote.java</code>.
@@ -298,11 +301,11 @@ left. Write a method <code>lastOneLeaves</code>.</p>
 <thead>
 <tr>
 <th>Round</th>
-<th>Aquarium</th>
-<th>Beach</th>
-<th>Castle</th>
-<th>Dancing</th>
-<th>Escape room</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
 </tr>
 </thead>
 <tbody>
@@ -356,19 +359,29 @@ one 0. Write a method <code>points</code>, that gives back a
 <table>
 <thead>
 <tr>
-<th>Aquarium</th>
-<th>Beach</th>
-<th>Castle</th>
-<th>Dancing</th>
-<th>Escape room</th>
+<th>Plan</th>
+<th>Points</th>
 </tr>
 </thead>
 <tbody>
 <tr>
+<td>Aquarium</td>
 <td>72</td>
+</tr>
+<tr>
+<td>Beach</td>
 <td>101</td>
+</tr>
+<tr>
+<td>Castle</td>
 <td>107</td>
+</tr>
+<tr>
+<td>Dancing</td>
 <td><strong>136</strong></td>
+</tr>
+<tr>
+<td>Escape room</td>
 <td>134</td>
 </tr>
 </tbody>
@@ -405,11 +418,14 @@ one to leave in step 3.</p>
 </details>
 
 <p>So nobody made a mistake. &quot;What do most people want?&quot; isn&#39;t one
-question, but at least five.</p>
+question, but at least five. And whatever you guessed, there is a
+teacher who agrees with you. Is your reason also the reason of that
+teacher?</p>
 <p>The library can do all of this too, with <code>SingleWinner</code>
 and <code>Condorcet</code>. Does it find the same five winners?</p>
 <h2 id="step-6-rock-paper-scissors">Step 6: rock, paper, scissors</h2>
-<p>The last way seems very fair. But now three friends vote:</p>
+<p>The last way seems very fair. But now three friends vote, only about
+the Aquarium, the Beach and the Castle:</p>
 <table>
 <thead>
 <tr>
@@ -422,21 +438,21 @@ and <code>Condorcet</code>. Does it find the same five winners?</p>
 <tbody>
 <tr>
 <td>Ann</td>
-<td>Aquarium</td>
-<td>Beach</td>
-<td>Castle</td>
+<td>A</td>
+<td>B</td>
+<td>C</td>
 </tr>
 <tr>
 <td>Bob</td>
-<td>Beach</td>
-<td>Castle</td>
-<td>Aquarium</td>
+<td>B</td>
+<td>C</td>
+<td>A</td>
 </tr>
 <tr>
 <td>Cas</td>
-<td>Castle</td>
-<td>Aquarium</td>
-<td>Beach</td>
+<td>C</td>
+<td>A</td>
+<td>B</td>
 </tr>
 </tbody>
 </table>
@@ -479,11 +495,11 @@ Dancing in the last place. What happens?</p>
 <p>Dancing loses 24 points, and has 112 now. The <strong>Escape
 room</strong> wins with 134 points. That is the second choice of these
 12 students. So it helps to lie!</p>
-<p>Is there a way to vote where lying never helps, and where one voter
-can&#39;t decide everything? In the 1970s, Allan Gibbard and Mark
-Satterthwaite proved that there is none, if there are three choices or
-more. That&#39;s true for these five ways, and for every other way that you
-can think of, unless you draw lots.</p>
+<p>Is there a way to vote where lying never helps? In the 1970s, Allan
+Gibbard and Mark Satterthwaite proved that there is none, if there are
+three choices or more. There is one exception, and nobody likes it: one
+voter decides everything. Only if you draw lots, the proof doesn&#39;t
+work.</p>
 </details>
 
 <h2 id="try-it-for-real">Try it for real</h2>
@@ -491,11 +507,34 @@ can think of, unless you draw lots.</p>
 write down the whole order. Count in all five ways. Decide
 <em>before</em> you count which one is the real one. Why is that
 important?</p>
+<h2 id="how-sure-is-this">How sure is this?</h2>
+<ul>
+<li><strong>From real sources:</strong> the numbers of voters in the
+table, the names of the five ways, and that only one of 189 elections
+had a circle.</li>
+<li><strong>Our choice:</strong> the five plans, and the random voters
+of step 6.</li>
+</ul>
+<p><strong>Left out:</strong></p>
+<ul>
+<li><strong>How special this table is.</strong> Nobody voted like this.
+A mathematician chose these numbers, so that every way gives another
+winner. With other ballots, several ways can choose the same
+winner.</li>
+<li><strong>What else matters.</strong> A simple way is easier to
+understand and easier to check. That is worth something too.</li>
+</ul>
+<p>The counting is exact. But which way is the best one? Maths can&#39;t
+tell you that. It only shows what each way does.</p>
 <h2 id="extra-challenges">Extra challenges</h2>
 <ul>
 <li><strong>The castle is closed.</strong> The fourth teacher finds out
 that the Castle is closed this year. It was only third, so it can&#39;t
 matter. Can it?</li>
+<li><strong>More than half.</strong> Three voters like the Aquarium
+best, then the Beach, then the Castle. Two voters like the Beach best,
+then the Castle, then the Aquarium. So more than half of them like the
+Aquarium best. Does it win in all five ways?</li>
 <li><strong>Fewer voters.</strong> Do step 6 again with only 3 voters.
 Does the circle appear more often, or less?</li>
 <li><strong>Your own way.</strong> Think of another way to count. For
@@ -509,6 +548,10 @@ every voter approves the first two?</li>
 <li><strong>The castle is closed:</strong> without the Castle, the
 Escape room gets 98 points, and Dancing 93. So now the Escape room wins!
 A plan that can&#39;t win still decides who does.</li>
+<li><strong>More than half:</strong> no! With points, the Beach wins
+with 7, and the Aquarium gets only 6. The other four ways choose the
+Aquarium. The Aquarium is loved by three and hated by two. The Beach is
+fine for everybody. Who should win?</li>
 <li><strong>Fewer voters:</strong> less often, in only 5.6% of the
 votes. You can also count that exactly, because there are 6 × 6 × 6 =
 216 cases.</li>
@@ -518,13 +561,8 @@ and the Escape room with 18.</li>
 </ul>
 </details>
 
-<h2 id="how-sure-is-this">How sure is this?</h2>
-<p>The 55 ballots are not from a real school. They were invented,
-exactly to show this. In many real elections, all five ways give the
-same winner. But not always, and nobody knows it before the votes are
-counted.</p>
-<p>In a real election, there is more to choose than the way to count. A
-simple way is easier to check, and that is worth something too.</p>
+<p>Finished, or really stuck? There is a solution as well, on the branch
+<code>solutions</code>. Ask your parent or teacher.</p>
 <h2 id="where-this-comes-from">Where this comes from</h2>
 <ul>
 <li><strong>Five ways, five winners:</strong> the mathematician Joseph
@@ -538,11 +576,7 @@ paradox</a> on Wikipedia.</li>
 Wikipedia.</li>
 <li><strong>Why lying can always help:</strong> <a href="https://en.wikipedia.org/wiki/Gibbard%E2%80%93Satterthwaite_theorem">Gibbard–Satterthwaite
 theorem</a> on Wikipedia.</li>
-<li><strong>Our choice:</strong> the five plans, and the random voters
-of step 6.</li>
 </ul>
-<p>Finished, or really stuck? There is a solution as well, on the branch
-<code>solutions</code>. Ask your parent or teacher.</p>
 <p><strong>Next:</strong> <a href="../9_the_best_room/the_best_room.html">The best room</a></p>
 <nav><a class="home" href="../../../../index.html">← JQuanta Maths</a></nav>
 </body>

@@ -19,7 +19,7 @@ So they do something smart. Each of them divides the 1200 euros over the rooms, 
 | Bob | 550 | 400 | 250 |
 | Cas | 500 | 350 | 350 |
 
-Guess first: who should get which room? And what is a good price for the attic?
+**Guess first:** what is a fair price for the attic: **150**, **200**, **300** or **400** euros? And who should live there?
 
 ## Step 1: wishes and prices
 
@@ -48,7 +48,7 @@ Forget the prices for a moment. In how many ways can three people take three roo
 
 There are 3 × 2 × 1 = 6 ways.
 
-| Balcony | Garden | Attic | Worth together |
+| Balcony | Garden | Attic | Together |
 |---|---|---|---|
 | Ann | Bob | Cas | **1350** |
 | Bob | Ann | Cas | 1250 |
@@ -88,6 +88,8 @@ Then try the same with another way of step 2. For example, Bob gets the balcony,
 <summary>The answer</summary>
 
 There are **54** lists. The balcony costs 500 to 600 euros, the garden 320 to 400, and the attic 240 to 350.
+
+So if you guessed **300** for the attic, you were right. For 200 euros, it's so cheap that somebody else wants it as well. For 400 euros, Cas doesn't want it anymore.
 
 ![Two lines that make a shape like a leaf: the lowest and the highest fair price of the garden room, for every price of the balcony. The answer of the library is a dot in the middle](fair_prices.png)
 
@@ -166,6 +168,19 @@ There is always at most *one* thing that has to be shared like this.
 
 </details>
 
+## How sure is this?
+
+- **Exact:** with these prices, nobody is jealous. That is a proof, not a guess.
+- **Our choice:** the friends, the house, the things of grandmother, and all numbers. And what we call *fair*.
+
+**Left out:**
+
+- **Money.** The program doesn't know how much money somebody has. If Cas has little money, 283 euros can still be a lot.
+- **Lies.** It believes everything that people say.
+- **Other ideas of fair.** "Everybody pays the same" and "who earns more, pays more" are good ideas too.
+
+So the numbers are right, but maths can't choose what is fair. It can only tell you what each idea leads to.
+
 ## Extra challenges
 
 - **Four friends.** Dan moves in as well, and there is a fourth room. In how many ways can they take the rooms now? And ten friends? Does your program still work?
@@ -181,19 +196,12 @@ There is always at most *one* thing that has to be shared like this.
 
 </details>
 
-## How sure is this?
-
-- **What it can do:** nobody is jealous, and that is a proof, not a guess.
-- **What it can't do:** it doesn't know how much money somebody has. If Cas has little money, 283 euros can still be a lot. It also believes everything that people say.
-- **Our choice:** jealous is not the only meaning of fair. "Everybody pays the same" and "who earns more, pays more" are fair ideas too. Maths can't choose between them. It can only tell what each of them leads to.
+Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 ## Where this comes from
 
 - **Rooms and rent:** [Rental harmony](https://en.wikipedia.org/wiki/Rental_harmony) on Wikipedia.
 - **A list in the middle, and what people think about it:** [Which is the fairest (rent division) of them all?](https://people.cs.umass.edu/~yzick/papers/rent.ec16.pdf) by Kobi Gal, Moshe Mash, Ariel Procaccia and Yair Zick. They choose in another way than our library.
 - **The things of grandmother:** [Adjusted winner procedure](https://en.wikipedia.org/wiki/Adjusted_winner_procedure) on Wikipedia. Steven Brams and Alan Taylor thought of it.
-- **Our choice:** the friends, the house, and all numbers.
-
-Finished, or really stuck? There is a solution as well, on the branch `solutions`. Ask your parent or teacher.
 
 **Next:** [The best load](../10_the_best_load/the_best_load.md)
