@@ -19,7 +19,7 @@ A color on the screen is three numbers. So you can see it as a point in space, w
 
 *distance* = √(red² + green² + blue²), where *red* is the difference between the two reds, and so on.
 
-Calculate it for these four pairs. Then look at them, with a `SimplePicture`. For which pair do you see the largest difference?
+Calculate it for these four pairs. Then look at them, with a [`SimplePicture`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/color/SimplePicture.java). For which pair do you see the largest difference?
 
 | One | Other |
 |---|---|
@@ -121,7 +121,7 @@ static final ColorMap RAINBOW = height ->
         new Hsl(240 * (1 - height), 1, 0.5).toRgb();
 ```
 
-`Hsl` comes from the library. Its first number is the place on the color wheel: 240 is blue, 120 is green and 0 is red.
+[`Hsl`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/color/Hsl.java) comes from the library. Its first number is the place on the color wheel: 240 is blue, 120 is green and 0 is red.
 
 Divide the heights into 24 equal steps. How different do the colors at both ends of every step look? Draw a chart of that. What do you expect for a fair map?
 

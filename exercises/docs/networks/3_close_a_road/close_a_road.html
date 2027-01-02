@@ -234,7 +234,7 @@ change anymore. Where do they end up?</p>
 <details>
 <summary>Hint: the fastest route</summary>
 
-<p>The library finds it for you. Make a <code>WeightedLink</code> for
+<p>The library finds it for you. Make a <a href="https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/graphs/WeightedLink.java"><code>WeightedLink</code></a> for
 every road, with the time as its weight:</p>
 <div class="sourceCode" id="cb2"><pre class="sourceCode java"><code class="sourceCode java"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a>Path<span class="op">&lt;</span>Place<span class="op">,</span> <span class="bu">Duration</span><span class="op">&gt;</span> best <span class="op">=</span> WeightedGraph<span class="op">.</span><span class="fu">directed</span><span class="op">(</span>links<span class="op">)</span></span>
 <span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>        <span class="op">.</span><span class="fu">shortestPath</span><span class="op">(</span>HOME<span class="op">,</span> WORK<span class="op">).</span><span class="fu">orElseThrow</span><span class="op">();</span></span></code></pre></div>

@@ -61,7 +61,7 @@ Let all 4000 drivers begin in the north. Then look at them one by one. Is there 
 <details>
 <summary>Hint: the fastest route</summary>
 
-The library finds it for you. Make a `WeightedLink` for every road, with the time as its weight:
+The library finds it for you. Make a [`WeightedLink`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/graphs/WeightedLink.java) for every road, with the time as its weight:
 
 ```java
 Path<Place, Duration> best = WeightedGraph.directed(links)

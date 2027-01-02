@@ -155,7 +155,7 @@ Eva and Finn inherit four things from their grandmother. They don't want to sell
 | Eva | 50 | 20 | 20 | 10 |
 | Finn | 30 | 10 | 40 | 20 |
 
-First, give everything to the one who wants it the most. Is that fair? Then use `AdjustedWinner` from the library. What does it do with the piano?
+First, give everything to the one who wants it the most. Is that fair? Then use [`AdjustedWinner`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/voting/AdjustedWinner.java) from the library. What does it do with the piano?
 
 <details>
 <summary>The answer</summary>

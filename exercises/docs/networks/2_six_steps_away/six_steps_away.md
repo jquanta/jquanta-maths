@@ -17,7 +17,7 @@ In the 1960s, the American psychologist Stanley Milgram gave letters to people i
 
 Give the 100 people the numbers 0 to 99. Everybody knows the two nearest people on the left, and the two nearest on the right. So 0 knows 1, 2, 99 and 98.
 
-Make this ring with a `Graph` of the library. You need these imports: `jquanta.maths.graphs.Graph` and `jquanta.maths.graphs.Link`. How many friendships are there?
+Make this ring with a [`Graph`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/graphs/Graph.java) of the library. You need these imports: `jquanta.maths.graphs.Graph` and `jquanta.maths.graphs.Link`. How many friendships are there?
 
 Work in `exercises/src/main/java/jquanta/maths/exercises/networks/SixStepsAway.java`.
 

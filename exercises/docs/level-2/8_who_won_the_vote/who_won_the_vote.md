@@ -26,7 +26,7 @@ So 18 students like the Aquarium best, then Dancing, and so on.
 
 ## Step 1: the most votes
 
-Work in `exercises/src/main/java/jquanta/maths/exercises/level2/WhoWonTheVote.java`. Make an `enum Trip` with the five plans, and put the table in `Ballots` from the library. You need this import: `jquanta.maths.voting.Ballots`.
+Work in `exercises/src/main/java/jquanta/maths/exercises/level2/WhoWonTheVote.java`. Make an `enum Trip` with the five plans, and put the table in [`Ballots`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/voting/Ballots.java) from the library. You need this import: `jquanta.maths.voting.Ballots`.
 
 ```java
 static final Ballots<Trip> SCHOOL = Ballots.of(Map.of(

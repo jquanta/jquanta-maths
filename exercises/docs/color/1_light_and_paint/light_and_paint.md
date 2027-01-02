@@ -79,7 +79,7 @@ Red and green are (255, 255, 0), and that is **yellow**! All three together are 
 
 </details>
 
-Look at your colors, with a `SimplePicture` from the library:
+Look at your colors, with a [`SimplePicture`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/color/SimplePicture.java) from the library:
 
 ```java
 SimplePicture picture = new SimplePicture("Light");

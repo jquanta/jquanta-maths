@@ -6,7 +6,7 @@
 
 - **Level:** 3, from about 17 years old
 - **Maths:** even and odd, the binary system, and a proof by trying everything
-- **Java:** `Bits`, methods that get a method, a picture made of pixels
+- **Java:** [`Bits`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/information/Bits.java), methods that get a method, a picture made of pixels
 - **You get:** an empty file, and fewer hints
 
 In the 1940s, Richard Hamming could use a computer at his work only in the weekend, when nobody was there. The machine could see that something had gone wrong. Then it stopped his calculation, and went on with the next one. On Monday, he had nothing. He said: "Damn it, if the machine can detect an error, why can't it locate the position of the error and correct it?"
@@ -108,7 +108,7 @@ static Bits face() {
 
 Cut it into blocks of 4 bits, and encode every block. The library has a connection that makes mistakes: `new NoisyChannel(new Probability(0.02))`. With `send(bits, random)`, every bit has a chance of 2% to flip.
 
-Which part of the pixels is wrong with your code, and which part without it? Try 1%, 2%, 5%, 10% and 15%. Show the pictures with `SimplePicture`, from the page about [charts and drawings](../../charts_and_drawings.md).
+Which part of the pixels is wrong with your code, and which part without it? Try 1%, 2%, 5%, 10% and 15%. Show the pictures with [`SimplePicture`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/color/SimplePicture.java), from the page about [charts and drawings](../../charts_and_drawings.md).
 
 <details>
 <summary>The answer</summary>

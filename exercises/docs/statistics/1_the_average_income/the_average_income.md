@@ -130,7 +130,7 @@ The mean goes up with every euro. The median stops: it only looks at *who* is in
 
 ## Step 5: can this happen with your height?
 
-You made the mean and the median yourself, so from now on you may use the library. A `Sample` is a list of measured values that belong together. It knows the unit, so the mean of lengths is a `Length`:
+You made the mean and the median yourself, so from now on you may use the library. A [`Sample`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/stats/Sample.java) is a list of measured values that belong together. It knows the unit, so the mean of lengths is a `Length`:
 
 ```java
 Sample<Length> heights = Sample.of(

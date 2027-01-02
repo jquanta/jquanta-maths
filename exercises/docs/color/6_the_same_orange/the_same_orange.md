@@ -23,7 +23,7 @@ Factories now measure colors with a device. It gives you three numbers. This sys
 - **a** goes from green (below 0) to red (above 0).
 - **b** goes from blue (below 0) to yellow (above 0).
 
-It's the older sister of the Oklab in [The map that lies](../4_the_map_that_lies/the_map_that_lies.md). Our standard for orange is `new Lab(65, 48, 64)`. You find `Lab` in the library.
+It's the older sister of the Oklab in [The map that lies](../4_the_map_that_lies/the_map_that_lies.md). Our standard for orange is `new Lab(65, 48, 64)`. You find [`Lab`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/color/Lab.java) in the library.
 
 Three factories send a sample. How large are the differences? Make a type `Difference` for it, with a method `isWithin`. A difference of 2 is allowed. Which samples do you send back?
 

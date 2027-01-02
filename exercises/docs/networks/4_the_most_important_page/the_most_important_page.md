@@ -31,7 +31,7 @@ Here is a very small web:
 | Cats | Encyclopedia, Videos |
 | Dogs | Encyclopedia, Videos |
 
-A link works one way: the cats have a link to the encyclopedia, but the encyclopedia doesn't have one to the cats. So this time you need `Graph.directed(...)`, with a `Link` for each of them.
+A link works one way: the cats have a link to the encyclopedia, but the encyclopedia doesn't have one to the cats. So this time you need `Graph.directed(...)`, with a [`Link`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/graphs/Link.java) for each of them.
 
 How many links go *to* each page? `web.comingFrom(page)` gives you the pages that have one.
 
