@@ -101,12 +101,12 @@ For a margin that is about 3 times smaller, you must ask 10 times as many people
 
 </details>
 
-The library can do this for all kinds of measurements. Make a `Sample` with a 1 for every yes and a 0 for every no, and ask for `meanInterval(new Probability(0.95))`. Do you get the same?
+The library can do this for all kinds of measurements. Make a [`Sample`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/stats/Sample.java) with a 1 for every yes and a 0 for every no, and ask for `meanInterval(new Probability(0.95))`. Do you get the same?
 
 <details>
 <summary>The answer</summary>
 
-Yes: from 0.370 to 0.430. You get a `ConfidenceInterval`: two values, with the truth *probably* between them. The confidence is a `Probability`, so if you write 95 instead of 0.95, Java tells you.
+Yes: from 0.370 to 0.430. You get a [`ConfidenceInterval`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/stats/ConfidenceInterval.java): two values, with the truth *probably* between them. The confidence is a `Probability`, so if you write 95 instead of 0.95, Java tells you.
 
 </details>
 

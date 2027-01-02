@@ -305,13 +305,13 @@ stop at about 1000.</p>
 </details>
 
 <p>The library can do this for all kinds of measurements. Make a
-<code>Sample</code> with a 1 for every yes and a 0 for every no, and ask
+<a href="https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/stats/Sample.java"><code>Sample</code></a> with a 1 for every yes and a 0 for every no, and ask
 for <code>meanInterval(new Probability(0.95))</code>. Do you get the
 same?</p>
 <details>
 <summary>The answer</summary>
 
-<p>Yes: from 0.370 to 0.430. You get a <code>ConfidenceInterval</code>:
+<p>Yes: from 0.370 to 0.430. You get a <a href="https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/stats/ConfidenceInterval.java"><code>ConfidenceInterval</code></a>:
 two values, with the truth <em>probably</em> between them. The
 confidence is a <code>Probability</code>, so if you write 95 instead of
 0.95, Java tells you.</p>

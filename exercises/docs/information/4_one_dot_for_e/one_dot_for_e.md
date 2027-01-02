@@ -7,7 +7,7 @@
 - **Level:** 2, from about 15 years old
 - **Maths:** trees, and codes that you can always read back
 - **Java:** a `sealed interface` with records, a `PriorityQueue`, recursion
-- **You get:** an empty file, a long text, and the type `Bits` from the library
+- **You get:** an empty file, a long text, and the type [`Bits`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/information/Bits.java) from the library
 
 Around 1840, Samuel Morse and Alfred Vail made a code for the telegraph. They say that Vail went to the office of a newspaper, and looked at the boxes with metal letters. Which letters did the printers need most? Those got the shortest codes. In the Morse code of today, E is one dot, and Q is dash, dash, dot, dash.
 

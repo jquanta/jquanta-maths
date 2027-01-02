@@ -6,7 +6,7 @@
 
 - **Level:** 2, from about 15 years old
 - **Maths:** averages, luck, a line through points
-- **Java:** a simulation, sorting, `Sample` and `LinearFit` from the library
+- **Java:** a simulation, sorting, [`Sample`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/stats/Sample.java) and `LinearFit` from the library
 - **You get:** an empty file
 
 **Guess first:** at the 50 roads with the most accidents, somebody puts a camera that is *broken*. It does nothing at all. How many accidents are there in the next year: **about the same**, **a bit fewer** or **about half as many**?

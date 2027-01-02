@@ -17,7 +17,7 @@ Airlines like *hubs*: large airports where you change planes. The internet has t
 
 ## Step 1: two networks
 
-Make two networks of 400 airports, with a `Graph` from the library:
+Make two networks of 400 airports, with a [`Graph`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/graphs/Graph.java) from the library:
 
 - **The grid:** 20 rows of 20 airports. Each one only has routes to its neighbors in the north, east, south and west.
 - **The hubs:** start with three airports that are all connected. Then the others open one by one. A new airport gets one route, and in 30% of the cases two. It chooses airports that have many routes already: with twice as many routes, the chance is twice as large.

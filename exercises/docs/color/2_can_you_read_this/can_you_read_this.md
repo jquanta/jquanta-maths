@@ -27,7 +27,7 @@ Let's test that. Make a picture with three parts next to each other:
 
 In the middle, half of the pixels are on and half are off. So that's *exactly* half of the light. Look at it from a few meters away, until you don't see the pattern anymore. Which gray looks the same?
 
-Use a `SimplePicture` and an `Rgb`, both from the library. You made `Rgb` yourself in [Light and paint](../1_light_and_paint/light_and_paint.md). This is how you make a picture pixel by pixel:
+Use a [`SimplePicture`](https://github.com/jquanta/jquanta-maths/blob/master/lib/src/main/java/jquanta/maths/color/SimplePicture.java) and an `Rgb`, both from the library. You made `Rgb` yourself in [Light and paint](../1_light_and_paint/light_and_paint.md). This is how you make a picture pixel by pixel:
 
 ```java
 SimplePicture picture = new SimplePicture("Half");

@@ -8,7 +8,7 @@ Not released yet.
 
 ### The exercises
 
-- On two exercise pages, the names of data and of ready-made code are links now. One click shows you the numbers or the code on GitHub.
+- On many exercise pages, the names of data and of ready-made code are links now. One click shows you the numbers or the code on GitHub.
 - All exercises are clearer. Each one starts with a question that you can guess, and tells you how sure the answer is, and what we left out. Most have an extra challenge as well.
 - The same birthday has a new step with real birthdays: 62 million babies from the United States. Are all days really equal?
 - A computer that can't add has a new step about a stock exchange that lost half of its points by rounding down.
